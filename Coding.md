@@ -137,10 +137,10 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   holding the wrong type is reset to its
   default. Unknown keys are left alone for forward compatibility.
 - Options are declarative rows (the module's `OPTIONS` table) rendered
-  on the module's subcategory page with native
-  Settings controls (`Settings.RegisterAddOnSetting` plus the
-  checkbox, slider, and dropdown creators). No hand-drawn canvas
-  panels. Registration is retried at `PLAYER_LOGIN` when the Settings
+  through the core settings service (`settings.BuildPage`) so a module
+  declares rows and gets native controls, live callbacks, and
+  enable-gating for free, instead of building them by hand. Registration is
+  retried at `PLAYER_LOGIN` when the Settings
   API was not up at `ADDON_LOADED`, and every setting carries a
   value-changed callback so the change applies at once, with no
   reload (`checks/no-reloadui.sh` holds this).
