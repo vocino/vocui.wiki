@@ -113,6 +113,28 @@ branch: `PLAYER_XP_UPDATE`, `PLAYER_MAX_LEVEL_UPDATE`,
 `MAJOR_FACTION_RENOWN_LEVEL_CHANGED` (MajorFactionsDocumentation.lua),
 `UNIT_AURA` (UnitAuraDocumentation.lua).
 
+Names the vendor module adds, verified against the Forever branch at
+1.60.1 (70755) in the same pass as the code that reads them:
+
+| Name | forever |
+| --- | --- |
+| `MERCHANT_SHOW` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MerchantFrameDocumentation.lua (SynchronousEvent) |
+| `C_MerchantFrame.SellAllJunkItems`, `.GetNumJunkItems`, `.IsSellAllJunkEnabled` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MerchantFrameDocumentation.lua (the Mainline merchant UI calls the bulk sale from its Sell Junk button, enabled on `GetNumJunkItems() > 0`; the family addon VocVendor runs the same call live on the Forever client) |
+| `C_Container.GetContainerItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua (returns the ContainerItemInfo struct: quality, stackCount, hasNoValue, hyperlink, itemID) |
+| `GetMoney`, `IsInGuild` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
+| `GetRepairAllCost`, `RepairAllItems`, `CanMerchantRepair`, `CanGuildBankRepair` | bare (C-side globals; Blizzard's own merchant UI in Vanilla and Mainline MerchantFrame.lua/xml calls them bare, including the guild-funds variant) |
+| `SELL_PRICE` | used, Lua: Interface/AddOns/Blizzard_GameTooltip/Mainline/GameTooltip.lua formats it into the native sell-price tooltip line; read presence-gated for the tooltip dedupe scan |
+
+Tooltip hooks, all through `hooksecurefunc` (already in the
+allowlist) onto methods Blizzard's own UI calls on the Forever
+branch: `GameTooltip:SetBagItem` (Camelot BankFrame, Mainline
+ContainerFrame), `GameTooltip:SetInventoryItem` (BankFrame),
+`GameTooltip:SetHyperlink` (DressUpFrames, GroupLootFrame, ItemRef).
+Line scan reads through `GetLeftLine`/`NumLines`, both used in
+Mainline GameTooltip.lua. No `TooltipDataProcessor` exists on the
+Forever branch (no such file in the tree), so the modern post-call
+route is out and the classic setter hooks are the whole design.
+
 Third-party guests (not Blizzard names; verified against the
 addon's own Forever-install source, finding recorded here and in the
 code comments naming the version checked):

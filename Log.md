@@ -23,6 +23,16 @@ Forever-client sources: `Syndicator.API` readiness/bag-cache calls
 and `Auctionator.API.v1` price calls, both presence-gated and pcall-
 guarded at every call site. `## OptionalDeps` keeps guest load order.
 
+## [2026-11-03] page | Modules-Vendor
+
+Absorbed the VocVendor merchant job as the vendor module under the
+contract: quality-0 scan with a Syndicator-first read, Blizzard's own
+bulk sale with a money-delta total, guild-first repairs, audit mode,
+and a deduped Vendor tooltip line. Old gear, disenchanting, and the
+button hook stayed behind. Ledger rows for the new names in the same
+pass; no TooltipDataProcessor exists on Forever, so the classic
+setter hooks are the whole tooltip design.
+
 ## [2026-11-03] page | Modules-XP
 
 Absorbed the VocXP job as the xp module under the contract: trailing
