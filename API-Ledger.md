@@ -76,6 +76,43 @@ branch: `BAG_UPDATE_DELAYED` (ContainerDocumentation.lua),
 `PLAYER_REGEN_ENABLED`, and `PLAYER_SPECIALIZATION_CHANGED`
 (UnitDocumentation.lua).
 
+Names the xp module adds, verified against the Forever branch at
+1.60.1 (70755) in the same pass as the code that reads them:
+
+| Name | forever |
+| --- | --- |
+| `UnitXP`, `UnitXPMax`, `UnitGUID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua |
+| `GetXPExhaustion`, `IsXPUserDisabled` | bare (C-side globals; Blizzard's Shared ExpBar.lua calls them bare) |
+| `IsInInstance` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/InstanceDocumentation.lua |
+| `GetQuestLogRewardXP` | bare (Mainline QuestInfo.lua calls it bare; the Vanilla copy has the call commented out, so the scan is presence-gated) |
+| `UIParent` | ok, Lua: Interface/AddOns/Blizzard_UIParent/UIParent.lua |
+| `StatusTrackingBarManager` | used, XML: Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBar.xml (frame parented to UIParent; Camelot ships no manager of its own, so every read is presence-gated with constant fallbacks) |
+| `STATUS_BAR_CONTAINER_WIDTH`, `STATUS_BAR_NUM_SEGMENTS`, `STATUS_BAR_SIZE_ADJUSTMENT`, `EXHAUSTION_TICK_OFFSET_Y` | ok, Lua: Interface/AddOns/Blizzard_StatusTrackingBar/Camelot/StatusTrackingBarConstants.lua (= 1192, 20, 3, 0) |
+| `MAX_REPUTATION_REACTION` | ok, Lua: Interface/AddOns/Blizzard_UIPanels_Game/Camelot/ReputationFrame.lua (= 8) |
+| `EventRegistry` | used, Lua: Interface/AddOns/Blizzard_SharedXMLBase/GlobalCallbackRegistry.lua (defined there; Shared EditModeManager.lua triggers `EditMode.Enter`/`EditMode.Exit` through it) |
+| `GradualAnimatedStatusBarTemplate` | used, XML: Interface/AddOns/Blizzard_FrameXMLBase/GradualAnimatedStatusBar.xml (virtual StatusBar; a plain bar is the fallback) |
+| `StatusBarDividerTemplate` | used, XML: Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBarTemplate.xml (virtual frame; a hand-built frame is the fallback) |
+| `C_QuestLog.GetNumQuestLogEntries`, `.GetInfo`, `.ReadyForTurnIn`, `.GetSelectedQuest`, `.SetSelectedQuest` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/QuestLogDocumentation.lua |
+| `C_Reputation.GetWatchedFactionData`, `.GetFactionDataByID`, `.GetNumFactions`, `.GetFactionDataByIndex`, `.IsFactionParagonForCurrentPlayer`, `.GetFactionParagonInfo`, `.IsMajorFaction` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ReputationInfoDocumentation.lua |
+| `C_MajorFactions.GetMajorFactionData`, `.HasMaximumRenown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MajorFactionsDocumentation.lua |
+| `C_GossipInfo.GetFriendshipReputation`, `.GetFriendshipReputationRanks` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GossipInfoDocumentation.lua |
+| `C_PvP.IsWarModeDesired`, `.GetWarModeRewardBonus` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PvpInfoDocumentation.lua |
+| `C_UnitAuras.GetPlayerAuraBySpellID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitAuraDocumentation.lua |
+| `C_Timer.NewTicker` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UITimerDocumentation.lua |
+| `GetMaxLevelForLatestExpansion`, `GetMaxLevelForPlayerExpansion`, `IsTrialAccount` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua |
+| `GetMaxPlayerLevel` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua |
+| `PlayerIsTimerunning` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
+
+Events the xp module registers, all documented on the Forever
+branch: `PLAYER_XP_UPDATE`, `PLAYER_MAX_LEVEL_UPDATE`,
+`PLAYER_UPDATE_RESTING`, `UPDATE_EXHAUSTION`,
+`PLAYER_REGEN_DISABLED` (UnitDocumentation.lua), `QUEST_LOG_UPDATE`,
+`QUEST_TURNED_IN`, `QUEST_ACCEPTED`, `QUEST_REMOVED`,
+`QUEST_COMPLETE` (QuestLogDocumentation.lua), `UPDATE_FACTION`,
+`FACTION_STANDING_CHANGED` (ReputationInfoDocumentation.lua),
+`MAJOR_FACTION_RENOWN_LEVEL_CHANGED` (MajorFactionsDocumentation.lua),
+`UNIT_AURA` (UnitAuraDocumentation.lua).
+
 Third-party guests (not Blizzard names; verified against the
 addon's own Forever-install source, finding recorded here and in the
 code comments naming the version checked):

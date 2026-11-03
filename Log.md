@@ -23,6 +23,14 @@ Forever-client sources: `Syndicator.API` readiness/bag-cache calls
 and `Auctionator.API.v1` price calls, both presence-gated and pcall-
 guarded at every call site. `## OptionalDeps` keeps guest load order.
 
+## [2026-11-03] page | Modules-XP
+
+Absorbed the VocXP job as the xp module under the contract: trailing
+rate and forecast math, rested and quest overlays, native-geometry bar,
+reputation at max level. Forever-only subset: no Regalia (retail-only
+set), no flavor detection, only Rested ever suggested. Verdicts for the
+new names land in API-Ledger in the same pass.
+
 ## [2026-11-03] ingest | StyLua gate
 
 Installed StyLua 2.6.0 via cargo, added `.stylua.toml` (two-space,

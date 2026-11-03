@@ -23,6 +23,8 @@ wrong until the wiki says otherwise (Principles #25).
   StyLua, checks, CI, build currency.
 - [Modules-Gear](Modules-Gear) — the gear module: the Forever-only
   subset of VocGear and its guest integrations.
+- [Modules-XP](Modules-XP) — the xp module: the Forever-only subset
+  of VocXP, rebuilt as rate math, rep math, and a native bar.
 - [Log](Log) — chronological record of wiki operations (append-only,
   newest at the bottom).
 
