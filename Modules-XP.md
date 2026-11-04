@@ -35,6 +35,46 @@ What did cross over:
 - Burst summaries netted to one chat line, rival-bar warning, Edit
   Mode drag cooperation, drag-anywhere position memory.
 
+## Bonuses registry
+
+The tooltip's bonuses section answers one hover: what do I have, what
+am I leaving on the table. The module keeps `xp.REGISTRY`, one entry
+per effect that changes kill-XP gain on the Forever client. Each entry
+names the effect, what it grants, and where it comes from, in the
+player's terms, plus the aura that marks it live and how to spot its
+granting item in the bags.
+
+- One entry so far: Well Fed, the eat-triggered food aura
+  (aura 24870; Wowhead Era lead: classic spell 24870; kill-XP raise
+  confirmed on Forever). Active lines show remaining time from
+  `auraData.expirationTime` against `GetTime()`, the way Blizzard's
+  own BuffFrame reads it on the forever branch.
+- Missing lines name the source ("eat food") and flip to "food in
+  bags" when any food sits in the player's bags. The bag read goes
+  through the core's inventory service (guest cache first, core
+  Blizzard walk second, the gear module's order); food is
+  Consumable 0 / Food & Drink 5 from the forever branch's own
+  ItemConstantsDocumentation. Without a bag source the section
+  still works and the hint stays off.
+- The section is leveling-only: at max level, where the bar follows
+  reputation, it does not appear, and rep bonuses are out of scope.
+  Rested reach and ready quest XP stay on the bar and out of the
+  section; no bonus touches rested, because eating does not feed
+  rested on Era-line data. In instances the aura scan goes blind,
+  so the scan line replaces the list. An empty registry renders no
+  section at all.
+
+Left out, checked against Forever and Era-line sources: War Mode,
+Mentored, and the Faire and Wickerman auras (unconfirmed on
+Forever; spell 24705 is the stamina-regen Invocation on Era-line
+data, not Grim Visage); Joyous Journeys (Era-excluded by Blizzard's
+own notice); Sayge's Faire fortunes (damage and resistance, not XP);
+Brewfest Enthusiast (Cata and later); eating feeding rested (Food
+restores health, Well Fed adds stamina and spirit, rested accrues
+in rest areas); camp objects touching XP (no camp-granted XP effect
+found in Era-line data; most camp buffs are combat stats and stay
+out by the Camp boundary).
+
 ## Contract notes
 
 - State only under `VocUIDB.modules.xp`. Trackers, baselines, and the

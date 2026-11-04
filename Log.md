@@ -138,3 +138,28 @@ mechanics in [Coding](Coding); the module contract
 (`AGENTS.md`) require new pages to conform from landing. Suite at
 299 passed (289 before, 10 new) with `luacheck`, `wowlua_ls`,
 `stylua`, and `checks/run-all.sh` green.
+
+## [2026-11-04] page | XP bonuses registry
+
+The XP bar's hover now answers what the player has and what they are
+leaving on the table. `modules/xp/Bonuses.lua` keeps `xp.REGISTRY`,
+one entry per Forever-verified kill-XP effect, and the tooltip gains
+a Bonuses section: active lines in green with remaining time, missing
+lines dimmed with the source and a food-in-bags hint. The registry
+opens with Well Fed (aura 24870), the food buff that raises kill XP;
+the bag read goes through the core inventory service and its guests,
+the way gear reads bags, and food is Consumable 0 / Food & Drink 5
+from the forever branch's own ItemConstantsDocumentation. The section
+is leveling-only, never re-reports the bar's rested and quest reach,
+and renders nothing when the registry holds nothing verified.
+
+Checked and left out: War Mode, Mentored, and the Faire and
+Wickerman retail auras (unconfirmed on Forever; 24705 is the
+stamina-regen Invocation on Era-line data), Joyous Journeys
+(Era-excluded by Blizzard), Sayge fortunes (combat stats),
+Brewfest Enthusiast (Cata and later), eating feeding rested (no link
+in Era-line data), and camp objects touching XP (none found; combat
+camp buffs stay out by the Camp boundary). The rep side is untouched
+(rep bonuses out of scope). Suite at 305 passed (14 new checks replace
+8 retired) with `luacheck`, `stylua`, and `checks/run-all.sh` green;
+`wowlua_ls` is not installed on this machine, so that gate awaits CI.
