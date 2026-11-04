@@ -31,6 +31,42 @@ ships red, and no commit lands with any of the five failing.
   push and pull request: headless tests under Lua 5.1, luacheck,
   StyLua (installed via cargo), wowlua_ls, and the checks script.
 
+## Releases
+
+Releases are tags (Principles #22): an annotated `vMAJOR.MINOR.PATCH`
+tag ships the addon through
+[.github/workflows/release.yml](https://github.com/vocino/vocui/blob/main/.github/workflows/release.yml),
+which re-runs the five gates and then the
+[BigWigsMods packager](https://github.com/BigWigsMods/packager). The
+tag name is the version verbatim: it replaces `@project-version@` in
+[VocUI.toc](https://github.com/vocino/vocui/blob/main/VocUI.toc), names
+the zip (`VocUI-v1.2.3.zip`), and titles the GitHub release. The
+release notes are the commit subjects since the previous tag
+(`feat:`, `fix:`, `docs:`, `chore:`), so subjects are written for the
+player. Only `v[0-9]*` tags trigger the workflow; anything else is
+ignored. Cutting a tag that ships to CurseForge or Wago names the tag
+explicitly first: publishing there cannot be recalled.
+
+Targets today: GitHub releases only. The workflow already passes
+`CF_API_TOKEN`, and the packager skips CurseForge while that secret is
+empty, so the first tags ship GitHub-only and stay green. The
+CurseForge one-time setup, when wanted: create the project on
+CurseForge, store its API token as the repo secret `CF_API_TOKEN`, and
+add its numeric id as `## X-Curse-Project-ID:` in the toc. No other
+file changes; the next tag uploads to both.
+
+Cutting a release, in order: all five gates green on `main`, the build
+currency check current, then `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git
+push origin vX.Y.Z`. A red gate fails the release job before anything
+ships (Principles #20).
+
+Local dry run before the first real tag: copy `release.sh` into
+`.release/` (ignored), run `bash .release/release.sh -d` from the
+repo root — `-d` skips uploading — and inspect `.release/` for the
+zip, the substituted toc, and the file list. `checks/` and `tools/`
+are in [.pkgmeta](https://github.com/vocino/vocui/blob/main/.pkgmeta)'s
+ignore list, so dev tooling never ships to players.
+
 ## Lua 5.1 notes
 
 The client runs Lua 5.1: `local` by default, no `goto`, no integer

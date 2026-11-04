@@ -163,3 +163,19 @@ camp buffs stay out by the Camp boundary). The rep side is untouched
 (rep bonuses out of scope). Suite at 305 passed (14 new checks replace
 8 retired) with `luacheck`, `stylua`, and `checks/run-all.sh` green;
 `wowlua_ls` is not installed on this machine, so that gate awaits CI.
+## [2026-11-04] page | Tag-driven releases
+
+Versioning follows Principles #22 now that the machinery exists:
+annotated `vMAJOR.MINOR.PATCH` tags ship the addon. New
+`.github/workflows/release.yml` re-runs the five gates on every
+version-tag push (Principles #20: nothing red ships) and then runs the
+BigWigsMods packager, whose current `release.sh` was read to confirm
+the token names (`CF_API_TOKEN`, `GH_API_TOKEN`) and the skip-empty
+behavior. Targets are GitHub releases today plus CurseForge when its
+one-time setup lands (project, `CF_API_TOKEN` secret, toc project
+id); the packager skips CurseForge while the secret is empty, so early
+tags stay green. Changelogs are the commit subjects since the previous
+tag. `.pkgmeta` also ignores `checks/` and `tools/`, and `.gitignore`
+takes `.release/` for local dry runs. Toolchain documents the release
+order, the CurseForge setup, and the dry run. No tag cut: the first
+`v0.1.0` (or `v1.0.0`) waits on explicit approval naming it.
