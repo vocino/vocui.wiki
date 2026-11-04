@@ -47,9 +47,13 @@ player. Only `v[0-9]*` tags trigger the workflow; anything else is
 ignored. Cutting a tag that ships to CurseForge or Wago names the tag
 explicitly first: publishing there cannot be recalled.
 
-Targets today: GitHub releases only. The workflow already passes
-`CF_API_TOKEN`, and the packager skips CurseForge while that secret is
-empty, so the first tags ship GitHub-only and stay green. The
+Targets today: GitHub releases only. The workflow passes both the
+current and the legacy token names (`CF_API_TOKEN` plus `CF_API_KEY`,
+`GH_API_TOKEN` plus `GITHUB_OAUTH`) because the pinned v2 action
+still reads the legacy ones — verified in its own `release.sh`
+after a green-but-empty first release run. The packager skips
+CurseForge while that secret is empty, so the first tags ship
+GitHub-only and stay green. The
 CurseForge one-time setup, when wanted: create the project on
 CurseForge, store its API token as the repo secret `CF_API_TOKEN`, and
 add its numeric id as `## X-Curse-Project-ID:` in the toc. No other
