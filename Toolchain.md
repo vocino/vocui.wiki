@@ -67,6 +67,11 @@ zip, the substituted toc, and the file list. `checks/` and `tools/`
 are in [.pkgmeta](https://github.com/vocino/vocui/blob/main/.pkgmeta)'s
 ignore list, so dev tooling never ships to players.
 
+Line endings are load-bearing: `.gitattributes` pins `*.lua` to CRLF
+so Linux checkouts match `.stylua.toml` (`line_endings = "Windows"`)
+and the format gate agrees everywhere. Shell scripts are deliberately
+unpinned — GNU bash on the CI runners wants the LF it gets there.
+
 ## Lua 5.1 notes
 
 The client runs Lua 5.1: `local` by default, no `goto`, no integer

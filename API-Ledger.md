@@ -100,6 +100,7 @@ Names the xp module adds, verified against the Forever branch at
 | `C_GossipInfo.GetFriendshipReputation`, `.GetFriendshipReputationRanks` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GossipInfoDocumentation.lua |
 | `C_PvP.IsWarModeDesired`, `.GetWarModeRewardBonus` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PvpInfoDocumentation.lua |
 | `C_UnitAuras.GetPlayerAuraBySpellID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitAuraDocumentation.lua |
+| `canaccessvalue` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/FrameScriptDocumentation.lua (true when the caller may operate on the value; guards AuraData.expirationTime compare and arithmetic) |
 | `C_Timer.NewTicker` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UITimerDocumentation.lua |
 | `GetMaxLevelForLatestExpansion`, `GetMaxLevelForPlayerExpansion`, `IsTrialAccount` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua |
 | `GetMaxPlayerLevel` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua |

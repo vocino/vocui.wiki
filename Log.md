@@ -179,3 +179,20 @@ tag. `.pkgmeta` also ignores `checks/` and `tools/`, and `.gitignore`
 takes `.release/` for local dry runs. Toolchain documents the release
 order, the CurseForge setup, and the dry run. No tag cut: the first
 `v0.1.0` (or `v1.0.0`) waits on explicit approval naming it.
+## [2026-11-04] fix | Secret-guard the aura time read
+
+The v0.1.0 release run failed its gates before shipping anything:
+stylua wanted CRLF that Linux checkouts did not have (fixed by
+pinning `*.lua` to CRLF in `.gitattributes`), then wowlua_ls
+flagged two secret warnings in `modules/xp/Bonuses.lua`:
+`AuraData.expirationTime` may arrive secret, and comparing or
+subtracting it errors in addon code. The read now goes through
+`canaccessvalue`, verified as a documented FrameScript function on
+the forever branch, with its ledger row in this commit. The guard
+shape matters: the analyzer only narrows the bare
+`canaccessvalue and not canaccessvalue(expires)` form, so the
+presence check rides along in the same condition instead of a
+`type()` wrapper or a nested `if`. Three headless checks cover
+secret, allowed, and absent guard; the suite holds at 308.
+`checks/` also ignores `.release/`, so the documented packager dry
+run no longer trips the tree-walking gates.
