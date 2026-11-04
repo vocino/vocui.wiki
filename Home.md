@@ -23,6 +23,10 @@ wrong until the wiki says otherwise (Principles #25).
   StyLua, checks, CI, build currency.
 - [Modules-Gear](Modules-Gear) — the gear module: the Forever-only
   subset of VocGear and its guest integrations.
+- [Modules-XP](Modules-XP) — the XP module: the leveling bar, its
+  rested and quest overlays, and reputation mode at max level.
+- [Modules-Vendor](Modules-Vendor) — the vendor module: junk
+  selling, repairs, audit mode, and the deduped tooltip price.
 - [Log](Log) — chronological record of wiki operations (append-only,
   newest at the bottom).
 

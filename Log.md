@@ -28,3 +28,11 @@ guarded at every call site. `## OptionalDeps` keeps guest load order.
 Installed StyLua 2.6.0 via cargo, added `.stylua.toml` (two-space,
 CRLF), formatted the Lua tree, and added `stylua --check` as the
 fourth gate, in CI, and in the documented gate lists.
+
+## [2026-11-03] page | XP and Vendor module pages
+
+Backfilled the module pages the XP and Vendor landings shipped
+without: Modules-XP (the VocXP absorption, repo commit eac0da7) and
+Modules-Vendor (the VocVendor absorption, repo commits d052e2b and
+bcbf14d), written from the shipped code and the README status.
+Home's index links both. Every landed module now has its page.
