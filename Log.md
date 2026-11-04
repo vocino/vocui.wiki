@@ -210,3 +210,12 @@ packager@v2 only reads the legacy `CF_API_KEY`/`GITHUB_OAUTH`
 token names — the workflow now passes both generations from the
 same secrets. The tag moved twice before anything published, so
 no player ever saw a broken v0.1.0.
+## [2026-11-04] ingest | build currency 70755 -> 70790
+
+tools/check-build.sh reported the Forever branch moved from
+1.60.1 (70755) to 1.60.1 (70790) with the interface unchanged at
+16001. The inter-build diff touches only BattleNet whisper handling
+(C_BattleNet.GetDefaultTitleWhisperTarget, chat edit-box
+title-friend routing, unit-popup whisper gating), none of it read by
+this package, and every API-Ledger row still resolves at the new
+build, so the ledger header moves to (70790) with no code changes.
