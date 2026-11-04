@@ -28,6 +28,11 @@ this module at all. What did cross over:
 - **Auctionator**: `/vui gear why` lines carry the value
   (`(auction 12g 34s 56c)`, else vendor), from the stable v1 API with
   vendor fallback. Queries only; VocUI never posts or shops.
+- **Baganator**: Gear registers its upgrade verdict as Baganator's
+  upgrade plugin, so the bag badges match what the next scan would
+  equip; display only, through `guests.WhenLoaded`, silent without it.
+  Verified against installed Baganator 839 (see
+  [API-Ledger](API-Ledger)).
 
 ## Decisions kept
 

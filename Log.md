@@ -219,3 +219,16 @@ tools/check-build.sh reported the Forever branch moved from
 title-friend routing, unit-popup whisper gating), none of it read by
 this package, and every API-Ledger row still resolves at the new
 build, so the ledger header moves to (70790) with no code changes.
+## [2026-11-04] ingest | Baganator guest verdicts (839)
+
+The live load carries Baganator 839, whose bags the player actually
+sees. Gear registers its upgrade verdict as Baganator's upgrade
+plugin and Vendor registers its junk verdict as the junk plugin, so
+the badges match what the modules themselves would do; both are
+display-only and silent without Baganator, through the new shared
+core guests.WhenLoaded waiter (now when loaded, else on
+ADDON_LOADED, never an error). Chattynator, Platynator, and Zygor
+need nothing: no shared slashes, globals, or compartment names, and
+Zygor's only equip path is a popup-confirmed quest reward, not a
+background rival. Ledger gains the two Baganator rows; the suite
+holds at 335.

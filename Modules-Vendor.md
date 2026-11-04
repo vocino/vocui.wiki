@@ -36,4 +36,5 @@ and defaults off.
   own Sell Price line) suppresses it.
 - Guests annotate, never decide: Syndicator feeds the scan, the
   Auctionator value appears only as audit context, quality 0 alone
-  ever sells.
+  ever sells, and the same verdict coins Baganator's bags through its
+  junk plugin (display only, registered through `guests.WhenLoaded`).

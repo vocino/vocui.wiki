@@ -150,6 +150,8 @@ code comments naming the version checked):
 | `Syndicator.API.GetByCharacterFullName` | used, same source: reads SYNDICATOR_DATA.Characters; bags[1..5] are Backpack, Bag_1..Bag_4 per Core/Constants.lua AllBagIndexes; slots carry itemLink per Tracking/BagCache.lua GetInfo |
 | `Auctionator.API.v1.GetAuctionPriceByItemLink` | used, installed Auctionator 341: Source/API/v1/README.md marks the v1 surface stable, GetAuctionPrice.lua, callerID first, ComposeError on misuse |
 | `Auctionator.API.v1.GetVendorPriceByItemLink` | used, same source: GetVendorPrice.lua, reads AUCTIONATOR_VENDOR_PRICE_CACHE |
+| `Baganator.API.RegisterUpgradePlugin` | used, installed Baganator 839: API/Main.lua, callback(itemLink) true/false/nil; re-registering overwrites our own id |
+| `Baganator.API.RegisterJunkPlugin` | used, installed Baganator 839: API/Main.lua, callback(bagID, slotID, itemID, itemLink) true/false; display only |
 
 `GameTooltip`, `Settings`, `SettingsPanel`, and `SOUNDKIT` are the
 global frames and tables the rows above hang off; they are part of
