@@ -12,6 +12,9 @@ wrong until the wiki says otherwise (Principles #25).
   the module contract, the self-contained statement, repository layout.
 - [Craft](Craft) — the look and feel: palette, type, panels, sounds,
   hover, chat voice, tooltips, anti-patterns. Read before any UI work.
+- [Elements](Elements) — the native element catalog: the game's own
+  text styles, colors, and frame templates, listed by role, extracted
+  from the client source. Name an element and the name is the build.
 - [Coding](Coding) — how Lua is written here: file shape, naming,
   slash grammar, settings mechanics, module skeleton.
 - [API-Verification](API-Verification) — the API procedure: sources of

@@ -62,3 +62,17 @@ three module pages, Craft, Coding, and the module code comments now
 describe every module by its job alone. While in Modules-XP, its
 bonuses section and guest read were documented, which the XP
 extension landing had missed.
+
+## [2026-11-04] docs | Elements: the native element catalog
+
+New page, Elements, extracted from the Forever client source at
+build 1.60.1 (70755): the game's font objects listed by role (title,
+heading, body, subtext, caption, tooltip, numbers), each with its
+typeface, size, and color; the named font colors and the item
+quality colors; and the frame templates VocUI surfaces are built
+from (panels, buttons, tabs, checkboxes, dropdowns, tooltip
+nine-slice layouts). The intent is a pick list: a design or a spec
+names an element from this page and the name is the implementation,
+so designed UI lands in code with the game's own text and chrome
+rather than an approximation. Home links it; Craft's type levels
+map onto its table.
