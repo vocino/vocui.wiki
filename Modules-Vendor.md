@@ -1,14 +1,13 @@
 # Vendor module
 
-The Forever build of the VocVendor job, rebuilt under the module
-contract: the merchant visit, automated. One module, one job, one
-settings page under VocUI, `/vui vendor` subcommands.
+The vendor module: the merchant visit, automated. One module, one
+job, one settings page under VocUI, `/vui vendor` subcommands.
 
-## Forever-only subset
+## Scope
 
 Poor-quality junk sells the moment the merchant window opens, and
 gear repairs right after, each announced with one chat line. What
-stayed behind in VocVendor:
+it does not do:
 
 - Selling old gear, disenchanting, and expansion handling: the
   module sells junk and repairs, nothing else.

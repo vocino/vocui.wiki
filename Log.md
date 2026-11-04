@@ -48,3 +48,17 @@ superseded. The Vendor landing already worked this way (repo commit
 bcbf14d moved combat, guest, bag-walk, and page reads into core);
 the charter now says what the code did. AGENTS.md carries the same
 rule in its contract short form and its Adding-a-module steps.
+
+## [2026-11-04] page | VocUI described as self-contained
+
+At the player's direction, the family framing is removed across the
+wiki and the repo. Principles: the absorption and graduation paths
+are deleted and replaced by a Self-contained section (modules are
+native to VocUI, designed here, and stay here; other addons are
+runtime guests at most, never lineage); principle 16 now states
+VocUI's own look and feel; principles 4, 7, and 23 and the contract's
+worked example no longer reference a family. README, AGENTS.md, the
+three module pages, Craft, Coding, and the module code comments now
+describe every module by its job alone. While in Modules-XP, its
+bonuses section and guest read were documented, which the XP
+extension landing had missed.

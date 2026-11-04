@@ -11,13 +11,12 @@ default could replace.
 
 ## Where this comes from
 
-This page distills the Voc family's craft sources into the copy this
-repo works from: the family's visual identity spec and
-its craft study of Peterodox's addons (Plumber, Narcissus,
-DialogueUI). The paradigms are his and the family's; the code here is
-original and built on Blizzard's own textures. Plumber is GPL and
-nothing is copied from it: emulate the approach, never the code or
-the art.
+This page is VocUI's craft reference: the visual identity and
+interaction standards this package works from, including paradigms
+studied from Peterodox's addons (Plumber, Narcissus, DialogueUI).
+The standards here are VocUI's own; the code is original and built
+on Blizzard's own textures. Plumber is GPL and nothing is copied
+from it: emulate the approach, never the code or the art.
 
 This page is the wiki's own now. It was distilled once, at setup,
 and it evolves here from what ships in this package; nothing outside
@@ -109,8 +108,7 @@ quiet otherwise.
 
 ## The paradigms
 
-Distilled from the Plumber study and the family skill, stated as
-rules for this package:
+Stated as rules for this package, drawing on the Plumber study:
 
 1. **Settings are data, applied live.** Options are declarative
    tables (type, label, tooltip, key, validity), never hand-built

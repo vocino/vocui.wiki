@@ -1,21 +1,27 @@
 # XP module
 
-The Forever build of the VocXP job, rebuilt under the module
-contract: the leveling readout on its own bar. One module, one job,
-one settings page under VocUI, `/vui xp` subcommands.
+The XP module: the leveling readout on its own bar. One module,
+one job, one settings page under VocUI, `/vui xp` subcommands.
 
-## Forever-only subset
+## Scope
 
 The bar carries XP per hour and time to level, with rested reach
 and ready-to-turn-in quest XP overlaid, refreshed every second. At
 max level the same bar follows reputation instead, with Rep/hr.
-What did not cross over:
 
-- The Regalia set is retail-only and does not exist here, so it has
-  no line and no option.
+While leveling, the bar's tooltip carries a bonuses section. The
+module keeps a registry of Forever effects that change XP gain,
+every entry verified against Forever sources before it is added.
+Active effects show with time left; missing effects show dimmed in
+the same list, and when the food granting a missing bonus is in the
+player's bags, the line says so. At max level the section does not
+appear.
+
+What is not in it:
+
 - War Mode, Mentored, and the event buffs are unconfirmed on
   Forever: a lit one shows on the bar, but none is ever suggested
-  to the player.
+  to the player, and none has a registry entry.
 - Detection stays presence-gated throughout: a missing API means a
   missing overlay, never an error.
 
@@ -26,8 +32,12 @@ defaults table on purpose. State only under `VocUIDB.modules.xp`.
 
 ## Guests
 
-None. The module reads the player's own XP, rested, quest, and
-reputation state from the game and needs no other addon's data.
+The bar itself needs none: it reads the player's own XP, rested,
+quest, and reputation state from the game. The tooltip's in-bags
+hint reads bag contents through the core's shared inventory
+service (Syndicator when present, the core's own walk otherwise);
+without it, the hint simply does not appear and the bonuses
+section still works.
 
 ## Decisions kept
 

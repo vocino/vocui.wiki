@@ -20,9 +20,10 @@ keeps the player's profile and the package status, and points here.
    doing this season. When his goals move from leveling to endgame, the
    modules follow. Nothing is built ahead of the habit it serves.
 4. **Answers first, attention last.** Screens and readouts order
-   information the family way: the answer first, supporting context
-   second, actions third, configuration last. Nothing acts in combat,
-   nothing spams at login, nothing pops up uninvited.
+   information the same way everywhere in this package: the answer
+   first, supporting context second, actions third, configuration
+   last. Nothing acts in combat, nothing spams at login, nothing
+   pops up uninvited.
 5. **Beside the second screen, not instead of it.** Planning lives on
    wow.vocino.com. VocUI handles the decisions that happen at the
    keyboard, in the moment, and stays out of the planning surface's
@@ -31,9 +32,9 @@ keeps the player's profile and the package status, and points here.
    sorting, and reporting may run on their own and announce themselves.
    Destroying, selling, mailing, or spending always asks first.
 7. **Guests, not dependencies.** The player's other addons (guide,
-   bags, waypoint, and the four Voc family addons) are welcome and
-   integrated with softly when present. VocUI requires none of them and
-   degrades silently when any of them is absent or broken.
+   bags, waypoint) are welcome and integrated with softly when
+   present. VocUI requires none of them and degrades silently when
+   any of them is absent or broken.
 8. **Modules earn their place in play.** A module that stops being
    used gets removed, and the removal is recorded here with its reason.
    Scope discipline applies to the whole package, not only to code.
@@ -80,14 +81,13 @@ keeps the player's profile and the package status, and points here.
 
 ## Craft principles
 
-16. **The family look and feel.** VocUI inherits the Voc family's craft
-    whole: the palette defined once and referenced by name, Blizzard
-    panels and font objects, a sound confirming every meaningful
-    interaction, the family chat voice (one line, a fact or a next
-    step, no trailing period). The paradigms live in this wiki, in
-    [Craft](Craft), and they are this wiki's own: they were distilled from
-    the Voc family's craft at the start, and they evolve here, in
-    this page, from what ships in this package.
+16. **VocUI's own look and feel.** The package's craft is defined in
+    this wiki and owned by this package: the palette defined once
+    and referenced by name, Blizzard panels and font objects, a
+    sound confirming every meaningful interaction, the chat voice
+    (one line, a fact or a next step, no trailing period). The
+    paradigms live in [Craft](Craft) and evolve there, from what
+    ships in this package.
 17. **Stock first.** Default chrome is Blizzard's own, so the package
     looks native beside the game's windows. Custom visuals are spent
     only where the game's own cannot say the thing.
@@ -128,8 +128,8 @@ keeps the player's profile and the package status, and points here.
     one entry point, one settings home, one visual and sound language.
     The test is feel: using two modules back to back, the player
     cannot tell where one ends and the other begins. Integration is
-    the reason this package exists; the family is where independence
-    lives.
+    the reason this package exists: one self-contained system, not a
+    shelf of separate addons.
 24. **The settings tree is the map of the package.** The core
     registers one parent category, VocUI, in the game's addon
     settings. Every module owns one page under it, a subcategory named
@@ -173,46 +173,38 @@ it grows:
   core service and both use it; modules do not carry copies of each
   other's systems.
 
-The worked example to hold in mind: the gear system from VocGear,
-auto-equipping upgrades, now lives here as the gear module,
-same job, rebuilt under this contract so it sits in
-the tree beside everything else. Only its Forever behavior came
-across: item level decides (Pawn has no Forever build), and its
-Retail-only parts (the Pawn scales and margin, the Great Vault
-helper) stayed behind in VocGear.
+The worked example to hold in mind: the gear module. It equips bag
+upgrades out of combat, judges them by item level (Forever has no
+stat weights to configure), and sits in the tree beside everything
+else. One job, under this contract, in this package.
 
-## Deliberate breaks from the Voc family
+## Self-contained
 
-VocUI is a sibling of the four family addons, not a fifth member, and
-it breaks two family rules on purpose:
+VocUI is a self-contained package in the shape of a suite: one
+addon, its own core, its own modules, its own craft and rules, all
+carried in this repo and this wiki. The wiki stands on its own:
+[Craft](Craft) carries the look and feel, [Coding](Coding) carries the
+mechanics, [API-Verification](API-Verification) and [API-Ledger](API-Ledger) carry the API
+discipline, and the repo `checks/` carries the enforcement. Nothing
+outside this wiki is consulted on how to build it (Blizzard's own
+sources remain the API authority).
 
-- **One job per addon** becomes one job per module. The family stays
-  tiny and independent; this package is where integration is allowed
-  to live, and the modularity principles above are what keep that from
-  becoming a tangle.
-- **Every version of the game** becomes Forever only (principle 2).
-  The family keeps shipping dual clients; VocUI spends all of its
+Modules are native to VocUI. They are designed here, for this
+package, and they stay here: a module does not graduate into a
+standalone addon, and a job is never absorbed from another project.
+Other addons, including other addons by the same author, play no
+part in any module's design or description; at runtime they are
+guests at most (principle 7), present or absent, never lineage.
+When a job is worth doing, it is designed from how the player plays
+and described by what it does.
+
+Two consequences of the suite shape, stated once:
+
+- **One job per module,** not per addon. Integration is allowed to
+  live here, and the modularity principles above are what keep it
+  from becoming a tangle.
+- **Forever only** (principle 2). The package spends all of its
   effort on the one client its player is playing.
-
-Everything else the family holds (naming, slash grammar, chat voice,
-sounds, palette, settings mechanics) was brought into this repo when
-it was set up, so the wiki stands on its own: [Craft](Craft) carries the
-look and feel, [Coding](Coding) carries the mechanics, [API-Verification](API-Verification)
-and [API-Ledger](API-Ledger) carry the API discipline, and the repo `checks/`
-carries the enforcement. Nothing outside this wiki is consulted on
-how to build it (Blizzard's own sources remain the API authority).
-The family and this package evolve separately from here;
-where they later disagree, each is right in its own house.
-
-The graduation path runs the other way: when a module proves useful
-enough to stand alone for other players, it graduates into a family
-addon of its own, with its own repo, and leaves VocUI behind.
-
-The absorption path runs this way: when the player wants a family
-addon's job inside the one system, the job is re-implemented as a
-module under the contract above. The family original stays
-independent and unchanged; the module is a sibling implementation
-for one player's package, not a replacement.
 
 ## Repository layout
 
@@ -231,10 +223,10 @@ VocUI/
   LICENSE             MIT
 ```
 
-Naming follows the family: the package is `VocUI`, its saved variables
-are `VocUIDB`, its slash commands are `/vui` and `/vocui`, and every
-global it owns carries the `VocUI` prefix. Module folders are named for
-their job in lower case.
+Naming: the package is `VocUI`, its saved variables are `VocUIDB`,
+its slash commands are `/vui` and `/vocui`, and every global it owns
+carries the `VocUI` prefix. Module folders are named for their job
+in lower case.
 
 ## How this document evolves
 

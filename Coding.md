@@ -88,7 +88,7 @@ Chat lines go through the core chat helper (`ns.say`), which prints
 the package name as a colored prefix followed by the message:
 
 ```lua
-ns.PREFIX_COLOR = "ff66ccff"   -- the family color
+ns.PREFIX_COLOR = "ff66ccff"   -- the chat prefix color
 function ns.say(msg)
   print("|c" .. ns.PREFIX_COLOR .. name .. "|r: " .. tostring(msg))
 end

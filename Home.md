@@ -9,7 +9,7 @@ wrong until the wiki says otherwise (Principles #25).
 ## Index
 
 - [Principles](Principles) — the charter: the 25 numbered principles,
-  the module contract, absorption and graduation, repository layout.
+  the module contract, the self-contained statement, repository layout.
 - [Craft](Craft) — the look and feel: palette, type, panels, sounds,
   hover, chat voice, tooltips, anti-patterns. Read before any UI work.
 - [Coding](Coding) — how Lua is written here: file shape, naming,
@@ -21,8 +21,8 @@ wrong until the wiki says otherwise (Principles #25).
 - [Debugging](Debugging) — the BugGrabber/BugSack loop for Lua errors.
 - [Toolchain](Toolchain) — the gates: tests, luacheck, wowlua_ls,
   StyLua, checks, CI, build currency.
-- [Modules-Gear](Modules-Gear) — the gear module: the Forever-only
-  subset of VocGear and its guest integrations.
+- [Modules-Gear](Modules-Gear) — the gear module: item-level
+  equipping, its scope, and its guest integrations.
 - [Modules-XP](Modules-XP) — the XP module: the leveling bar, its
   rested and quest overlays, and reputation mode at max level.
 - [Modules-Vendor](Modules-Vendor) — the vendor module: junk

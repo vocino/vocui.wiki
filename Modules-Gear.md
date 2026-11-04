@@ -1,14 +1,13 @@
 # Gear module
 
-The Forever build of the VocGear job, rebuilt under the module
-contract: equips bag upgrades out of combat. One module, one job, one
-settings page under VocUI, `/vui gear` subcommands.
+The gear module: equips bag upgrades out of combat. One module,
+one job, one settings page under VocUI, `/vui gear` subcommands.
 
-## Forever-only subset
+## Scope
 
-Item level decides; Pawn has no Forever build, so the Pawn path, its
-scale and margin options, and the Great Vault helper do not exist in
-this module at all. What did cross over:
+Item level decides. Forever has no stat weights to configure, so
+there is no weight path, no scale or margin options, and no vault
+helper in this module at all. What it does:
 
 - Item-level verdicts with usability gates (class armor with the
   pre-40 leveling rule, Forever ranged slot 18, heirloom-unique-set
