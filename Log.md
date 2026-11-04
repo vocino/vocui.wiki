@@ -196,3 +196,17 @@ presence check rides along in the same condition instead of a
 secret, allowed, and absent guard; the suite holds at 308.
 `checks/` also ignores `.release/`, so the documented packager dry
 run no longer trips the tree-walking gates.
+## [2026-11-04] page | v0.1.0 ships
+
+The first release is out: `v0.1.0` on GitHub with
+`VocUI-v0.1.0-forever.zip`, notes generated from the commit
+subjects. Getting there fixed three real gaps the gates caught:
+Linux checkouts landed LF against the Windows stylua config (fixed
+by pinning `*.lua` to CRLF in `.gitattributes`), wowlua_ls flagged
+secret-unsafe aura time math (fixed with a `canaccessvalue`
+short-circuit guard and three headless checks), and the first two
+release runs stayed green but uploaded nothing because
+packager@v2 only reads the legacy `CF_API_KEY`/`GITHUB_OAUTH`
+token names — the workflow now passes both generations from the
+same secrets. The tag moved twice before anything published, so
+no player ever saw a broken v0.1.0.
