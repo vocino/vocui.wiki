@@ -23,7 +23,10 @@ doubt, write the dumber version.
   polls, and nothing ticks on `OnUpdate` to re-read state.
 - Almost no framework. Straight-line code and small helpers: no OOP
   emulation, no metatable magic, no generic event bus, no vendored
-  libraries. A second small function beats an abstraction.
+  libraries. A second small function beats an abstraction, but the
+  second module with the same need extracts a core service instead
+  ([Principles](Principles) #11): the combat read, guest presence, bag
+  walk, and page builder each exist once, in core/.
 - Testable seams. Behavior lives behind `ns.*` functions (and module
   functions) that stubbed WoW APIs can drive from `tests/`; the
   Blizzard entry points are thin wrappers around them.
@@ -137,7 +140,8 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   holding the wrong type is reset to its
   default. Unknown keys are left alone for forward compatibility.
 - Options are declarative rows (the module's `OPTIONS` table) rendered
-  through the core settings service (`settings.BuildPage`) so a module
+  through the core settings service (`settings.BuildModulePage`; rows
+  drawn by the inner `settings.BuildPage`) so a module
   declares rows and gets native controls, live callbacks, and
   enable-gating for free, instead of building them by hand. Registration is
   retried at `PLAYER_LOGIN` when the Settings

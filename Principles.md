@@ -164,7 +164,10 @@ it grows:
   changed, the player entered the world) and may call core services.
   It never calls another module (principle 11). Two modules that need
   the same fact get it from the core or compute it in the small, each
-  for itself.
+  for itself. The second module with a need the first met for itself
+  moves that need to a core service and migrates the first to it; a
+  new module surveys core/ before writing logic, so shared systems
+  stay shared instead of rebuilt.
 
 The worked example to hold in mind: the gear system from VocGear,
 auto-equipping upgrades, now lives here as the gear module,
@@ -212,7 +215,10 @@ for one player's package, not a replacement.
 ```
 VocUI/
   VocUI.toc           Forever client metadata (Interface 16001)
-  core/               loader, settings store, palette, sounds, chat, slash
+  core/               loader, settings store and page builder, shared reads
+                      (combat, guest presence, bag walk), guest services
+                      (Syndicator inventory, Auctionator prices), palette,
+                      sounds, chat, slash
   modules/            one folder per module, descriptor first
   tests/              headless tests for core and modules
   README.md           the constitution (charter kept in this wiki)

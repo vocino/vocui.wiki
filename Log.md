@@ -46,3 +46,14 @@ new names land in API-Ledger in the same pass.
 Installed StyLua 2.6.0 via cargo, added `.stylua.toml` (two-space,
 CRLF), formatted the Lua tree, and added `stylua --check` as the
 fourth gate, in CI, and in the documented gate lists.
+
+## [2026-11-04] fix | shared systems stay in core
+
+Gear, xp, and vendor each rebuilt the same four reads until they
+were extracted to `core/` (`Combat.lua`, `Guests.lua`,
+`Inventory.lua`, and `Settings.lua BuildModulePage`) and all three
+modules migrated to them. Recorded the extract-on-second-
+use rule in the module contract and the core inventory, and fixed
+the settings-service name in Coding. No behavior changed and no new
+Blizzard names were introduced, so no ledger rows; the suite stayed
+at 289 passed throughout the migration.
