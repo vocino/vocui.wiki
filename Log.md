@@ -36,3 +36,15 @@ without: Modules-XP (the VocXP absorption, repo commit eac0da7) and
 Modules-Vendor (the VocVendor absorption, repo commits d052e2b and
 bcbf14d), written from the shipped code and the README status.
 Home's index links both. Every landed module now has its page.
+
+## [2026-11-03] page | Principle 11: shared needs promote to core
+
+At the player's direction, principle 11 and the module contract's
+Neighbors bullet now state the promotion rule plainly: a need shared
+by two modules becomes a core service with one implementation,
+promoted on its second use; duplication survives only for the
+trivial. The earlier "duplicated in the small" allowance is
+superseded. The Vendor landing already worked this way (repo commit
+bcbf14d moved combat, guest, bag-walk, and page reads into core);
+the charter now says what the code did. AGENTS.md carries the same
+rule in its contract short form and its Adding-a-module steps.

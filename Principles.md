@@ -49,7 +49,13 @@ keeps the player's profile and the package status, and points here.
     own files, and its own section of the settings store. It registers
     itself; the core never reaches inside it.
 11. **Modules meet only at the core.** No module calls another module.
-    Shared needs become core services or stay duplicated in the small.
+    A need shared by two modules is a core service, never a copy: the
+    first module builds what it needs in its own folder, and the
+    moment a second module needs the same thing, it is promoted to
+    the core, given a name, and both modules use the one
+    implementation. Duplication survives only for the trivial, a few
+    lines with no behavior worth naming. Anything with behavior,
+    state, or a guest integration exists exactly once, in the core.
     Deleting a module means deleting its folder and its descriptor
     line; nothing else references it.
 12. **One broken module never breaks the package.** Modules initialize
@@ -162,9 +168,10 @@ it grows:
   protected call from the core loader (principle 12).
 - **Neighbors:** a module may react to core broadcasts (a setting
   changed, the player entered the world) and may call core services.
-  It never calls another module (principle 11). Two modules that need
-  the same fact get it from the core or compute it in the small, each
-  for itself.
+  It never calls another module (principle 11). When a second module
+  needs something a first module built, that thing is promoted to a
+  core service and both use it; modules do not carry copies of each
+  other's systems.
 
 The worked example to hold in mind: the gear system from VocGear,
 auto-equipping upgrades, now lives here as the gear module,
