@@ -57,3 +57,84 @@ use rule in the module contract and the core inventory, and fixed
 the settings-service name in Coding. No behavior changed and no new
 Blizzard names were introduced, so no ledger rows; the suite stayed
 at 289 passed throughout the migration.
+
+## [2026-11-04] fix | settings panel audit and standard
+
+Audited the core settings service and all three module panels
+against the new settings standard (now in [Craft](Craft),
+"Settings panels"). Verified the native control vocabulary against
+the `forever` branch at 1.60.1 (70755); build currency was CURRENT
+at the start of the pass. Every row below keeps its key, meaning,
+and default; only presentation changed.
+
+Findings, option by option (today's control, the control the value
+wants, verdict):
+
+| Module | Option | Today | Wants | Verdict |
+| --- | --- | --- | --- | --- |
+| gear | enabled | checkbox | checkbox | conforming |
+| gear | announce | checkbox | checkbox | conforming |
+| gear | audit | checkbox | checkbox | conforming |
+| gear | autoTwoSlot | checkbox | checkbox | conforming |
+| gear | keepHeirlooms | checkbox | checkbox | conforming |
+| gear | protectSets | checkbox | checkbox | conforming |
+| gear | swapWeapons | checkbox | checkbox | conforming |
+| gear | equipSound | dropdown | dropdown | conforming |
+| gear | sessionIlvl | checkbox | checkbox | conforming |
+| gear | sheetButton | checkbox | checkbox | conforming |
+| xp | enabled | checkbox | checkbox | conforming |
+| xp | announce | checkbox | checkbox | conforming |
+| xp | hideDefault | checkbox | checkbox | conforming |
+| xp | repMode | checkbox | checkbox | conforming |
+| xp | followLatest | checkbox | checkbox | conforming |
+| xp | locked | checkbox | checkbox | conforming |
+| vendor | enabled | checkbox | checkbox | conforming |
+| vendor | sellJunk | checkbox | checkbox | conforming |
+| vendor | autoRepair | checkbox | checkbox | conforming |
+| vendor | guildFunds | checkbox | checkbox | conforming |
+| vendor | audit | checkbox | checkbox | conforming |
+| vendor | tooltipPrice | checkbox | checkbox | conforming |
+
+No checkbox stands in for a range or a choice: the only
+range-or-choice values in the package (gear's equip sound) already
+had the dropdown. The xp anchor (`point`, `x`, `y`) is position
+set by dragging, not a range the player picks, so it stays off the
+panel by design.
+
+Service findings, fixed in the same pass: the service could render
+only checkboxes and dropdowns, so a number row would have
+registered type `number` then hit `CreateCheckbox`, whose
+initializer asserts boolean. Added `slider` rows (`min`/`max`/`step`
+through `Settings.CreateSliderOptions` and `Settings.CreateSlider`,
+ledger rows added; no current option needs one, covered by a
+headless test). Added `header` rows so pages declare section
+labels as data. Moved the dropdown container builder into the core
+(`settings.DropdownOptions` from declarative `choices` data);
+gear's panel lost its private control code and its row declares
+the choices. Unavailable modules got full live-looking pages whose
+toggle wrote store into an uninitialized module; the core now
+skips their pages, mirroring `Modules.InitAll` (charter #12).
+
+Every page now leads with its toggle and job, groups its rows
+under headers (gear: Announcements, Equipping, Feedback,
+Character sheet; xp: Display, Reputation, Position; vendor: At the
+merchant, Reporting), and carries a tooltip on every row (22 of
+22). Vendor's bare "Enabled" label became "Sell and repair at
+vendors", matching the sibling toggles. Disabled-module gating
+(disable, never hide), live apply with no reload, one parent, and
+stable page order were already conforming and stayed untouched.
+
+Known compromise: free text. The native Settings interface offers
+no edit-box factory on Forever (the inventoried factories are
+checkbox, slider, dropdown, color swatch, and section headers), so
+free-text options stay on the slash line per the existing rule,
+with the panel saying so. The color swatch is inventoried but
+unwrapped: no option wants one, and a future color option extends
+the service the way the slider did.
+
+Rules captured: the standard lives in [Craft](Craft); the row
+mechanics in [Coding](Coding); the module contract
+([Principles](Principles)) and the Adding-a-module procedure
+(`AGENTS.md`) require new pages to conform from landing. Suite at
+299 passed (289 before, 10 new) with `luacheck`, `wowlua_ls`,
+`stylua`, and `checks/run-all.sh` green.

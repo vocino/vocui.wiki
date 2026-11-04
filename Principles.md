@@ -156,7 +156,8 @@ it grows:
 - **Settings:** the module asks the core for its page in the settings
   tree (principle 24) and fills it with declarative option rows. The
   core owns the parent category and the store; the module owns its
-  rows.
+  rows. New pages conform to the settings standard ([Craft](Craft),
+  "Settings panels") from the day the module lands.
 - **Load order:** core files first in `VocUI.toc`, then modules in
   alphabetical order by folder. A module's init runs inside a
   protected call from the core loader (principle 12).

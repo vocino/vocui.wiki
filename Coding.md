@@ -148,6 +148,17 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   API was not up at `ADDON_LOADED`, and every setting carries a
   value-changed callback so the change applies at once, with no
   reload (`checks/no-reloadui.sh` holds this).
+- Row kinds pick the native control the value wants ([Craft](Craft),
+  "Settings panels"): `checkbox` for a yes-or-no, `slider` with
+  `min`/`max`/`step` for a number in a range, `dropdown` for one
+  choice among named choices, `header` for a plain section label.
+  Dropdown rows carry an `options` function or declare `choices`
+  data (`{ value, label, tooltip }`); the core builds the container,
+  so the control vocabulary lives in `core/` exactly once. A new
+  module page uses these kinds from the day it lands.
+- A module whose validity predicate fails gets no page: the core
+  settings init skips it the way the loader skips initializing it,
+  so an unavailable module stays hidden, never shown broken.
 - Child options gate on their parent: when the parent is off,
   children show disabled, never hidden, with the reason visible on
   the row. A conditional section header shares one predicate with its

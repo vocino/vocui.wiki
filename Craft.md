@@ -149,6 +149,44 @@ rules for this package:
    without its license and attribution in the file. Other addons are
    guests: detected, integrated with softly, degraded silently.
 
+## Settings panels
+
+One anatomy for every module page, so stepping through the tree
+never means learning a new layout. The module's enable toggle
+first, its job stated in one line, then its options in a consistent
+order, with section headers wherever a page has natural groups.
+Every row carries a tooltip that says what the option does. Two
+module pages feel like two rooms in the same house: the same
+parent, the same order, the same controls.
+
+Native UI wherever possible. Pages are built from the client
+Settings interface's own controls and layout, never hand-drawn
+widgets that imitate them. Custom presentation appears only where
+the native interface genuinely cannot express an option, and each
+case is justified where it ships.
+
+Every option gets the control its value wants:
+
+- A yes-or-no option is a checkbox.
+- A number that lives in a range is a slider, with the range, the
+  step, and the current value visible.
+- One choice among several named choices is a dropdown.
+- Free text appears only where text is truly the value.
+
+Behavior is part of the standard. An option row on a disabled
+module's page does not pretend to be live: child rows disable with
+the toggle, never hide. An unavailable module gets no page at all:
+unavailable is a designed state, hidden rather than shown broken.
+Changing a setting applies live, with no reload.
+
+The control vocabulary lives in the core settings service exactly
+once: a module declares rows (`checkbox`, `slider` with
+`min`/`max`/`step`, `dropdown` with an `options` function or
+`choices` data, `header` for a plain section label) and the core
+renders them through the native controls. A module never grows
+private control code, and a new module page conforms to this
+section from the day the module lands.
+
 ## Anti-patterns
 
 These never ship, no matter how modern they look elsewhere:
