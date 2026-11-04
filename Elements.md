@@ -10,7 +10,7 @@ the same pass as the API ledger.
 
 How to use it: name the element, and the name is the implementation.
 A design, a prompt, or a spec that says "the title in
-`GameFontNormalLarge`, the subtext in `GameFontHighlightSmall`" is
+`GameFontNormalLarge`, the subtext in `GameFontDisable`" is
 already a build instruction, because these names are the game's own
 font objects and templates. Nothing here is invented, and nothing
 outside this page gets used for text or chrome without being added
