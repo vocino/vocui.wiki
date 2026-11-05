@@ -11,7 +11,9 @@ scale and margin options, and the Great Vault helper do not exist in
 this module at all. What did cross over:
 
 - Item-level verdicts with usability gates (class armor with the
-  pre-40 leveling rule, Forever ranged slot 18, heirloom-unique-set
+  pre-40 leveling rule, ranged slot 18 shared by ranged, thrown, and
+  relics (relic per its class, thrown warrior/rogue only), bags,
+  quivers, and ammo refused outright, heirloom-unique-set
   protection, weapon kind and handedness rules).
 - One equip per scan, combat/death/pet-battle guards, loop and settle
   guards, rival stand-down (Outfitter, ItemRack).

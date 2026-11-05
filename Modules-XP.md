@@ -84,9 +84,11 @@ out by the Camp boundary).
   and unregister with it. At cap with reputation tracking off, the
   module goes dormant: hidden bar, native bar back, nothing running.
 - Chat announcements (bursts, rivals, first-seen notes) honor a new
-  `announce` toggle; confirmations always print.
-- Six checkbox rows, no dropdowns: show, announce, hide the default
-  bar, reputation at max level, follow latest gains, lock. Pause and
-  reset stay slash-only: session actions, not state.
+  `announce` toggle; confirmations always print. Level-up posts to
+  guild chat are a separate opt-in toggle, off by default: guild chat
+  is shared space, so nothing posts unless the player asks.
+- Seven checkbox rows, no dropdowns: show, announce, guild ding, hide
+  the default bar, reputation at max level, follow latest gains, lock.
+  Pause and reset stay slash-only: session actions, not state.
 - Data colors the bar owns (`rest` blue, `quest` gold) live in the
   shared palette table, referenced by name.

@@ -232,3 +232,15 @@ need nothing: no shared slashes, globals, or compartment names, and
 Zygor's only equip path is a popup-confirmed quest reward, not a
 background rival. Ledger gains the two Baganator rows; the suite
 holds at 335.
+
+## [2026-11-05] fix | gear matches Zygor on relics, thrown, and never-gear
+
+Zygor auto-equip (inventory monitor, popup with stat comparison, optional fully-automatic mode, spec stat weights, quest-reward advisor) held against VocUI gear (item level decides, auto by default, audit announces instead). The loop is on par or better where it matters to one player: one equip per scan, combat, death, and pet-battle guards, loop and settle guards, rival stand-down, Baganator badges, and value on /vui gear why. Deliberately different where the charter says so: no popup (principle 4), no stat weights (Pawn has no Forever build; equal-ilvl ties already stand). Three real gaps closed in modules/gear/Evaluate.lua: relics and thrown had no home slot and never equipped (they share the ranged slot 18; the Camelot PaperDollFrame paints the relic texture onto the RangedSlot button for relic classes), relic usability now gates per class (Libram 7 paladin, Idol 8 druid, Totem 9 shaman, Sigil 10 death knight, from ItemConstantsDocumentation on the forever branch), thrown gates to warrior and rogue like shields, and bags, quivers, and ammo refuse outright instead of churning the unsure path (/vui gear why no longer says waiting on item data for a bag). Nine headless checks cover the new verdicts; the suite holds at 344. Open, not built: a quest-reward advisor in Zygor style would need new quest-choice APIs and an advise-only design (principle 6: the choice is irreversible), so it stays a follow-up.
+
+## [2026-11-05] page | xp guild-ding option
+
+The xp module gains an opt-in guild chat post on level-up ("Ding <level>" to GUILD): a new `guildDing` checkbox, off by default, firing from PLAYER_LEVEL_UP through a presence-gated SendChatMessage (documented in ChatInfoDocumentation on the forever branch; ledger row added). Guildless, or no chat API, means silence, never an error. Seven checkbox rows now; headless checks cover off-by-default, the post, the guildless and no-API silences, and the UnitLevel fallback.
+
+## [2026-11-05] page | bars module lands
+
+The bars module houses action-bar and cooldown-manager customization, starting with cooldown buff bars that grow from the center instead of the native left-to-right fill: one secure post-hook on CooldownViewerBuffBarItemMixin.RefreshCooldownInfo re-anchors the bar texture every update (center, right, or native left), with a Center/Left/Right dropdown on its own page under VocUI and /vui bars subcommands. Anything unknown stays native; disabling restores the native fill through the same hook. Ledger gains the mixin row; headless checks cover the descriptor, the three growth anchors, the vertical centering, the disable restore, and the install-once load waiter. The suite holds at 373.

@@ -105,6 +105,9 @@ Names the xp module adds, verified against the Forever branch at
 | `GetMaxLevelForLatestExpansion`, `GetMaxLevelForPlayerExpansion`, `IsTrialAccount` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua |
 | `GetMaxPlayerLevel` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua |
 | `PlayerIsTimerunning` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
+| `ShouldRestedXpBarDisplayWhenOverflowing` | ok, Lua: Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBarConstants.lua and the Camelot twin |
+| `UIFrameFadeIn`, `UIFrameFadeOut` | ok, Lua: Interface/AddOns/Blizzard_SharedXMLBase/FrameUtil.lua |
+| `SendChatMessage` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ChatInfoDocumentation.lua |
 
 Events the xp module registers, all documented on the Forever
 branch: `PLAYER_XP_UPDATE`, `PLAYER_MAX_LEVEL_UPDATE`,
