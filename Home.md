@@ -28,6 +28,9 @@ wrong until the wiki says otherwise (Principles #25).
 - [Modules-Vendor](Modules-Vendor) — the vendor module: the Forever
   half of VocVendor, rebuilt as junk sale, repair flow, and tooltip
   line under the contract.
+- [Modules-Bars](Modules-Bars) — the bars module: action-bar and
+  cooldown-manager customization, starting with center-growing
+  cooldown buff bars.
 - [Log](Log) — chronological record of wiki operations (append-only,
   newest at the bottom).
 

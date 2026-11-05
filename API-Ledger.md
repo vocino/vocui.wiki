@@ -119,6 +119,15 @@ branch: `PLAYER_XP_UPDATE`, `PLAYER_MAX_LEVEL_UPDATE`,
 `MAJOR_FACTION_RENOWN_LEVEL_CHANGED` (MajorFactionsDocumentation.lua),
 `UNIT_AURA` (UnitAuraDocumentation.lua).
 
+Names the bars module adds, verified against the Forever branch at
+1.60.1 (70790), in the same pass as the code that reads them:
+
+| Name | forever |
+| --- | --- |
+| `CooldownViewerBuffBarItemMixin.RefreshCooldownInfo` | ok, Lua: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewer.lua (global mixin; the buff-bar item's per-frame update, hooked with hooksecurefunc to re-anchor the bar fill) |
+
+Events the bars module registers: `ADDON_LOADED`, the client-load event the core loader already registers in `core/Main.lua`.
+
 Names the vendor module adds, verified against the Forever branch at
 1.60.1 (70755), re-verified at (70790), in the same pass as the code that reads them:
 
