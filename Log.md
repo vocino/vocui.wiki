@@ -207,7 +207,7 @@ secret-unsafe aura time math (fixed with a `canaccessvalue`
 short-circuit guard and three headless checks), and the first two
 release runs stayed green but uploaded nothing because
 packager@v2 only reads the legacy `CF_API_KEY`/`GITHUB_OAUTH`
-token names — the workflow now passes both generations from the
+token names ï¿½ the workflow now passes both generations from the
 same secrets. The tag moved twice before anything published, so
 no player ever saw a broken v0.1.0.
 ## [2026-11-04] ingest | build currency 70755 -> 70790
@@ -248,3 +248,6 @@ The bars module houses action-bar and cooldown-manager customization, starting w
 ## [2026-11-06] fix | xp guild ding asks the client before sending
 
 Leveling with the guild ding on could log ADDON_ACTION_BLOCKED against the addon: the send ran whenever combat was over, but combat is not the only state that refuses chat, and a refused send raises no Lua error, so the pcall reported success while the client logged the block. The module now asks `C_ChatInfo.InChatMessagingLockdown` (documented on the forever branch; ledger row added) before every send and treats a held line like a combat ding: stashed, flushed later, latest wins. The send itself goes through the documented `C_ChatInfo.SendChatMessage`; the bare global is Blizzard's deprecated shim over the same function, so it only runs when the namespace is missing, never as a retry that would book a second block. Headless checks cover the stash, the held flush, the namespace preference, and the missing-query fail-open; the suite holds at 377. Build currency is current: the mirror head, the toc interface, and the ledger build agree at 1.60.1 (70790).
+## [2026-11-06] page | bars consumable macros
+
+The bars module grows its planned second job: four character macros (VUI Food, VUI Drink, VUI Health, VUI Mana) retargeted at the best usable consumable in bags, so one drag onto the bar lasts. Best means highest usable required level, then item level, then name; only the potion and food-and-drink subclasses can match, and a split match on both halves matches neither. Empty keeps the last item and says so once; creates say which macro to drag; nothing acts in combat. A survey subcommand prints the fields behind every match so the word table tunes from observed bags. Ledger rows for the macro globals, the item spell call, the macro limits, and the consumable subclass enum in the same pass; headless checks cover matchers, ranking, create/retarget/empty/combat/slots, events, and slash; the suite holds at 407. Build currency is current: the mirror head, the toc interface, and the ledger build agree at 1.60.1 (70790).

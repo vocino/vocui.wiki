@@ -127,8 +127,12 @@ Names the bars module adds, verified against the Forever branch at
 | Name | forever |
 | --- | --- |
 | `CooldownViewerBuffBarItemMixin.RefreshCooldownInfo` | ok, Lua: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewer.lua (global mixin; the buff-bar item's per-frame update, hooked with hooksecurefunc to re-anchor the bar fill) |
+| `CreateMacro`, `EditMacro`, `GetMacroInfo`, `GetNumMacros` | bare (C-side globals; Blizzard's Forever MacroUI calls them bare: Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroUI.lua, Blizzard_MacroIconSelector.lua) |
+| `C_Item.GetItemSpell` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua |
+| `Constants.MacroConsts.MAX_ACCOUNT_MACROS` / `.MAX_CHARACTER_MACROS` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MacroConstantsDocumentation.lua (= 120 / = 30) |
+| `Enum.ItemClass.Consumable`, `Enum.ItemConsumableSubclass` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemConstantsDocumentation.lua (Consumable = 0; Potion = 1, Fooddrink = 5) |
 
-Events the bars module registers: `ADDON_LOADED`, the client-load event the core loader already registers in `core/Main.lua`.
+Events the bars module registers: `ADDON_LOADED`, the client-load event the core loader already registers in `core/Main.lua`; the macro bag set `BAG_UPDATE_DELAYED` (ContainerDocumentation.lua), `GET_ITEM_INFO_RECEIVED` (ItemDocumentation.lua), `PLAYER_LEVEL_UP` and `PLAYER_REGEN_ENABLED` (UnitDocumentation.lua), `PLAYER_ENTERING_WORLD` (SystemDocumentation.lua).
 
 Names the vendor module adds, verified against the Forever branch at
 1.60.1 (70755), re-verified at (70790), in the same pass as the code that reads them:

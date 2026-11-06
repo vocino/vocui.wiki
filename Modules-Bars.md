@@ -1,9 +1,11 @@
 # Bars module
 
 Action-bar and cooldown-manager customization, under the module
-contract. First job: the cooldown viewer's buff bars grow from the
-center instead of the native left-to-right fill. One module, one job,
-one settings page under VocUI, `/vui bars` subcommands.
+contract. Two jobs: the cooldown viewer's buff bars grow from the
+center instead of the native left-to-right fill, and four consumable
+macros track the best usable food, drink, health potion, and mana
+potion in bags. One module, one settings page under VocUI,
+`/vui bars` subcommands.
 
 ## How the center fill works
 
@@ -21,6 +23,24 @@ to the client (`SetAllPoints`) for left growth. No new frames, no new
 textures, nothing to clean up. The pip rides the texture's right edge
 by Blizzard's own anchor, so it marks the leading edge.
 
+## How the consumable macros work
+
+Four character macros (`VUI Food`, `VUI Drink`, `VUI Health`,
+`VUI Mana`) hold `#showtooltip` plus `/use` for the best usable item
+in their category, retargeted whenever bags, level, or macro state
+changes. The player drags each macro to the bar once; the slot never
+moves, so placement and keybinds survive every retarget. Best means
+highest usable required level, then item level, then name. Only the
+potion and food-and-drink subclasses can match, so elixirs, flasks,
+bandages, and scrolls never land in a macro, and an item matching
+both halves of a split matches neither: a miscategorized macro is
+worse than an unchanged one. An empty category keeps its last item
+(dim but stay) and says so once per session; creating says which
+macro to drag, retargets stay silent. Nothing acts in combat: a bag
+change mid-fight pends for the regen event. `/vui bars survey`
+prints the fields behind every match, so the word table is tuned from
+observed bags, never from memory.
+
 ## Decisions kept
 
 - Growth reads live on every buff-bar update, so the dropdown applies
@@ -32,5 +52,10 @@ by Blizzard's own anchor, so it marks the leading edge.
 - The hook installs once, whenever `Blizzard_CooldownViewer` loads
   (now when loaded, else on `ADDON_LOADED`). Acquire ordering never
   matters: the first update after the hook restyles every live item.
-- Action-bar customization lives here next, under the same descriptor,
-  when the player asks for it.
+- Macros are character macros, never account macros: bags differ per
+  character. The addon never deletes a macro; a disabled category
+  simply leaves its macro alone.
+- The macro body is only rewritten when the target changed, so the
+  client fires no macro update on an unchanged look.
+- `enabled` is the module master for both jobs; `consumables` and the
+  four category rows gate the macros beneath it.
