@@ -131,6 +131,7 @@ Names the bars module adds, verified against the Forever branch at
 | `C_Item.GetItemSpell` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua |
 | `Constants.MacroConsts.MAX_ACCOUNT_MACROS` / `.MAX_CHARACTER_MACROS` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MacroConstantsDocumentation.lua (= 120 / = 30) |
 | `Enum.ItemClass.Consumable`, `Enum.ItemConsumableSubclass` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemConstantsDocumentation.lua (Consumable = 0; Potion = 1, Fooddrink = 5) |
+| `CreateSettingsButtonInitializer` | used, Lua: Interface/AddOns/Blizzard_Settings_Shared/Blizzard_SettingControls.lua (Blizzard's own settings button control over `SettingButtonControlTemplate`; the core settings service builds action rows through it, so the control vocabulary stays in `core/` exactly once) |
 
 Events the bars module registers: `ADDON_LOADED`, the client-load event the core loader already registers in `core/Main.lua`; the macro bag set `BAG_UPDATE_DELAYED` (ContainerDocumentation.lua), `GET_ITEM_INFO_RECEIVED` (ItemDocumentation.lua), `PLAYER_LEVEL_UP` and `PLAYER_REGEN_ENABLED` (UnitDocumentation.lua), `PLAYER_ENTERING_WORLD` (SystemDocumentation.lua).
 

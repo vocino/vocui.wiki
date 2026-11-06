@@ -182,7 +182,7 @@ Changing a setting applies live, with no reload.
 The control vocabulary lives in the core settings service exactly
 once: a module declares rows (`checkbox`, `slider` with
 `min`/`max`/`step`, `dropdown` with an `options` function or
-`choices` data, `header` for a plain section label) and the core
+`choices` data, `header` for a plain section label, `button` for an explicit action) and the core
 renders them through the native controls. A module never grows
 private control code, and a new module page conforms to this
 section from the day the module lands.

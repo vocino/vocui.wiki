@@ -151,10 +151,14 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
 - Row kinds pick the native control the value wants ([Craft](Craft),
   "Settings panels"): `checkbox` for a yes-or-no, `slider` with
   `min`/`max`/`step` for a number in a range, `dropdown` for one
-  choice among named choices, `header` for a plain section label.
+  choice among named choices, `header` for a plain section label,
+  `button` for an explicit action.
   Dropdown rows carry an `options` function or declare `choices`
   data (`{ value, label, tooltip }`); the core builds the container,
-  so the control vocabulary lives in `core/` exactly once. A new
+  so the control vocabulary lives in `core/` exactly once. Button rows
+  carry `label`, `button`, `tooltip`, and `action`: Blizzard's own
+  button control for what no value row can express, reporting the press
+  through the same change callback with the action and storing nothing. A new
   module page uses these kinds from the day it lands.
 - A module whose validity predicate fails gets no page: the core
   settings init skips it the way the loader skips initializing it,

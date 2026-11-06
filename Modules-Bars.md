@@ -37,9 +37,12 @@ both halves of a split matches neither: a miscategorized macro is
 worse than an unchanged one. An empty category keeps its last item
 (dim but stay) and says so once per session; creating says which
 macro to drag, retargets stay silent. Nothing acts in combat: a bag
-change mid-fight pends for the regen event. `/vui bars survey`
+change mid-fight pends for the regen event. The page carries two
+action buttons under Actions: Refresh points the macros now, Survey
 prints the fields behind every match, so the word table is tuned from
-observed bags, never from memory.
+observed bags, never from memory. Both are core `button` rows
+(Craft's control vocabulary), not slash-only: nothing the player
+needs lives on the slash line alone.
 
 ## Decisions kept
 
