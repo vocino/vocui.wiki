@@ -86,7 +86,11 @@ out by the Camp boundary).
 - Chat announcements (bursts, rivals, first-seen notes) honor a new
   `announce` toggle; confirmations always print. Level-up posts to
   guild chat are a separate opt-in toggle, off by default: guild chat
-  is shared space, so nothing posts unless the player asks.
+  is shared space, so nothing posts unless the player asks. The send
+  goes through `C_ChatInfo.SendChatMessage` and only when the client
+  says chat is open to addons: combat and the messaging lockdown
+  stash the line for a later flush instead of tripping the
+  blocked-action guard, which no pcall can catch.
 - Seven checkbox rows, no dropdowns: show, announce, guild ding, hide
   the default bar, reputation at max level, follow latest gains, lock.
   Pause and reset stay slash-only: session actions, not state.
