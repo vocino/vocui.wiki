@@ -142,6 +142,10 @@ Names the vendor module adds, verified against the Forever branch at
 | --- | --- |
 | `MERCHANT_SHOW` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MerchantFrameDocumentation.lua (SynchronousEvent) |
 | `C_MerchantFrame.SellAllJunkItems`, `.GetNumJunkItems`, `.IsSellAllJunkEnabled` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MerchantFrameDocumentation.lua (the Mainline merchant UI calls the bulk sale from its Sell Junk button, enabled on `GetNumJunkItems() > 0`; the family addon VocVendor runs the same call live on the Forever client) |
+| `MERCHANT_CLOSED` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MerchantFrameDocumentation.lua (SynchronousEvent; drops the surplus open flag) |
+| `C_Container.UseContainerItem` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua (the client's use-at-merchant call; the confirmed sale rechecks the open flag and the slot contents before every slot) |
+| `StaticPopup_Show` | bare (C-side global; Blizzard's Forever UI calls it bare: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewerSettings.lua, Interface/AddOns/Blizzard_ActionBar/Shared/SpellFlyout.lua, Interface/AddOns/Blizzard_FrameXML/Mainline/InstanceAbandon.lua) |
+| `StaticPopupDialogs` | used, Lua: Interface/AddOns/Blizzard_StaticPopup/StaticPopup.lua (Blizzard's dialog table; read for the shipped GENERIC_CONFIRMATION entry, never written) |
 | `C_Container.GetContainerItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua (returns the ContainerItemInfo struct: quality, stackCount, hasNoValue, hyperlink, itemID) |
 | `GetMoney`, `IsInGuild` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
 | `GetRepairAllCost`, `RepairAllItems`, `CanMerchantRepair`, `CanGuildBankRepair` | bare (C-side globals; Blizzard's own merchant UI in Vanilla and Mainline MerchantFrame.lua/xml calls them bare, including the guild-funds variant) |
