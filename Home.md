@@ -31,6 +31,11 @@ wrong until the wiki says otherwise (Principles #25).
 - [Modules-Bars](Modules-Bars) — the bars module: action-bar and
   cooldown-manager customization, center-growing cooldown buff bars
   plus consumable macros that track the best in bags.
+- [Modules-Map](Modules-Map) — the map module: one blue minimap
+  button for the regular actions, left-click settings, right-click
+  macro refresh.
+- [Modules-Chat](Modules-Chat) — the chat module: the outgoing
+  dialect filter, dwarven or troll before the send, under the contract.
 - [Log](Log) — chronological record of wiki operations (append-only,
   newest at the bottom).
 

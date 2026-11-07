@@ -41,11 +41,28 @@ which re-runs the five gates and then the
 tag name is the version verbatim: it replaces `@project-version@` in
 [VocUI.toc](https://github.com/vocino/vocui/blob/main/VocUI.toc), names
 the zip (`VocUI-v1.2.3.zip`), and titles the GitHub release. The
-release notes are the commit subjects since the previous tag
-(`feat:`, `fix:`, `docs:`, `chore:`), so subjects are written for the
-player. Only `v[0-9]*` tags trigger the workflow; anything else is
-ignored. Cutting a tag that ships to CurseForge or Wago names the tag
-explicitly first: publishing there cannot be recalled.
+release notes are the player-facing commit subjects since the previous
+tag, formatted by `tools/changelog.sh`: `feat:` commits under New,
+`fix:` commits under Fixed, anything else never listed, so subjects
+are written for the player. Only `v[0-9]*` tags trigger the workflow;
+anything else is ignored. Cutting a tag that ships to CurseForge or
+Wago names the tag explicitly first: publishing there cannot be
+recalled.
+
+Changelog posts: after the packager publishes the release, the
+workflow replaces its notes with the formatter output and posts the
+same text as one Discord embed (gold `ffd100`, title `VocUI vX.Y.Z`
+linking the release, username VocUI). Each bullet is the commit
+subject minus its prefix, first letter capitalized, no trailing
+period, module-led in bold when the commit names one; over-long
+posts truncate to whole bullets with a `+N more in the full
+release` line, and a release with no player-facing commits posts
+nothing. The webhook URL lives in the repo secret
+`DISCORD_CHANGELOG_WEBHOOK` (Discord channel settings,
+Integrations, Webhooks, copy URL; repo Settings, Secrets and
+variables, Actions, New repository secret): empty secret skips with
+a warning, a failed post warns, and neither ever fails the release.
+No bot, no service, no schedule, no posting anywhere else.
 
 Targets today: GitHub releases only. The workflow passes both the
 current and the legacy token names (`CF_API_TOKEN` plus `CF_API_KEY`,
