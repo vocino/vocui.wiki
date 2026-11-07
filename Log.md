@@ -294,3 +294,7 @@ The Bonuses section only recognized one dish: the registry matched aura 24870 by
 
 The icon groups had no centering: the module only re-anchored buff-bar fills, so essential, utility, and tracked-buff icons kept growing out from the placed anchor. Each of the three icon viewers now gets a post-layout hook that shifts the strip back by half its content size along each growth axis, idempotent across layouts and re-based on EditMode drags; disabling or any non-center growth hands the viewer back on the next layout. Headless checks pin the offsets, the idempotence, the restore paths, and the hook counts; the suite holds at 547. Three new ledger rows and the same three names join `.luacheckrc` (the namespace pattern the bar mixin set).
 
+## [2026-11-07] fix | gear keeps the equipped fishing pole
+
+The module refused to equip a fishing pole but would equip a weapon over one: with the rod worn, every bag scan read the rod's low item level as an upgrade and yanked it mid-trip. `ScanSingle` now checks the worn side first with `IsFishingRod` (same subclass read as the candidate-side `Cosmetic` gate) and announces keeping the pole once per look, the heirloom way, instead of equipping. Headless checks pin the kept rod, the announcement, and the re-announce on manual looks; the suite holds at 550. No new API names, no settings change.
+

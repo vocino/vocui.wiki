@@ -39,6 +39,10 @@ this module at all. What did cross over:
 ## Decisions kept
 
 - Loot is never touched: upgrades equip from bags already won.
+- A worn fishing pole is never displaced: swapping a real weapon over
+  the rod mid-trip breaks fishing, and no item level justifies it.
+  The scan says it is keeping the pole, once per look, the heirloom
+  way.
 - Audit mode announces instead of equipping; a loop guard pauses
   auto-equip rather than fighting.
 - Display math follows the client's own readout (floor of max of
