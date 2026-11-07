@@ -12,11 +12,11 @@ adds the name to `.luacheckrc`, and quote the verdict in the commit
 body.
 
 Seeded 2026-11-03 with the core scaffold's full API surface, verified
-against the `forever` branch at Forever 1.60.1 (70790); the toc
+against the `forever` branch at Forever 1.60.1 (70840); the toc
 interface for that build is 16001. `tools/check-build.sh` compares
 the build recorded here against the mirror's current head; when it
 reports a newer build, every row is re-verified ([API-Verification](API-Verification), "Build
-currency") before code work continues. Re-verified 2026-11-04 at (70790): the inter-build diff touches only BattleNet whisper handling, unread by this package, and every row below still resolves there.
+currency") before code work continues. Re-verified 2026-11-04 at (70790): the inter-build diff touches only BattleNet whisper handling, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70840): the inter-build diff touches only BattleNet whisper handling, the chat edit box, social toasts, glue character select, and subscription UI, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70862): the inter-build diff touches only Barbershop UI, gamepad utilities, and version.txt, unread by this package, and every row below still resolves there.
 
 | Name | forever |
 | --- | --- |
@@ -100,6 +100,7 @@ Names the xp module adds, verified against the Forever branch at
 | `C_GossipInfo.GetFriendshipReputation`, `.GetFriendshipReputationRanks` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GossipInfoDocumentation.lua |
 | `C_PvP.IsWarModeDesired`, `.GetWarModeRewardBonus` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PvpInfoDocumentation.lua |
 | `C_UnitAuras.GetPlayerAuraBySpellID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitAuraDocumentation.lua |
+| `C_UnitAuras.GetAuraDataBySpellName` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitAuraDocumentation.lua |
 | `canaccessvalue` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/FrameScriptDocumentation.lua (true when the caller may operate on the value; guards AuraData.expirationTime compare and arithmetic) |
 | `C_Timer.NewTicker` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UITimerDocumentation.lua |
 | `GetMaxLevelForLatestExpansion`, `GetMaxLevelForPlayerExpansion`, `IsTrialAccount` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua |
@@ -177,3 +178,17 @@ code comments naming the version checked):
 global frames and tables the rows above hang off; they are part of
 Blizzard's UI in the Forever client and are read presence-gated like
 everything else in `.luacheckrc`.
+
+Names the map module adds, verified against the Forever branch at
+1.60.1 (70840), in the same pass as the code that reads them:
+
+| Name | forever |
+| --- | --- |
+| `Minimap` | used, XML: Interface/AddOns/Blizzard_Minimap/Mainline/Minimap.xml (the global minimap frame; Blizzard_Minimap.toc loads that file on camelot with no exclusion, and every read is presence-gated with a UIParent fallback) |
+
+Names the chat module adds, verified against the Forever branch at
+1.60.1 (70840), in the same pass as the code that reads them:
+
+| Name | forever |
+| --- | --- |
+| `C_ChatInfo.SendChatMessage` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ChatInfoDocumentation.lua (message, chatType?, languageID?, target?; the stock edit box, slash commands, and replacement chat frames all send through it; the bare `SendChatMessage` global is only Blizzard's loadDeprecationFallbacks shim over the same function, so the 2007 global hook could not intercept typed chat) |

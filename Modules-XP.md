@@ -44,11 +44,14 @@ names the effect, what it grants, and where it comes from, in the
 player's terms, plus the aura that marks it live and how to spot its
 granting item in the bags.
 
-- One entry so far: Well Fed, the eat-triggered food aura
-  (aura 24870; Wowhead Era lead: classic spell 24870; kill-XP raise
-  confirmed on Forever). Active lines show remaining time from
-  `auraData.expirationTime` against `GetTime()`, the way Blizzard's
-  own BuffFrame reads it on the forever branch.
+- One entry so far: Well Fed, the eat-triggered food aura, matched
+  by name first: every food grants its own Well Fed spell, so one ID
+  only ever covers one dish (aura 24870 stays as the locale-proof
+  fallback since spell names are client-locale; Wowhead Era lead:
+  classic spell 24870; kill-XP raise confirmed on Forever). Active
+  lines show remaining time from `auraData.expirationTime` against
+  `GetTime()`, the way Blizzard's own BuffFrame reads it on the
+  forever branch.
 - Missing lines name the source ("eat food") and flip to "food in
   bags" when any food sits in the player's bags. The bag read goes
   through the core's inventory service (guest cache first, core
