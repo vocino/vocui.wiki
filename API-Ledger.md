@@ -125,6 +125,9 @@ Names the bars module adds, verified against the Forever branch at
 | Name | forever |
 | --- | --- |
 | `CooldownViewerBuffBarItemMixin.RefreshCooldownInfo` | ok, Lua: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewer.lua (global mixin; the buff-bar item's per-frame update, hooked with hooksecurefunc to re-anchor the bar fill) |
+| `CooldownViewerEssentialItemMixin.RefreshLayout` | ok, Lua: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewer.lua (global mixin; the essential icons layout, hooked with hooksecurefunc to re-anchor the strip centered) |
+| `CooldownViewerUtilityItemMixin.RefreshLayout` | ok, Lua: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewer.lua (global mixin; the utility icons layout, hooked with hooksecurefunc to re-anchor the strip centered) |
+| `CooldownViewerBuffIconItemMixin.RefreshLayout` | ok, Lua: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewer.lua (global mixin; the tracked-buff icons layout, hooked with hooksecurefunc to re-anchor the strip centered) |
 | `CreateMacro`, `EditMacro`, `GetMacroInfo`, `GetNumMacros` | bare (C-side globals; Blizzard's Forever MacroUI calls them bare: Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroUI.lua, Blizzard_MacroIconSelector.lua) |
 | `C_Item.GetItemSpell` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua |
 | `Constants.MacroConsts.MAX_ACCOUNT_MACROS` / `.MAX_CHARACTER_MACROS` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MacroConstantsDocumentation.lua (= 120 / = 30) |

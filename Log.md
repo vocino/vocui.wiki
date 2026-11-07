@@ -289,3 +289,8 @@ The armor gate let a transitioning class wear its best type early: a hunter unde
 ## [2026-11-07] fix | xp names every food's Well Fed
 
 The Bonuses section only recognized one dish: the registry matched aura 24870 by ID, but every food grants its own Well Fed spell, so any other food's buff read as missing and the active line never showed. The entry now matches by name first through `C_UnitAuras.GetAuraDataBySpellName` (documented on the forever branch; the return is the same `AuraData`, so the remaining-time read is unchanged), with the 24870 ID as the locale-proof fallback since spell names are client-locale. Headless checks pin a non-24870 Well Fed showing with its time and the missing list clearing; the suite holds at 538. One new ledger row, no `.luacheckrc` change (the `C_UnitAuras` namespace is already allowed).
+
+## [2026-11-07] feat | bars centers the cooldown icon strips
+
+The icon groups had no centering: the module only re-anchored buff-bar fills, so essential, utility, and tracked-buff icons kept growing out from the placed anchor. Each of the three icon viewers now gets a post-layout hook that shifts the strip back by half its content size along each growth axis, idempotent across layouts and re-based on EditMode drags; disabling or any non-center growth hands the viewer back on the next layout. Headless checks pin the offsets, the idempotence, the restore paths, and the hook counts; the suite holds at 547. Three new ledger rows and the same three names join `.luacheckrc` (the namespace pattern the bar mixin set).
+

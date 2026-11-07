@@ -2,9 +2,10 @@
 
 Action-bar and cooldown-manager customization, under the module
 contract. Two jobs: the cooldown viewer's buff bars grow from the
-center instead of the native left-to-right fill, and four consumable
-macros track the best usable food, drink, health potion, and mana
-potion in bags. One module, one settings page under VocUI,
+center and its icon strips center on their anchor instead of the
+native corner-anchored layouts, and four consumable macros track
+the best usable food, drink, health potion, and mana potion in
+bags. One module, one settings page under VocUI,
 `/vui bars` subcommands.
 
 ## How the center fill works
@@ -22,6 +23,24 @@ center growth, pinned to the right edge for right growth, handed back
 to the client (`SetAllPoints`) for left growth. No new frames, no new
 textures, nothing to clean up. The pip rides the texture's right edge
 by Blizzard's own anchor, so it marks the leading edge.
+
+## How the icon strips center
+
+The icon viewers (essential, utility, and tracked buffs) lay out a
+corner-anchored grid that hugs its content
+(`GridLayoutFrameMixin.Layout`, `ResizeLayoutMixin.Layout`), so a
+strip grows out from the placed anchor as icons come and go. The
+module hooks each viewer's `RefreshLayout`
+(`EssentialCooldownViewerMixin`, `UtilityCooldownViewerMixin`,
+`BuffIconCooldownViewerMixin`) and, after Blizzard lays out, shifts
+the viewer back by half its content size along each growth axis, so
+the icons stay centered on that anchor. No new frames, no new
+textures: one anchor move per layout, recorded and compared by
+value, so a drag in EditMode re-bases instead of fighting the
+player. Disabling, or any growth but center, hands the viewer back
+to the client on the next layout. A refused move (combat can refuse
+an EditMode-managed frame) fails silent and retries on the next
+layout.
 
 ## How the consumable macros work
 
@@ -55,6 +74,11 @@ needs lives on the slash line alone.
 - The hook installs once, whenever `Blizzard_CooldownViewer` loads
   (now when loaded, else on `ADDON_LOADED`). Acquire ordering never
   matters: the first update after the hook restyles every live item.
+- Each icon viewer hooks once the same way; a viewer mixin that never
+  resolves stays native, and the bar hook is unchanged.
+- Growth `center` centers bars and icon strips; `left` and `right`
+  keep the native direction for icons while bars keep their fill
+  choices. Icon centering applies on the next layout, not mid-frame.
 - Macros are character macros, never account macros: bags differ per
   character. The addon never deletes a macro; a disabled category
   simply leaves its macro alone.
