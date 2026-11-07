@@ -298,3 +298,7 @@ The icon groups had no centering: the module only re-anchored buff-bar fills, so
 
 The module refused to equip a fishing pole but would equip a weapon over one: with the rod worn, every bag scan read the rod's low item level as an upgrade and yanked it mid-trip. `ScanSingle` now checks the worn side first with `IsFishingRod` (same subclass read as the candidate-side `Cosmetic` gate) and announces keeping the pole once per look, the heirloom way, instead of equipping. Headless checks pin the kept rod, the announcement, and the re-announce on manual looks; the suite holds at 550. No new API names, no settings change.
 
+## [2026-11-07] fix | dialect speaks only in say and yell
+
+The filter rewrote every enabled channel, so whispers, guild chat, and numbered channels came out dwarven or troll too. `MangleForSend` now stops everything but `/say` and `/yell` at the gate; the other five channel toggles, their settings rows, and the general alias are gone, and the panel subtitle teaches the new scope. Headless checks pin the narrowed gate, the removed rows, and the help path for the old names; the suite holds at 550. No new API names, no settings migration (stored toggles linger unread).
+

@@ -3,7 +3,7 @@
 The Forever half of the Dwarvenizer/Trollizer job, rebuilt under the
 module contract: outgoing chat passes through a wrapper on the
 documented send call that rewrites it in a dwarven or troll dialect
-before it crosses, with a chance slider, per-channel toggles, and the
+before it crosses, with a chance slider, say/yell toggles, and the
 (( escape hatch. One module, one job, one settings page under VocUI,
 `/vui chat` subcommands.
 
@@ -41,6 +41,9 @@ stripped, so it is dropped with identical output.
 - Hyperlinks shelter behind placeholders and come back
   byte-identical, non-greedy so two links and the text between them
   survive.
+- Say and yell only: every other type passes through untouched.
+  Whispers, guild, party, raid, and numbered channels never change,
+  and the removed toggles have no code path left to flip.
 - The wrapper fails open: a mangling error sends the untouched line,
   and unhooking restores exactly the call that was there.
 - The module never sends, only rewrites, so the blocked-send lesson
