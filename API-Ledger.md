@@ -107,9 +107,6 @@ Names the xp module adds, verified against the Forever branch at
 | `PlayerIsTimerunning` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
 | `ShouldRestedXpBarDisplayWhenOverflowing` | ok, Lua: Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBarConstants.lua and the Camelot twin |
 | `UIFrameFadeIn`, `UIFrameFadeOut` | ok, Lua: Interface/AddOns/Blizzard_SharedXMLBase/FrameUtil.lua |
-| `C_ChatInfo.SendChatMessage` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ChatInfoDocumentation.lua (HasRestrictions; the send entry point) |
-| `SendChatMessage` | used, Lua: Interface/AddOns/Blizzard_DeprecatedChatInfo/Deprecated_ChatInfo.lua (deprecated shim over C_ChatInfo.SendChatMessage; fallback only, never a retry) |
-| `C_ChatInfo.InChatMessagingLockdown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ChatInfoDocumentation.lua ("Returns true if API security restrictions regarding chat messaging are in effect"; presence-gated, asked before every send) |
 
 Events the xp module registers, all documented on the Forever
 branch: `PLAYER_XP_UPDATE`, `PLAYER_MAX_LEVEL_UPDATE`,
