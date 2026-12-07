@@ -189,9 +189,3 @@ Names the map module adds, verified against the Forever branch at
 | --- | --- |
 | `Minimap` | used, XML: Interface/AddOns/Blizzard_Minimap/Mainline/Minimap.xml (the global minimap frame; Blizzard_Minimap.toc loads that file on camelot with no exclusion, and every read is presence-gated with a UIParent fallback) |
 
-Names the chat module adds, verified against the Forever branch at
-1.60.1 (70840), in the same pass as the code that reads them:
-
-| Name | forever |
-| --- | --- |
-| `C_ChatInfo.SendChatMessage` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ChatInfoDocumentation.lua (message, chatType?, languageID?, target?; the stock edit box, slash commands, and replacement chat frames all send through it; the bare `SendChatMessage` global is only Blizzard's loadDeprecationFallbacks shim over the same function, so the 2007 global hook could not intercept typed chat) |

@@ -1,5 +1,12 @@
 # Chat module
 
+Graduated 2026-11-09: this module now stands alone as VocSpeak
+(`D:\Code\vocspeak`), a Forever-only addon with the same engine, the
+same dialect tables, and its own settings page, slash (`/vs`), and
+saved variables (`VocSpeakDB`). The pages below describe the design
+the graduate carries over; the live code is in the VocSpeak repo, and
+the `C_ChatInfo.SendChatMessage` ledger row moved with it.
+
 The Forever half of the Dwarvenizer/Trollizer job, rebuilt under the
 module contract: outgoing chat passes through a wrapper on the
 documented send call that rewrites it in a dwarven or troll dialect

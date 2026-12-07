@@ -34,8 +34,9 @@ wrong until the wiki says otherwise (Principles #25).
 - [Modules-Map](Modules-Map) — the map module: one blue minimap
   button for the regular actions, left-click settings, right-click
   macro refresh.
-- [Modules-Chat](Modules-Chat) — the chat module: the outgoing
-  dialect filter, dwarven or troll before the send, under the contract.
+- [Modules-Chat](Modules-Chat) — the graduated chat module: the
+  outgoing dialect filter now lives in VocSpeak; this page keeps the
+  design record.
 - [Log](Log) — chronological record of wiki operations (append-only,
   newest at the bottom).
 

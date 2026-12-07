@@ -302,3 +302,7 @@ The module refused to equip a fishing pole but would equip a weapon over one: wi
 
 The filter rewrote every enabled channel, so whispers, guild chat, and numbered channels came out dwarven or troll too. `MangleForSend` now stops everything but `/say` and `/yell` at the gate; the other five channel toggles, their settings rows, and the general alias are gone, and the panel subtitle teaches the new scope. Headless checks pin the narrowed gate, the removed rows, and the help path for the old names; the suite holds at 550. No new API names, no settings migration (stored toggles linger unread).
 
+
+## [2026-11-09] page | chat graduates to VocSpeak
+
+The chat module stands alone now as VocSpeak (D:\Code\vocspeak), a Forever-only addon for roleplay speaking: the same send wrapper, the same dwarven and troll tables, the same chance slider, say/yell toggles, and (( escape hatch, with its own settings page, /vs slash, and VocSpeakDB state. Graduation follows Principles (the graduation path runs this way): the module leaves VocUI behind, so modules/chat, its toc lines, its README bullet, its headless blocks, its .luacheckrc names, and its ledger row are gone from this repo. The VocSpeak suite holds at 96; wiki/Modules-Chat keeps the design record with a graduation notice.
