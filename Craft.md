@@ -187,6 +187,11 @@ renders them through the native controls. A module never grows
 private control code, and a new module page conforms to this
 section from the day the module lands.
 
+Future areas are blank pages, not empty modules: the five section
+pages (Interface, Action Bars, Combat, Social, Nameplates) carry the
+same anatomy minus the toggle, purpose line first, then the empty
+line, until an area's first options land.
+
 ## Anti-patterns
 
 These never ship, no matter how modern they look elsewhere:

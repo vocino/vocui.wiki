@@ -322,3 +322,16 @@ scaffold surface; Modules-Bars/Gear/Map/Vendor/XP keep their design
 records with retirement notices. Follow-ups open: the ledger header
 still records build 70840 against the current 71309 (re-verification
 pass), and stored VocUIDB.modules.<id> sections linger unread.
+
+## [2026-12-07] page | future-area sections frame the native tree
+
+The scaffold grows blank rooms before it grows furniture: five fixed
+subcategory pages under VocUI (Interface, Action Bars, Combat, Social,
+Nameplates) mirror the native Gameplay subgroups, each holding its
+purpose line plus the empty line until its first options arrive. A
+module building on an area uses that area's page through
+`settings.SectionPage` instead of opening its own; sections skip
+silently where the client cannot build subcategories. Principles #24
+gains the frame sentence, Craft gains the blank-page note, and the
+headless suite pins the five names, the empty lines, the lookup, and
+the silent skip (81 checks).
