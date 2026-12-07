@@ -1,5 +1,10 @@
 # Map module
 
+Retired 2026-12-07: this module left with the scaffold strip (repo
+673879a removes bars, chat, gear, map, vendor and xp back to the
+eight-file core). The page below keeps the design record; the live
+code is gone and its ledger rows are removed.
+
 One blue button on the minimap for the package's regular actions,
 under the module contract. Left-click pops the actions out of the
 icon; right-click opens the VocUI settings tree; the page carries a

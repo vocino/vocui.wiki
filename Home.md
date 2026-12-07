@@ -21,19 +21,11 @@ wrong until the wiki says otherwise (Principles #25).
 - [Debugging](Debugging) — the BugGrabber/BugSack loop for Lua errors.
 - [Toolchain](Toolchain) — the gates: tests, luacheck, wowlua_ls,
   StyLua, checks, CI, build currency.
-- [Modules-Gear](Modules-Gear) — the gear module: the Forever-only
-  subset of VocGear and its guest integrations.
-- [Modules-XP](Modules-XP) — the xp module: the Forever-only subset
-  of VocXP, rebuilt as rate math, rep math, and a native bar.
-- [Modules-Vendor](Modules-Vendor) — the vendor module: the Forever
-  half of VocVendor, rebuilt as junk sale, repair flow, and tooltip
-  line under the contract.
-- [Modules-Bars](Modules-Bars) — the bars module: action-bar and
-  cooldown-manager customization, center-growing cooldown buff bars
-  plus consumable macros that track the best in bags.
-- [Modules-Map](Modules-Map) — the map module: one blue minimap
-  button for the regular actions, left-click settings, right-click
-  macro refresh.
+- [Modules-Gear](Modules-Gear) — retired 2026-12-07, design record only.
+- [Modules-XP](Modules-XP) — retired 2026-12-07, design record only.
+- [Modules-Vendor](Modules-Vendor) — retired 2026-12-07, design record only.
+- [Modules-Bars](Modules-Bars) — retired 2026-12-07, design record only.
+- [Modules-Map](Modules-Map) — retired 2026-12-07, design record only.
 - [Modules-Chat](Modules-Chat) — the graduated chat module: the
   outgoing dialect filter now lives in VocSpeak; this page keeps the
   design record.

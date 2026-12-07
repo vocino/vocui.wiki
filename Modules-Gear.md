@@ -1,5 +1,10 @@
 # Gear module
 
+Retired 2026-12-07: this module left with the scaffold strip (repo
+673879a removes bars, chat, gear, map, vendor and xp back to the
+eight-file core). The page below keeps the design record; the live
+code is gone and its ledger rows are removed.
+
 The Forever build of the VocGear job, rebuilt under the module
 contract: equips bag upgrades out of combat. One module, one job, one
 settings page under VocUI, `/vui gear` subcommands.

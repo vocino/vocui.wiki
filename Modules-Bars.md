@@ -1,5 +1,10 @@
 # Bars module
 
+Retired 2026-12-07: this module left with the scaffold strip (repo
+673879a removes bars, chat, gear, map, vendor and xp back to the
+eight-file core). The page below keeps the design record; the live
+code is gone and its ledger rows are removed.
+
 Action-bar and cooldown-manager customization, under the module
 contract. Two jobs: the cooldown viewer's buff bars grow from the
 center and its icon strips center on their anchor instead of the

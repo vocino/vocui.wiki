@@ -306,3 +306,19 @@ The filter rewrote every enabled channel, so whispers, guild chat, and numbered 
 ## [2026-11-09] page | chat graduates to VocSpeak
 
 The chat module stands alone now as VocSpeak (D:\Code\vocspeak), a Forever-only addon for roleplay speaking: the same send wrapper, the same dwarven and troll tables, the same chance slider, say/yell toggles, and (( escape hatch, with its own settings page, /vs slash, and VocSpeakDB state. Graduation follows Principles (the graduation path runs this way): the module leaves VocUI behind, so modules/chat, its toc lines, its README bullet, its headless blocks, its .luacheckrc names, and its ledger row are gone from this repo. The VocSpeak suite holds at 96; wiki/Modules-Chat keeps the design record with a graduation notice.
+
+## [2026-12-07] fix | strip the suite back to the scaffold
+
+The suite crowded the scaffold it was built on, so bars, gear, map,
+vendor and xp (plus the chat graduation already landed) leave the
+repo, with the domain core services only they used (Combat,
+Consumables, Guests, Inventory, Prices). What stays is the eight-file
+core (Palette, Chat, Sounds, Config, Modules, Settings, Slash, Main),
+the toc, the headless tests (73 checks), the README Status, and the
+lint configs pruned to the scaffold surface. Principles #8 (modules
+earn their place in play), #9 (a small core), #25 (the procedure, run
+in reverse). The ledger drops every module-added row and keeps the
+scaffold surface; Modules-Bars/Gear/Map/Vendor/XP keep their design
+records with retirement notices. Follow-ups open: the ledger header
+still records build 70840 against the current 71309 (re-verification
+pass), and stored VocUIDB.modules.<id> sections linger unread.
