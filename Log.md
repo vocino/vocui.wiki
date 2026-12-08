@@ -379,3 +379,10 @@ paths pinned. Follow-up: in-game pass on Retail and Forever covering
 login, bag change, talent change, combat lockdown, battleground, and
 zone-locked items.
 
+## [2026-12-09] fix | consumables nests under Action Bars, not Combat
+
+The macros are keybinds, so the module's page moves to the Action
+Bars section: VocUI, then Action Bars, then Auto Consumables, then
+the macro. Descriptor, tests, README, and the module page say
+Action Bars now.
+
