@@ -190,7 +190,9 @@ section from the day the module lands.
 Future areas are blank pages, not empty modules: the five section
 pages (Interface, Action Bars, Combat, Social, Nameplates) carry the
 same anatomy minus the toggle, purpose line first, then the empty
-line, until an area's first options land.
+line while childless. Modules never share a section page: each nests
+its own page under its area, so the tree reads VocUI, then the area,
+then the module.
 
 ## Anti-patterns
 

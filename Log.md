@@ -352,3 +352,8 @@ shape tests. Principles #8 (the module earns its place by replacing
 a dependency) and #9 (small core, now with section pages). The suite
 holds at 127. Follow-up: in-game pass with Plumber disabled, side by
 side against the original.
+
+## [2026-12-09] fix | settings tree nests modules under sections
+
+The tree reads VocUI, then the area, then the module: sectioned modules get their own page nested under their area's section instead of sharing it, and childless sections keep the empty line while claimed ones drop it. The drawer moves to VocUI > Action Bars > Drawer, and a regression test pins both descriptor shapes to the nested page. Principles #24, Craft, and the drawer page say nested; the headless suite holds at 130.
+

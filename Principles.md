@@ -134,8 +134,8 @@ keeps the player's profile and the package status, and points here.
     saying what it does.
     Blank future areas frame the native subgroups (Interface, Action
     Bars, Combat, Social, Nameplates): each holds its purpose line plus
-    the empty line until its first options arrive, and a module building
-    on an area uses that area's page instead of opening its own.
+    the empty line while it has no modules, and a module building
+    on an area nests its own page under that area's section, so the tree reads VocUI, then the area, then the module.
 25. **Adding a module is a procedure, not an improvisation.** The
     steps live in AGENTS.md and are followed exactly, in order, every
     time: folder, descriptor, toc lines, settings page, tests, status

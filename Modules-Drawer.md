@@ -15,7 +15,7 @@ s last line as
 `/click VUID<n>`; the module rewrites it whenever the roster changes,
 never while in combat.
 
-The module lives where its options live: the Action Bars section page
+The module lives where its options live: its own page nested under the Action Bars section
 holds the five rows (enable, close after clicks, single row, hide
 unusable, update frequently), and `/vui drawer` refreshes and surveys
 from the slash line. The macro frame grows a companion strip: drag an
@@ -42,8 +42,9 @@ s clicks.
 
 - State only under `VocUIDB.modules.drawer`. Macros keep their bodies;
 the module only appends and repairs the `/click` line.
-- The descriptor names its section (`Action Bars`) instead of opening
-its own page; the core hands it the shared section page.
+- The descriptor names its section (`Action Bars`); the core nests
+the module's own page under that section, so the tree reads VocUI,
+then Action Bars, then Drawer.
 - Secure work happens out of combat only; combat defers to
 `PLAYER_REGEN_ENABLED` with a tooltip note on the macro.
 - Every Blizzard name the module reads has a ledger row; names with
