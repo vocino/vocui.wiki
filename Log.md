@@ -379,6 +379,20 @@ paths pinned. Follow-up: in-game pass on Retail and Forever covering
 login, bag change, talent change, combat lockdown, battleground, and
 zone-locked items.
 
+## [2026-12-09] page | options become a standalone window
+
+Deep nesting in Blizzard Settings never worked as a map, so the
+package takes the Leatrix Plus shape with a VocUI voice: one movable
+window, areas down the left, module rows on the right, one screen
+per module behind a chevron. Descriptors expose State, Options,
+RowChanged, and OnAction; Settings keeps one bridge entry that
+opens the window. `/vui` and the compartment toggle it, and button
+rows finally dispatch through OnAction instead of overloading
+RowChanged. Principles #24 and AGENTS say window; the suite holds
+at 215 with the window's build, toggle, nav, enable, chevron, back,
+and action paths pinned. Follow-up: in-game pass on Retail and
+Forever, window open, per area and per module screen.
+
 ## [2026-12-09] fix | consumables nests under Action Bars, not Combat
 
 The macros are keybinds, so the module's page moves to the Action
