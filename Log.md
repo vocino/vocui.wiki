@@ -429,3 +429,16 @@ rejuvenation filters had never filtered. Principles #14, #15, and
 descriptor and mechanics, both module pages, and the repo's AGENTS.md
 and README move with the work.
 
+
+## [2026-12-08] fix | ledger re-verified at 71309, canaccessvalue row added
+
+Build currency: the mirror head moved to Forever 1.60.1 (71309) while the
+ledger stood at (70840). The inter-build diff touches only generated
+API docs, tutorials, professions templates, unit frames, transmog,
+mail, LFG, glue, collections, barbershop, world map, quest navigation,
+and settings; the one ledger-cited file (TradeSkillUIDocumentation.lua)
+gains only an additive function, and every row still resolves. The
+drawer cooldown guards needed `canaccessvalue`, which the ledger had
+never recorded: new row, documented in FrameScriptDocumentation.lua
+at the same build, and the name returns to `.luacheckrc` with it.
+Principles #19 (verify on the forever branch), #20 (nothing red ships).

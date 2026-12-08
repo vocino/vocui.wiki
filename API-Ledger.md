@@ -12,11 +12,11 @@ adds the name to `.luacheckrc`, and quote the verdict in the commit
 body.
 
 Seeded 2026-11-03 with the core scaffold's full API surface, verified
-against the `forever` branch at Forever 1.60.1 (70840); the toc
+against the `forever` branch at Forever 1.60.1 (71309); the toc
 interface for that build is 16001. `tools/check-build.sh` compares
 the build recorded here against the mirror's current head; when it
 reports a newer build, every row is re-verified ([API-Verification](API-Verification), "Build
-currency") before code work continues. Re-verified 2026-11-04 at (70790): the inter-build diff touches only BattleNet whisper handling, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70840): the inter-build diff touches only BattleNet whisper handling, the chat edit box, social toasts, glue character select, and subscription UI, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70862): the inter-build diff touches only Barbershop UI, gamepad utilities, and version.txt, unread by this package, and every row below still resolves there.
+currency") before code work continues. Re-verified 2026-11-04 at (70790): the inter-build diff touches only BattleNet whisper handling, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70840): the inter-build diff touches only BattleNet whisper handling, the chat edit box, social toasts, glue character select, and subscription UI, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70862): the inter-build diff touches only Barbershop UI, gamepad utilities, and version.txt, unread by this package, and every row below still resolves there. Re-verified 2026-12-08 at (71309): the inter-build diff touches only generated API docs, tutorials, professions templates, unit frames, transmog, mail, LFG, glue, collections, barbershop, world map, quest navigation, and settings; the one ledger-cited file (TradeSkillUIDocumentation.lua) gains only an additive function, and every row below still resolves there.
 
 | Name | forever |
 | --- | --- |
@@ -26,6 +26,7 @@ currency") before code work continues. Re-verified 2026-11-04 at (70790): the in
 | `Settings.OpenToCategory` | ok, Lua: Interface/AddOns/Blizzard_Settings_Shared/Blizzard_Settings.lua |
 | `CreateSettingsListSectionHeaderInitializer` | used, Lua: Interface/AddOns/Blizzard_Settings_Shared/Blizzard_SettingControls.lua (undocumented; Blizzard calls it) |
 | `CreateFrame` | bare (C-side global; Blizzard's Forever code calls it bare throughout) |
+| `canaccessvalue` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/FrameScriptDocumentation.lua |
 | `PlaySound` | ok, Lua: Interface/AddOns/Blizzard_SharedXML/Mainline/Sound.lua |
 | `SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON` | ok, = 856 |
 | `SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_OFF` | ok, = 857 |
