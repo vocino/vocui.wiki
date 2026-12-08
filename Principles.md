@@ -133,7 +133,7 @@ keeps the player's profile and the package status, and points here.
     two modules the tree stays one level deep. A module with nothing
     to configure still gets a page: its toggle, and one line saying what it does.
     A module with several option groups hangs headers between the groups on its one
-    page (Auto Consumables sets the shape: explainer notes, then one header per macro),
+    page (Consumables sets the shape: explainer notes, then one header per macro),
     so the page keeps reading down, never sideways.
 25. **Adding a module is a procedure, not an improvisation.** The
     steps live in AGENTS.md and are followed exactly, in order, every

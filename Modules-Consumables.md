@@ -1,4 +1,4 @@
-# Auto Consumables module
+# Consumables module
 
 Five General Macros that always use the best available item or spell
 in the player's bags, under the VocUI module contract. The player
@@ -51,7 +51,7 @@ whenever known, with no toggle of their own.
 - State only under `VocUIDB.modules.consumables`. Macros keep their
 names; the module only rewrites their bodies, never while in combat.
 - The module's page hangs straight under VocUI, and the module hangs one
-header per macro on it, so the tree reads VocUI, then Auto Consumables,
+header per macro on it, so the tree reads VocUI, then Consumables,
 then the macro groups, and stops.
 - Option flips apply live through the core settings service: the
 enabled toggle starts or stops the scanner, anything else rebuilds

@@ -406,3 +406,10 @@ Bars section: VocUI, then Action Bars, then Auto Consumables, then
 the macro. Descriptor, tests, README, and the module page say
 Action Bars now.
 
+## [2026-12-09] fix | consumables module drops the Auto prefix
+
+The module's display title shortens from Auto Consumables to
+Consumables: descriptor, tests, README, and the module pages say
+Consumables now. The macro names (AutoPotion, AutoManaPotion,
+AutoFood, AutoDrink, AutoBandage) are unchanged.
+
