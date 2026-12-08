@@ -357,3 +357,7 @@ side against the original.
 
 The tree reads VocUI, then the area, then the module: sectioned modules get their own page nested under their area's section instead of sharing it, and childless sections keep the empty line while claimed ones drop it. The drawer moves to VocUI > Action Bars > Drawer, and a regression test pins both descriptor shapes to the nested page. Principles #24, Craft, and the drawer page say nested; the headless suite holds at 130.
 
+## [2026-12-09] page | settings craft: spacing, two type levels, quiet controls
+
+Grouping is spacing and type, never boxes: the engine owns uniform rows, one 15px indent step, and its own fonts, so Craft works with it instead of against it. Two type levels in content, addon name and category in chrome only. Labels stay short sentence case with help in the tooltip naming the gate; dependent rows stay visible, dimmed, with the reason. Two mechanical checks hold it (no-all-caps-labels, no-custom-fonts) and the drawer's gated tooltips name their gate. 130 checks green.
+

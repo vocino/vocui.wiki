@@ -187,6 +187,38 @@ renders them through the native controls. A module never grows
 private control code, and a new module page conforms to this
 section from the day the module lands.
 
+Grouping is spacing and type, never boxes. Sizes and rhythm are
+the engine's, not ours: uniform rows, one indent step, the client's
+own fonts. The standard works with them, never against them. A
+section header plus the indent beneath it does the grouping: headers
+name the group, rows belong. Nothing draws a box around a group, ever.
+
+Two type levels in the content area, never more. Section headers are
+the loud voice; option labels are the quiet one. The addon name and
+the category live in the chrome (window title, nav tree), never
+repeated in content, so the eye parses at most two levels at once.
+No custom fonts anywhere: no font files, no hand-set sizes.
+
+The left edge stays scannable. Every option label starts on the same
+edge; only true children indent, one level, the engine's own step.
+Deeper nesting is a shape the layout cannot draw: it becomes a
+disclosure or a new page instead.
+
+Labels are actions. Short, sentence case, high contrast against the
+row. No all-caps labels, ever.
+
+Help sits second. The tooltip says what the option does in a line or
+two, never repeating the label, and it never shouts: no bold, no
+caps. When an option needs another one on, its tooltip names the gate
+in one clause, so a dimmed row still explains itself.
+
+Controls stay quiet. Toggles, sliders, and dropdowns already pull the
+eye; option text never competes with them.
+
+Dependent options stay visible. A child of a toggle dims with it
+through the core's gating, never hides; its label stays readable,
+and its tooltip says what would turn it on.
+
 Future areas are blank pages, not empty modules: the five section
 pages (Interface, Action Bars, Combat, Social, Nameplates) carry the
 same anatomy minus the toggle, purpose line first, then the empty
