@@ -109,11 +109,3 @@ erroring where the client lacks them.
 | `Enum.SpellBookSpellBank` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookConstantsDocumentation.lua (Player = 0) |
 | `C_AddOns.IsAddOnLoaded` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AddOnsDocumentation.lua |
 | `C_EventUtils.IsEventValid` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/EventUtilsDocumentation.lua |
-
-Names the window adds, verified against the Forever branch at
-1.60.1 (71309): the standalone options window registers for
-Escape through Blizzard's own table.
-
-| Name | forever |
-| --- | --- |
-| `UISpecialFrames` | used, Lua: Blizzard owns the table frames register into for Escape handling (Interface/AddOns/Blizzard_UIParentPanelManager/Shared/UIParentPanelManager.lua:21) |

@@ -159,15 +159,11 @@ Every row carries a tooltip that says what the option does. Two
 module pages feel like two rooms in the same house: the same
 parent, the same order, the same controls.
 
-Native UI wherever possible. The standalone window is the one
-place pages are built by hand: the client's Settings pages cannot
-host the area list plus module screens, and their checkbox template
-is deprecated, so the window assembles rows from stock parts only —
-Blizzard's checkbox textures, the client's own fonts, the shared
-tooltip backdrop — and each exception is justified here, not per
-module. Custom presentation appears only where the native interface
-genuinely cannot express an option, and each case is justified where
-it ships.
+Native UI wherever possible. Pages are built from the client
+Settings interface's own controls and layout, never hand-drawn
+widgets that imitate them. Custom presentation appears only where
+the native interface genuinely cannot express an option, and each
+case is justified where it ships.
 
 Every option gets the control its value wants:
 
@@ -183,12 +179,13 @@ the toggle, never hide. An unavailable module gets no page at all:
 unavailable is a designed state, hidden rather than shown broken.
 Changing a setting applies live, with no reload.
 
-The control vocabulary lives in the core window exactly
-once: a module declares rows (`checkbox`, `header` for a plain
-section label, `note` for wrapped muted text, `button` for an
-explicit action) and the core renders them from stock parts. A
-module never grows private control code, and a new module screen
-conforms to this section from the day the module lands.
+The control vocabulary lives in the core settings service exactly
+once: a module declares rows (`checkbox`, `slider` with
+`min`/`max`/`step`, `dropdown` with an `options` function or
+`choices` data, `header` for a plain section label, `button` for an explicit action) and the core
+renders them through the native controls. A module never grows
+private control code, and a new module page conforms to this
+section from the day the module lands.
 
 Grouping is spacing and type, never boxes. Sizes and rhythm are
 the engine's, not ours: uniform rows, one indent step, the client's
@@ -222,12 +219,12 @@ Dependent options stay visible. A child of a toggle dims with it
 through the core's gating, never hides; its label stays readable,
 and its tooltip says what would turn it on.
 
-Future areas are blank screens, not empty modules: the five area
-screens (Interface, Action Bars, Combat, Social, Nameplates) carry
-the area name and job plus one quiet line while childless. Modules
-never share a screen: each lists its row on its area, and the
-chevron opens its own screen, so the window reads VocUI, then the
-area, then the module.
+Future areas are blank pages, not empty modules: the five section
+pages (Interface, Action Bars, Combat, Social, Nameplates) carry the
+same anatomy minus the toggle, purpose line first, then the empty
+line while childless. Modules never share a section page: each nests
+its own page under its area, so the tree reads VocUI, then the area,
+then the module.
 
 ## Anti-patterns
 

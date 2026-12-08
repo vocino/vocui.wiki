@@ -124,15 +124,18 @@ keeps the player's profile and the package status, and points here.
     cannot tell where one ends and the other begins. Integration is
     the reason this package exists; the family is where independence
     lives.
-24. **The options window is the map of the package.** The core
-    keeps its own window, after the Leatrix Plus shape with a VocUI
-    voice: areas down the left, one screen of module rows on the right.
-    A row is the module's enable checkbox, its title and job, and a
-    chevron where the module owns an option screen; a module with
-    nothing to configure still gets its row, toggle only. Blank areas
-    frame the native subgroups (Interface, Action Bars, Combat,
-    Social, Nameplates) until their modules arrive, and a module building
-    on an area lists its row on that area's screen, so the window reads VocUI, then the area, then the module. A module with several option groups hangs headers between the groups on its one screen (Auto Consumables sets the shape: explainer notes, then one header per macro), so the window keeps reading down, never sideways. The game menu keeps one bridge entry that opens the window, and nothing nests in Blizzard Settings.
+24. **The settings tree is the map of the package.** The core
+    registers one parent category, VocUI, in the game's addon
+    settings. Every module owns one page under it, a subcategory named
+    for its job, holding only that module's options, in the tree the
+    player expands to browse what the package does. A module never
+    registers a top-level category of its own, and a module with
+    nothing to configure still gets a page: its toggle, and one line
+    saying what it does.
+    Blank future areas frame the native subgroups (Interface, Action
+    Bars, Combat, Social, Nameplates): each holds its purpose line plus
+    the empty line while it has no modules, and a module building
+    on an area nests its own page under that area's section, so the tree reads VocUI, then the area, then the module. A module with several option groups hangs one sub-page per group beneath its own page (Auto Consumables sets the shape: explainer plus one page per macro), so the tree keeps reading down, never sideways.
 25. **Adding a module is a procedure, not an improvisation.** The
     steps live in AGENTS.md and are followed exactly, in order, every
     time: folder, descriptor, toc lines, settings page, tests, status

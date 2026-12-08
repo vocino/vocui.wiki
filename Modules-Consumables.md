@@ -28,11 +28,11 @@ the version, with battleground and Darkspear inserts ahead. Empty
 means a bare showtooltip, never an error; full macro slots and a
 MegaMacro without the Global print one chat line each.
 
-The module lives where its options live: its row on the Action Bars
-screen carries the enable toggle and a chevron to its own screen —
-explainer notes, then one header plus rows per macro. Each section
-holds its toggles and a Show button that lists the current order in
-chat with icons. No slash commands; the window is the whole interface.
+The module lives where its options live: its own page nested under
+the Action Bars section, with six sub-pages beneath it — an explainer
+plus one page per macro. Each macro page holds its toggles and a
+Show button that lists the current order in chat with icons. No
+slash commands; the options pane is the whole interface.
 
 ## Deliberately not ported
 
@@ -50,10 +50,10 @@ whenever known, with no toggle of their own.
 
 - State only under `VocUIDB.modules.consumables`. Macros keep their
 names; the module only rewrites their bodies, never while in combat.
-- The descriptor names its section (`Action Bars`); the window lists
-the module's row on that area's screen, and the module hangs one
-header per macro on its own screen, so the window reads VocUI,
-then Action Bars, then Auto Consumables, then the macro groups.
+- The descriptor names its section (`Action Bars`); the core nests the
+module's own page under that section, and the module hangs one
+sub-page per macro beneath its own page, so the tree reads VocUI,
+then Action Bars, then Auto Consumables, then the macro.
 - Option flips apply live through the core settings service: the
 enabled toggle starts or stops the scanner, anything else rebuilds
 on the next bag-settle tick.
