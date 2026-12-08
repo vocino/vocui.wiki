@@ -461,3 +461,20 @@ fallback for a name that is not in the Forever flavor at all; the
 fallback is removed and its ledger row now reads GONE. SetAllPoints
 takes a frame or nothing, never a boolean; both `true` calls are now
 bare. Principles #19, #20.
+
+## [2026-12-08] fix | retail flavor cut from Consumables
+
+The module carried two flavors in a Forever-only package: 403 of 762
+data entries were retail, plus version detection, retail branches in
+Scan and Build, and five empty flavor stubs. All of it is gone. The
+lists are flat Forever arrays now with no version plumbing anywhere,
+and the dead retail surface went with it: soulburn, tinker, the
+withering filter, the delight step, cooldown talents, the monk
+elixir doubling, and the TRAIT_CONFIG_UPDATED registration the
+Forever client does not document. LEARNED_SPELL_IN_SKILL_LINE stays;
+it is documented in SpellBookDocumentation.lua at 71309. Build's zone
+maps now read from Data.maps instead of duplicating the IDs. Shipped
+lines 4,649 to 4,071; Data.lua 928 to 409. Tests 181, all five gates
+green. TSM and Baganator were considered for carrying the data and
+cannot: neither knows curated order or buff tags. Principles #7,
+#8, #20.
