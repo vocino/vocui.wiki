@@ -61,7 +61,7 @@ instead of a signature.
 | `C_CVar.GetCVarBool` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/CVarDocumentation.lua |
 | `GetMacroBody`, `GetMacroInfo`, `GetMacroIndexByName`, `EditMacro`, `GetNumMacros`, `GetCurrentKeyBoardFocus` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UIMacrosDocumentation.lua |
 | `MAX_ACCOUNT_MACROS`, `MAX_CHARACTER_MACROS` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MacroConstantsDocumentation.lua |
-| `GetSpellBookItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookDocumentation.lua |
+| `GetSpellBookItemInfo` | GONE in Forever: a doc row exists in SpellBookDocumentation.lua but the name is not in the Forever flavor; the Parse fallback that used it is removed, C_SpellBook only |
 | `InCombatLockdown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/RestrictedActionsDocumentation.lua |
 | `IsControlKeyDown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/InputDocumentation.lua |
 | `GetCursorInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GameCursorDocumentation.lua |

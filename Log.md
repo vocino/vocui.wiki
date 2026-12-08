@@ -442,3 +442,22 @@ drawer cooldown guards needed `canaccessvalue`, which the ledger had
 never recorded: new row, documented in FrameScriptDocumentation.lua
 at the same build, and the name returns to `.luacheckrc` with it.
 Principles #19 (verify on the forever branch), #20 (nothing red ships).
+
+## [2026-12-08] fix | wowlua_ls clean: nine warnings gone, one real bug found
+
+The nine pre-existing warnings in Editor, Flyout, and Parse are gone
+and the analyzer reports no issues. Most were its own modeling gaps:
+the pcall at Editor 230 returns more than the two values the analyzer
+counts, so the cursor result is table-packed and annotated; the
+preview button's `drawerAction` field is set by the module and the
+analyzer cannot see it through Button, so a targeted disable in the
+Settings precedent. Two were real. Flyout passed three template
+strings as separate CreateFrame arguments: only the first applied,
+"SecureHandlerClickTemplate" landed in the numeric id slot, and the
+propagator templates were dropped entirely, so the backdrop's
+`_onclick` had no template behind it; all five now ride one
+comma-separated template string. Parse kept a GetSpellBookItemInfo
+fallback for a name that is not in the Forever flavor at all; the
+fallback is removed and its ledger row now reads GONE. SetAllPoints
+takes a frame or nothing, never a boolean; both `true` calls are now
+bare. Principles #19, #20.
