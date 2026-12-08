@@ -29,9 +29,10 @@ means a bare showtooltip, never an error; full macro slots and a
 MegaMacro without the Global print one chat line each.
 
 The module lives where its options live: its own page straight under VocUI —
-explainer notes, then one header plus rows per macro. Each section holds its
-toggles and a Show button that lists the current order in chat with icons. No
-slash commands; the options pane is the whole interface.
+one header plus rows per macro, no paragraph text. Each section holds its
+toggles and a Show button that lists the current order in chat with icons;
+every row teaches through its tooltip. No slash commands; the options
+pane is the whole interface.
 
 ## Deliberately not ported
 

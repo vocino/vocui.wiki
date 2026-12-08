@@ -379,6 +379,14 @@ paths pinned. Follow-up: in-game pass on Retail and Forever covering
 login, bag change, talent change, combat lockdown, battleground, and
 zone-locked items.
 
+## [2026-12-09] fix | option pages lose the paragraphs, tooltips teach
+
+The explainer paragraphs read too large on the page, so they are
+gone: no page carries paragraph text anymore, and every checkbox
+and button row teaches through its tooltip. A headless check pins
+full tooltip coverage on the consumables rows. Principles #24
+stays one level and stop.
+
 ## [2026-12-09] fix | options go flat: one page per module under VocUI
 
 The standalone window is reverted — it felt wrong in game — and the
