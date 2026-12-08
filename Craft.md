@@ -219,12 +219,10 @@ Dependent options stay visible. A child of a toggle dims with it
 through the core's gating, never hides; its label stays readable,
 and its tooltip says what would turn it on.
 
-Future areas are blank pages, not empty modules: the five section
-pages (Interface, Action Bars, Combat, Social, Nameplates) carry the
-same anatomy minus the toggle, purpose line first, then the empty
-line while childless. Modules never share a section page: each nests
-its own page under its area, so the tree reads VocUI, then the area,
-then the module.
+One level and stop: every module page hangs straight under VocUI,
+so the tree reads VocUI, then the module, and stops. A module with
+several option groups hangs headers between the groups on its one
+page instead of nesting.
 
 ## Anti-patterns
 

@@ -379,6 +379,18 @@ paths pinned. Follow-up: in-game pass on Retail and Forever covering
 login, bag change, talent change, combat lockdown, battleground, and
 zone-locked items.
 
+## [2026-12-09] fix | options go flat: one page per module under VocUI
+
+The standalone window is reverted — it felt wrong in game — and the
+nesting goes with it. Each module gets one page straight under
+VocUI, named for the module; consumables lays its groups out with
+headers on the one flat page. No areas, no sub-pages, no custom
+window: Settings pages are native controls again. The section
+machinery (SECTIONS, SectionPage, AddSubPage) is deleted from the
+core and the suite; Principles #24 and Craft say one level and
+stop. The suite holds at 193 with the flat tree pinned. Follow-up:
+in-game pass on Retail and Forever, both module pages open.
+
 ## [2026-12-09] fix | consumables nests under Action Bars, not Combat
 
 The macros are keybinds, so the module's page moves to the Action
