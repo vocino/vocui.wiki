@@ -42,4 +42,46 @@ currency") before code work continues. Re-verified 2026-11-04 at (70790): the in
 | `CreateSettingsButtonInitializer` | used, Lua: Interface/AddOns/Blizzard_Settings_Shared/Blizzard_SettingControls.lua (Blizzard's own settings button control over `SettingButtonControlTemplate`; the core settings service builds action rows through it, so the control vocabulary stays in `core/` exactly once) |
 `GameTooltip`, `Settings`, `SettingsPanel`, and `SOUNDKIT` are the
 global frames and tables the rows above hang off; they are part of
-Blizzard's UI in the Forever client and are read presence-gated like
+Blizzard's UI in the Forever client and are read presence-gated like everything else in `.luacheckrc`.
+
+Names the drawer module adds, verified against the Forever branch at
+1.60.1 (71309), in the same pass as the code that reads them. Every
+row is read presence-gated; rows without a doc entry carry a shape test
+instead of a signature.
+
+| Name | forever |
+| --- | --- |
+| `C_Spell.GetSpellName`, `.GetSpellTexture`, `.GetSpellInfo`, `.GetSpellSubtext`, `.RequestLoadSpellData`, `.IsSpellDataCached`, `.GetSpellCooldown`, `.GetSpellCharges` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellDocumentation.lua |
+| `C_Item.GetItemIDForItemInfo`, `.GetItemNameByID`, `.GetItemIconByID`, `.RequestLoadItemDataByID`, `.GetItemCount`, `.IsItemDataCachedByID`, `.GetItemInfoInstant`, `.GetItemInfo`, `.GetItemCooldown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua |
+| `C_MountJournal.GetMountInfoByID`, `.SummonByID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MountJournalDocumentation.lua |
+| `C_SpellBook.FindSpellOverrideByID`, `.IsSpellKnown`, `.GetSpellBookItemType` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookDocumentation.lua |
+| `C_Container.GetItemCooldown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua |
+| `C_TradeSkillUI.GetItemCraftedQualityByItemInfo`, `.GetItemReagentQualityByItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/TradeSkillUIDocumentation.lua |
+| `C_CVar.GetCVarBool` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/CVarDocumentation.lua |
+| `GetMacroBody`, `GetMacroInfo`, `GetMacroIndexByName`, `EditMacro`, `GetNumMacros`, `GetCurrentKeyBoardFocus` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UIMacrosDocumentation.lua |
+| `MAX_ACCOUNT_MACROS`, `MAX_CHARACTER_MACROS` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MacroConstantsDocumentation.lua |
+| `GetSpellBookItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookDocumentation.lua |
+| `InCombatLockdown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/RestrictedActionsDocumentation.lua |
+| `IsControlKeyDown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/InputDocumentation.lua |
+| `GetCursorInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GameCursorDocumentation.lua |
+| `GetCursorPosition` | used, Lua: Blizzard's own chat and bag code calls it bare (Interface/AddOns/Blizzard_ChatFrameBase/Shared/FloatingChatFrame.lua, Interface/AddOns/Blizzard_ChatFrameBase/Mainline/ChatFrameUtilOverrides.lua, Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatConfigFrame.lua) |
+| `ClearCursor` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GameCursorDocumentation.lua |
+| `C_PetJournal.GetPetInfoByPetID`, `.FindPetIDByName`, `.GetPetInfoBySpeciesID` | used, Lua: Blizzard's own UI calls all three on this branch (Interface/AddOns/Blizzard_FrameXML/Camelot/FloatingPetBattleTooltip.lua, Interface/AddOns/Blizzard_ChatFrameBase/Shared/SlashCommands.lua, Interface/AddOns/Blizzard_UIPanels_Game/Camelot/DressUpFrames.lua) |
+| `C_ToyBox.GetToyInfo` | used, Lua: Blizzard's alert system calls it on this branch (Interface/AddOns/Blizzard_FrameXML/Mainline/AlertFrameSystems.lua) |
+| `TooltipDataProcessor.AddTooltipPostCall` | used, Lua: Blizzard's own tooltip handler registers through it (Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua) |
+| `Enum.TooltipDataType` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/TooltipInfoSharedDocumentation.lua |
+| `GameTooltip:SetSpellByID`, `:SetItemByID` | used, Lua: Blizzard's own bars call both (Interface/AddOns/Blizzard_ActionBar/Shared/MultiCastActionBarFrame.lua, Interface/AddOns/Blizzard_ActionBar/Shared/SpellFlyout.lua); every drawer call presence-checks the method first |
+| `GameTooltip:SetToyByItemID` | used, Lua: Blizzard's tooltip handler dispatches through it (Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua); called only for items `C_ToyBox.GetToyInfo` recognizes |
+| `GameTooltip:AddLine`, `:AddDoubleLine`, `:SetOwner`, `:SetText`, `:Show`, `:Hide` | used, Lua: throughout Blizzard's tooltip code (Interface/AddOns/Blizzard_SharedXML/Tooltip/SharedTooltipTemplates.lua calls `tooltip:AddLine`) |
+| `MacroFrame`, `MacroFrameText`, `MacroSaveButton`, `MacroFrame_LoadUI` | used, Lua: Blizzard's own macro UI defines and references them (Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroUI_Bootstrap.lua, Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroUI.xml) |
+| `DeleteMacro`, `GetActionInfo` | used, Lua: Blizzard's macro UI and action bars call both (Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroUI.lua, Interface/AddOns/Blizzard_ActionBar/Shared/ActionButton.lua) |
+| `GetProfessions` | used, Lua: Blizzard's world map calls it on this branch (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/WorldMapFrame.lua); the profession branch stays presence-gated on it |
+| `SecureActionButtonTemplate` | ok, Lua: Interface/AddOns/Blizzard_FrameXML/SecureTemplates.xml (the secure buttons inherit it directly, with Blizzard's own visuals) |
+| `SecureHandlerClickTemplate`, `SecureHandlerStateTemplate`, `SecureHandlerMouseUpDownTemplate`, `SecureHandlerShowHideTemplate` | unknown: no row in this mirror snapshot. The whole secure subsystem builds inside one pcall and degrades to no drawers without them; installed Plumber 1.9.7 exercises the same four templates on this client |
+| `InsecureMouseClicksPropagatorTemplate`, `InsecureMouseMotionPropagatorTemplate` | ok, Lua: Interface/AddOns/Blizzard_FrameXML/SecureTemplatesBase.xml (the flyout root inherits both so open drawers never swallow clicks) |
+| `CooldownFrameTemplate`, `CooldownFrame:SetCooldown`, `:Clear`, `:SetHideCountdownNumbers` | ok, Lua: Interface/AddOns/Blizzard_ActionBar/Mainline/ActionButtonTemplate.xml; documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/FrameAPICooldownDocumentation.lua |
+| `UI-HUD-ActionBar-IconFrame`, `-Down`, `-Mouseover` atlases | used, Lua: Blizzard's own action buttons wear them (Interface/AddOns/Blizzard_ActionBar/Mainline/ActionButtonTemplate.xml) |
+| `NumberFontNormal`, `NumberFontNormalSmall` | used, Lua: Blizzard's own action buttons label counts with them (Interface/AddOns/Blizzard_ActionBar/Mainline/ActionButtonTemplate.xml) |
+| `TooltipBackdropTemplate` | used, Lua: Blizzard's own frames wear it (Interface/AddOns/Blizzard_BuffFrame/BuffFrame.xml, Interface/AddOns/Blizzard_UIPanels_Game/Camelot/FloatingChatFrame.xml) |
+| `GetProfessionInfo` | unknown: no doc row and no Blizzard call site in this mirror snapshot. Called only presence-gated inside pcall, and a headless test pins the call shape; professions without it read unusable instead of erroring |
+| `MacroFrame.SelectMacro` | unknown: no call site in this mirror snapshot. Hooked only when the method exists; selection changes otherwise arrive through `UPDATE_MACROS` |

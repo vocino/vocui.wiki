@@ -335,3 +335,20 @@ silently where the client cannot build subcategories. Principles #24
 gains the frame sentence, Craft gains the blank-page note, and the
 headless suite pins the five names, the empty lines, the lookup, and
 the silent skip (81 checks).
+
+## [2026-12-08] feat | drawer replaces Plumber's Drawer Macro
+
+The suite grows its first module back: drawers. A macro carrying
+#vui:drawer (or the legacy #plumber:drawer) pops a secure flyout, one
+button per #/command line: spells with ranks, items, mounts, pets,
+profession spells, plain macros. Options live on the Action Bars
+section page (the first module to build on a shared section instead
+of opening its own page), `/vui drawer` refreshes and surveys, and
+the macro frame grows a companion strip for drag-to-add authoring.
+No Plumber art or templates ship: Blizzard chrome throughout, `VUID`
+handlers so both addons run side by side. Every Blizzard name has a
+ledger row; the three without a mirror row ride presence-gated with
+shape tests. Principles #8 (the module earns its place by replacing
+a dependency) and #9 (small core, now with section pages). The suite
+holds at 127. Follow-up: in-game pass with Plumber disabled, side by
+side against the original.

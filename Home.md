@@ -21,6 +21,8 @@ wrong until the wiki says otherwise (Principles #25).
 - [Debugging](Debugging) — the BugGrabber/BugSack loop for Lua errors.
 - [Toolchain](Toolchain) — the gates: tests, luacheck, wowlua_ls,
   StyLua, checks, CI, build currency.
+- [Modules-Drawer](Modules-Drawer) — the drawer module: flyout
+  drawers from macro directives, options on the Action Bars page.
 - [Modules-Gear](Modules-Gear) — retired 2026-12-07, design record only.
 - [Modules-XP](Modules-XP) — retired 2026-12-07, design record only.
 - [Modules-Vendor](Modules-Vendor) — retired 2026-12-07, design record only.
@@ -38,7 +40,7 @@ wrong until the wiki says otherwise (Principles #25).
 - Blizzard's UI source mirror, `forever` branch
   (`.reference/wow-ui-source` in the repo): the truth for API facts.
 - Installed addons under the Forever client (`Syndicator 289`,
-  `Auctionator 341`): the truth for guest API shapes.
+  `Auctionator 341`, `Plumber 1.9.7`): the truth for guest and replaced-feature API shapes.
 - The live Forever client: the truth for in-game behavior.
 - The wow-addon-api-mcp `FOREVER.md` notes and the GitHub wiki pages
   they cite: leads to confirm, never sources.
