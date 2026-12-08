@@ -10,29 +10,26 @@ equipment changes, and after bag changes settle. Bag bursts debounce
 to one rebuild; every write waits out combat, and a build that would
 overflow 255 characters drops the Soulburn line first.
 
-AutoPotion is a castsequence with reset=combat: class and racial
-heals first, the equipped Heartseeking Health Injector on Retail,
-Healthstones unless lowered behind the potions, the strongest potion
+AutoPotion is a castsequence with reset=combat: every known class
+and racial heal first, Healthstones first, the strongest potion
 in bags with its fleeting tier ahead of it, then Cavedweller's
-Delight as its own step. The go-back toggle adds a timer reset from
-the first entry's talented cooldown, spell or Healthstone. Warlocks
-on Retail open with Soulburn while a Healthstone is in bags. Zone
+Delight as its own step. Withering potions, the Retail injector,
+and the warlock Soulburn opener never count. Zone
 items lead in their zone and sit out everywhere else: battleground
 draughts and bandages in battlegrounds, the Forever zone sets on
 Zephras Isle, Darkspear Islands, the Hinterlands, Duskwood,
 Ashenvale, and Feralas. Mana takes the strongest mana potion,
-counting rejuvenation-tagged ones only with the toggle on. Food and
-drink take conjured first, then buff, then health plus mana, then
-plain, strongest first. Bandage takes the best usable bandage for
+rejuvenation-tagged always counted. Food takes Well Fed first,
+then conjured, then plain, strongest first; buff drinks never
+count. Bandage takes the best usable bandage for
 the version, with battleground and Darkspear inserts ahead. Empty
 means a bare showtooltip, never an error; full macro slots and a
 MegaMacro without the Global print one chat line each.
 
-The module lives where its options live: its own page straight under VocUI —
-one header plus rows per macro, no paragraph text. Each section holds its
-toggles and a Show button that lists the current order in chat with icons;
-every row teaches through its tooltip. No slash commands; the options
-pane is the whole interface.
+The module lives where its toggle lives: the Auto Consumables
+switch on the Action Bars page under VocUI. No per-macro toggles,
+no Show buttons, no slash commands; the toggle is the whole
+interface.
 
 ## Deliberately not ported
 
@@ -41,7 +38,8 @@ food-plus-drink macro stays out: food and drink are separate macros
 here. Weakest-first, discolored potions, and buff-kind filters stay
 out: strongest usable wins, always. Channeled, defenseless, and
 side-effect potions never count as mana. Tooltip icon previews stay
-out: Show buttons print chat lines with icon textures instead.
+out, and the old Show buttons are gone with the per-macro rows: the
+toggle is the whole interface.
 MacroToolkit support stops at Global macros with these names after
 a reload. The First Aid and Rapid Regeneration bandage steps fire
 whenever known, with no toggle of their own.
@@ -50,12 +48,10 @@ whenever known, with no toggle of their own.
 
 - State only under `VocUIDB.modules.consumables`. Macros keep their
 names; the module only rewrites their bodies, never while in combat.
-- The module's page hangs straight under VocUI, and the module hangs one
-header per macro on it, so the tree reads VocUI, then Consumables,
-then the macro groups, and stops.
-- Option flips apply live through the core settings service: the
-enabled toggle starts or stops the scanner, anything else rebuilds
-on the next bag-settle tick.
+- The module's toggle hangs on the Action Bars page under VocUI,
+so the tree reads VocUI, then Action Bars, and stops.
+- The toggle applies live through the core settings service: on
+starts the scanner, off stops it.
 - Every Blizzard name the module reads has a ledger row; names with
 no mirror row (`GetSpellBaseCooldown`, `GetProfessionInfo`) are
 presence-gated, pcall-guarded, and degrade to plain resets instead

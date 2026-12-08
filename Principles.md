@@ -62,15 +62,19 @@ keeps the player's profile and the package status, and points here.
     not act. Updates are event-driven; nothing polls and nothing ticks
     to re-read state. The cleanest module is the one a maintainer can
     understand in one pass.
-14. **Settings are data, applied live.** Options are declarative
-    tables. A central store broadcasts changes; modules subscribe.
+14. **Settings are data, applied live.** The toggle is the whole
+    interface: one master switch per module, declared on the
+    descriptor. A central store broadcasts changes; modules subscribe.
     Changing a setting takes effect immediately, with no reload. The
     settings live in one tree (principle 24): a single parent category
-    for the package, one page per module under it.
+    for the package, themed section pages under it, one toggle per
+    module on its section page.
 15. **Defaults are the product.** Because there is one player, defaults
     carry the design. A module ships already set up the way he plays;
-    settings exist mainly to turn modules off, not to configure them
+    settings exist only to turn modules off, not to configure them
     into usefulness. If a module needs explaining, simplify the module.
+    When play teaches a preference (Well Fed first), it lands as the
+    default, never as another toggle.
 
 ## Craft principles
 
@@ -124,17 +128,15 @@ keeps the player's profile and the package status, and points here.
     cannot tell where one ends and the other begins. Integration is
     the reason this package exists; the family is where independence
     lives.
-24. **One level of pages is the map of the package.** The core
+24. **Themed sections are the map of the package.** The core
     registers one parent category, VocUI, in the game's addon
-    settings. Every module owns one page straight under it, named
-    for its job, holding only that module's options, in the tree the
-    player expands to browse what the package does. A module never
-    registers a top-level category of its own, and never nests: with
-    two modules the tree stays one level deep. A module with nothing
-    to configure still gets a page: its toggle, and one line saying what it does.
-    A module with several option groups hangs headers between the groups on its one
-    page (Consumables sets the shape: explainer notes, then one header per macro),
-    so the page keeps reading down, never sideways.
+    settings. Modules gather on themed section pages beneath it
+    (VocUI > Action Bars): one page per section, one master toggle
+    per module on its page, each toggle carrying the module's job
+    line. A module never registers a top-level category of its own,
+    and never nests: the tree stays two levels deep. A module with no
+    section gets its own page named for it, so the tree never drops
+    a module that forgot its section.
 25. **Adding a module is a procedure, not an improvisation.** The
     steps live in AGENTS.md and are followed exactly, in order, every
     time: folder, descriptor, toc lines, settings page, tests, status
@@ -156,11 +158,13 @@ it grows:
 - **State:** a module reads and writes only its own section of the
   saved variables, `VocUIDB.modules.<id>`. It touches no other
   module's state and keeps no state anywhere else.
-- **Settings:** the module asks the core for its page in the settings
-  tree (principle 24) and fills it with declarative option rows. The
-  core owns the parent category and the store; the module owns its
-  rows. New pages conform to the settings standard ([Craft](Craft),
-  "Settings panels") from the day the module lands.
+- **Settings:** the module names its section, toggle label, and job
+  on the descriptor and wires `opts`, `defaults`, and `RowChanged`
+  for the master toggle (principle 24). The core owns the parent
+  category, the section pages, and the store; the module owns its
+  toggle and its baked-in behavior. New modules conform to the
+  settings standard ([Craft](Craft), "Settings panels") from the day
+  they land.
 - **Load order:** core files first in `VocUI.toc`, then modules in
   alphabetical order by folder. A module's init runs inside a
   protected call from the core loader (principle 12).

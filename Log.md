@@ -413,3 +413,19 @@ Consumables: descriptor, tests, README, and the module pages say
 Consumables now. The macro names (AutoPotion, AutoManaPotion,
 AutoFood, AutoDrink, AutoBandage) are unchanged.
 
+## [2026-12-08] fix | opinionated options: sections with master toggles
+
+The options pane held per-module pages with per-macro and specialist
+rows; it now holds themed section pages with one master toggle per
+module (VocUI > Action Bars: Drawers, Auto Consumables). All other
+behavior is baked in at shelf-state values: every known heal joins
+the potion order, Healthstones lead, rejuvenation and delight count,
+withering, stopcasting, go-back, soulburn, and the injector stay
+out, and Well Fed food wins for AutoFood. The `hasTag` predicate now
+tests presence instead of `== true`, which the old tag values
+(`buff = 1`, `rejuv = 1`) never satisfied — the old buff and
+rejuvenation filters had never filtered. Principles #14, #15, and
+#24, the module contract, Craft's settings panels, Coding's
+descriptor and mechanics, both module pages, and the repo's AGENTS.md
+and README move with the work.
+

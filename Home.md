@@ -22,10 +22,10 @@ wrong until the wiki says otherwise (Principles #25).
 - [Toolchain](Toolchain) — the gates: tests, luacheck, wowlua_ls,
   StyLua, checks, CI, build currency.
 - [Modules-Drawer](Modules-Drawer) — the drawer module: flyout
-  drawers from macro directives, options on the Action Bars page.
+  drawers from macro directives, one Drawers toggle on the Action Bars page.
 - [Modules-Consumables](Modules-Consumables) — the consumables
-  module: five best-item macros, options on the Combat page with one
-  sub-page per macro.
+  module: five best-item macros, one Auto Consumables toggle on the
+  Action Bars page.
 - [Modules-Gear](Modules-Gear) — retired 2026-12-07, design record only.
 - [Modules-XP](Modules-XP) — retired 2026-12-07, design record only.
 - [Modules-Vendor](Modules-Vendor) — retired 2026-12-07, design record only.

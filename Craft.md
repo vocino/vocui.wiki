@@ -112,9 +112,9 @@ quiet otherwise.
 Distilled from the Plumber study and the family skill, stated as
 rules for this package:
 
-1. **Settings are data, applied live.** Options are declarative
-   tables (type, label, tooltip, key, validity), never hand-built
-   frames per option. The core store broadcasts a change event per
+1. **Settings are data, applied live.** One master toggle per
+   module, declared on the descriptor, never hand-built frames per
+   option. The core store broadcasts a change event per
    key; modules react to the event. Nothing polls, nothing needs a
    reload.
 2. **Defaults are the onboarding.** There is no first-run wizard.
@@ -151,78 +151,61 @@ rules for this package:
 
 ## Settings panels
 
-One anatomy for every module page, so stepping through the tree
-never means learning a new layout. The module's enable toggle
-first, its job stated in one line, then its options in a consistent
-order, with section headers wherever a page has natural groups.
-Every row carries a tooltip that says what the option does. Two
-module pages feel like two rooms in the same house: the same
+One anatomy for every section page, so stepping through the tree
+never means learning a new layout. Each module's job stated in one
+line, its master toggle beneath it, toggles in registration order.
+Every toggle carries a tooltip that says what turning it off means.
+Two section pages feel like two rooms in the same house: the same
 parent, the same order, the same controls.
+
+The toggle is the whole interface. There are no per-module option
+rows: behavior ships as opinionated defaults, and the pane holds
+only the switches that turn modules off. A section page with one
+module holds one toggle; Action Bars holds Drawers and Auto
+Consumables, and stops.
 
 Native UI wherever possible. Pages are built from the client
 Settings interface's own controls and layout, never hand-drawn
-widgets that imitate them. Custom presentation appears only where
-the native interface genuinely cannot express an option, and each
-case is justified where it ships.
+widgets that imitate them.
 
-Every option gets the control its value wants:
+Every toggle gets the control its value wants: a yes-or-no is a
+checkbox. (The core service still owns the full control vocabulary
+— `checkbox`, `slider`, `dropdown`, `header`, `button` — rendered
+through the native controls, covered by headless tests, ready when
+a play-time adjustment earns its place. Today no section page uses
+more than the checkbox.)
 
-- A yes-or-no option is a checkbox.
-- A number that lives in a range is a slider, with the range, the
-  step, and the current value visible.
-- One choice among several named choices is a dropdown.
-- Free text appears only where text is truly the value.
-
-Behavior is part of the standard. An option row on a disabled
-module's page does not pretend to be live: child rows disable with
-the toggle, never hide. An unavailable module gets no page at all:
-unavailable is a designed state, hidden rather than shown broken.
-Changing a setting applies live, with no reload.
-
-The control vocabulary lives in the core settings service exactly
-once: a module declares rows (`checkbox`, `slider` with
-`min`/`max`/`step`, `dropdown` with an `options` function or
-`choices` data, `header` for a plain section label, `button` for an explicit action) and the core
-renders them through the native controls. A module never grows
-private control code, and a new module page conforms to this
-section from the day the module lands.
+Behavior is part of the standard. An unavailable module adds no
+toggle at all: unavailable is a designed state, hidden rather than
+shown broken. Changing a setting applies live, with no reload.
 
 Grouping is spacing and type, never boxes. Sizes and rhythm are
 the engine's, not ours: uniform rows, one indent step, the client's
-own fonts. The standard works with them, never against them. A
-section header plus the indent beneath it does the grouping: headers
-name the group, rows belong. Nothing draws a box around a group, ever.
+own fonts. The standard works with them, never against them.
+Nothing draws a box around a group, ever.
 
-Two type levels in the content area, never more. Section headers are
-the loud voice; option labels are the quiet one. The addon name and
+Two type levels in the content area, never more. Job lines are the
+loud voice; toggle labels are the quiet one. The addon name and
 the category live in the chrome (window title, nav tree), never
 repeated in content, so the eye parses at most two levels at once.
 No custom fonts anywhere: no font files, no hand-set sizes.
 
-The left edge stays scannable. Every option label starts on the same
-edge; only true children indent, one level, the engine's own step.
-Deeper nesting is a shape the layout cannot draw: it becomes a
-disclosure or a new page instead.
+The left edge stays scannable. Every toggle label starts on the same
+edge. Deeper nesting is a shape the layout cannot draw: it becomes
+a new section instead.
 
 Labels are actions. Short, sentence case, high contrast against the
 row. No all-caps labels, ever.
 
-Help sits second. The tooltip says what the option does in a line or
-two, never repeating the label, and it never shouts: no bold, no
-caps. When an option needs another one on, its tooltip names the gate
-in one clause, so a dimmed row still explains itself.
+Help sits second. The tooltip says what turning off means in a line
+or two, never repeating the label, and it never shouts: no bold, no
+caps.
 
-Controls stay quiet. Toggles, sliders, and dropdowns already pull the
-eye; option text never competes with them.
+Controls stay quiet. Toggles already pull the eye; text never
+competes with them.
 
-Dependent options stay visible. A child of a toggle dims with it
-through the core's gating, never hides; its label stays readable,
-and its tooltip says what would turn it on.
-
-One level and stop: every module page hangs straight under VocUI,
-so the tree reads VocUI, then the module, and stops. A module with
-several option groups hangs headers between the groups on its one
-page instead of nesting.
+Two levels and stop: every section page hangs straight under VocUI,
+so the tree reads VocUI, then the section, and stops.
 
 ## Anti-patterns
 

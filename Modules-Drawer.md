@@ -15,13 +15,14 @@ s last line as
 `/click VUID<n>`; the module rewrites it whenever the roster changes,
 never while in combat.
 
-The module lives where its options live: its own page straight under VocUI
-holds the five rows (enable, close after clicks, single row, hide
-unusable, update frequently), and `/vui drawer` refreshes and surveys
-from the slash line. The macro frame grows a companion strip: drag an
-item, spell, pet, mount, or macro onto the receptor to append its
-drawer line, drag preview icons to reorder, control-click one to take
-its icon.
+The module lives where its toggle lives: the Drawers switch on the
+Action Bars page under VocUI, and `/vui drawer` refreshes and surveys
+from the slash line. The drawer always closes after a click, grids
+four across, shows even the unusable dimmed, and refreshes on the
+cheap events only — baked in, not options. The macro frame grows a
+companion strip: drag an item, spell, pet, mount, or macro onto the
+receptor to append its drawer line, drag preview icons to reorder,
+control-click one to take its icon.
 
 ## Deliberately not ported
 
@@ -42,8 +43,8 @@ s clicks.
 
 - State only under `VocUIDB.modules.drawer`. Macros keep their bodies;
 the module only appends and repairs the `/click` line.
-- The module's page hangs straight under VocUI, so the tree reads
-VocUI, then Drawer, and stops.
+- The module's toggle hangs on the Action Bars page under VocUI,
+so the tree reads VocUI, then Action Bars, and stops.
 - Secure work happens out of combat only; combat defers to
 `PLAYER_REGEN_ENABLED` with a tooltip note on the macro.
 - Every Blizzard name the module reads has a ledger row; names with

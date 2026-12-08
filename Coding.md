@@ -54,17 +54,25 @@ The core loads modules from descriptors and from nothing else. A
 module's first file defines:
 
 - `name`: the module id (its folder name).
-- `title`: the display name for the settings tree and the addon list.
+- `title`: the display name for the addon list.
+- `toggle`: the display label for the master toggle on the module's
+  section page ("Auto Consumables").
 - `job`: one sentence saying what the module does; it becomes the
-  first line of its settings page.
+  job line above the toggle.
 - `default`: whether the module starts on or off for a fresh install.
 - `IsAvailable()`: the validity predicate. False means the module is
   never initialized and never listed ([Principles](Principles) #12).
 - `init()`: wires the module up; runs inside the core's `pcall`. A
   module's toggle fully enables or disables it: its events register
   and unregister with the toggle.
-- `BuildPanel(page)`: fills the module's settings page with
-  declarative option rows (below).
+- `section`: the themed settings page the toggle lives on
+  ("Action Bars"); a module with no section gets its own page.
+- `opts()` / `defaults` / `RowChanged(key)`: the toggle's live
+  state, its single source of truth, and its change callback, wired
+  on the descriptor so the core reads them straight off the
+  registry.
+- `BuildPanel(page)`: retired with the per-module pages. The core
+  builds the toggle straight off the descriptor; modules keep no panel code.
 
 ## Slash grammar
 
@@ -139,11 +147,13 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   source of truth. On load, missing keys are filled, and any key
   holding the wrong type is reset to its
   default. Unknown keys are left alone for forward compatibility.
-- Options are declarative rows (the module's `OPTIONS` table) rendered
-  through the core settings service (`settings.BuildModulePage`; rows
-  drawn by the inner `settings.BuildPage`) so a module
-  declares rows and gets native controls, live callbacks, and
-  enable-gating for free, instead of building them by hand. Registration is
+- One master toggle per module, built by the core settings service
+  from the descriptor and drawn by the inner `settings.BuildPage`
+  through the native controls. The descriptor names the `toggle`
+  label, the `job` line, and the `section` page, and wires `opts`,
+  `defaults`, and `RowChanged` for the toggle.
+  instead of building controls by hand.
+  Registration is
   retried at `PLAYER_LOGIN` when the Settings
   API was not up at `ADDON_LOADED`, and every setting carries a
   value-changed callback so the change applies at once, with no
@@ -159,17 +169,16 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   carry `label`, `button`, `tooltip`, and `action`: Blizzard's own
   button control for what no value row can express, reporting the press
   through the same change callback with the action and storing nothing. A new
-  module page uses these kinds from the day it lands.
-- A module whose validity predicate fails gets no page: the core
+  module toggle uses this service from the day it lands.
+- A module whose validity predicate fails adds no toggle: the core
   settings init skips it the way the loader skips initializing it,
   so an unavailable module stays hidden, never shown broken.
-- Child options gate on their parent: when the parent is off,
-  children show disabled, never hidden, with the reason visible on
-  the row. A conditional section header shares one predicate with its
-  widgets, so the header never disagrees with what sits under it.
+- One toggle per module, nothing beneath it: the state
+  of the toggle is the whole interface.
+  Play-time adjustments live on the slash line.
 - Free-text options (names, keys) live on the slash line, and the
-  module's page says so.
-- No search or sort UI while a page's options fit on one screen.
+  section page says so.
+- No search or sort UI: a section holds a handful of toggles.
 
 ## Addon compartment
 
