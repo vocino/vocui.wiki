@@ -23,6 +23,9 @@ wrong until the wiki says otherwise (Principles #25).
   StyLua, checks, CI, build currency.
 - [Modules-Drawer](Modules-Drawer) — the drawer module: flyout
   drawers from macro directives, options on the Action Bars page.
+- [Modules-Consumables](Modules-Consumables) — the consumables
+  module: five best-item macros, options on the Combat page with one
+  sub-page per macro.
 - [Modules-Gear](Modules-Gear) — retired 2026-12-07, design record only.
 - [Modules-XP](Modules-XP) — retired 2026-12-07, design record only.
 - [Modules-Vendor](Modules-Vendor) — retired 2026-12-07, design record only.

@@ -85,3 +85,27 @@ instead of a signature.
 | `TooltipBackdropTemplate` | used, Lua: Blizzard's own frames wear it (Interface/AddOns/Blizzard_BuffFrame/BuffFrame.xml, Interface/AddOns/Blizzard_UIPanels_Game/Camelot/FloatingChatFrame.xml) |
 | `GetProfessionInfo` | unknown: no doc row and no Blizzard call site in this mirror snapshot. Called only presence-gated inside pcall, and a headless test pins the call shape; professions without it read unusable instead of erroring |
 | `MacroFrame.SelectMacro` | unknown: no call site in this mirror snapshot. Hooked only when the method exists; selection changes otherwise arrive through `UPDATE_MACROS` |
+
+Names the consumables module adds, verified against the Forever branch at
+1.60.1 (71309), in the same pass as the code that reads them. Every
+row is read presence-gated; `unknown` rows degrade instead of
+erroring where the client lacks them.
+
+| Name | forever |
+| --- | --- |
+| `CreateMacro` | used, Lua: Blizzard's own macro UI creates through it (Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroIconSelector.lua:109) |
+| `C_Item.GetItemSpell` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua |
+| `GetSpellBaseCooldown` | unknown: no doc row and no Lua call site in this mirror snapshot. The go-back timer reads it presence-gated inside pcall and keeps a plain reset=combat without it |
+| `C_Map.GetBestMapForUnit` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MapDocumentation.lua |
+| `C_SkillInfo.GetNumSkillLines`, `.GetSkillLineInfoByID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SkillInfoDocumentation.lua |
+| `GetNumSkillLines`, `GetSkillLineInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SkillInfoDocumentation.lua; the First Aid fallback reads both presence-gated (Blizzard's own skills frame calls both: Interface/AddOns/Blizzard_UIPanels_Game/Camelot/SkillsFrame.lua) |
+| `UnitClass` | used, Lua: Blizzard's paper doll reads the player's class through it (Interface/AddOns/Blizzard_UIPanels_Game/Camelot/PaperDollFrame.lua:494) |
+| `UnitLevel` | used, Lua: Blizzard's paper doll reads the player's level through it (Interface/AddOns/Blizzard_UIPanels_Game/Camelot/PaperDollFrame.lua:502) |
+| `UnitFactionGroup` | used, Lua: Blizzard's character frame branches on it (Interface/AddOns/Blizzard_UIPanels_Game/Camelot/CharacterFrame.lua:162) |
+| `GetInventoryItemID` | used, Lua: Blizzard's equipment manager reads slots through it (Interface/AddOns/Blizzard_FrameXML/Mainline/EquipmentManager.lua:82) |
+| `GetBuildInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/BuildDocumentation.lua (Blizzard's glue login calls it: Interface/AddOns/Blizzard_GlueXML/Mainline/AccountLogin.lua) |
+| `WOW_PROJECT_ID`, `WOW_PROJECT_MAINLINE` | used, Lua: Blizzard's chat code compares them (Interface/AddOns/Blizzard_BNet/Mainline/BNet.lua) |
+| `IsInInstance` | used, Lua: Blizzard's battlefield map branches on it (Interface/AddOns/Blizzard_BattlefieldMap/Classic/Blizzard_BattlefieldMap_Bootstrap.lua:4) |
+| `Enum.SpellBookSpellBank` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookConstantsDocumentation.lua (Player = 0) |
+| `C_AddOns.IsAddOnLoaded` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AddOnsDocumentation.lua |
+| `C_EventUtils.IsEventValid` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/EventUtilsDocumentation.lua |

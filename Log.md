@@ -361,3 +361,21 @@ The tree reads VocUI, then the area, then the module: sectioned modules get thei
 
 Grouping is spacing and type, never boxes: the engine owns uniform rows, one 15px indent step, and its own fonts, so Craft works with it instead of against it. Two type levels in content, addon name and category in chrome only. Labels stay short sentence case with help in the tooltip naming the gate; dependent rows stay visible, dimmed, with the reason. Two mechanical checks hold it (no-all-caps-labels, no-custom-fonts) and the drawer's gated tooltips name their gate. 130 checks green.
 
+## [2026-12-09] ingest | consumables module replaces AutoPotion
+
+Auto Consumables maintains five General Macros (AutoPotion,
+AutoManaPotion, AutoFood, AutoDrink, AutoBandage) on the best
+available item or spell, rebuilt from the research report, not the
+original code. Its page nests under Combat with six sub-pages
+(explainer plus one per macro), each with a Show button that lists
+the pick in chat; option flips apply live through RowChanged. Two
+rewrite bugs died in headless tests: the toc sniff read the wrong
+GetBuildInfo return, and battleground and zone potion inserts
+wrapped their entries twice so they never passed usability. Ledger
+gains sixteen rows at 1.60.1 (71309) with GetSpellBaseCooldown the
+lone unknown; Principles #24 and AGENTS now note the sub-page shape.
+The suite holds at 205 with MegaMacro, full-slot, and combat-defer
+paths pinned. Follow-up: in-game pass on Retail and Forever covering
+login, bag change, talent change, combat lockdown, battleground, and
+zone-locked items.
+

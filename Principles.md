@@ -135,7 +135,7 @@ keeps the player's profile and the package status, and points here.
     Blank future areas frame the native subgroups (Interface, Action
     Bars, Combat, Social, Nameplates): each holds its purpose line plus
     the empty line while it has no modules, and a module building
-    on an area nests its own page under that area's section, so the tree reads VocUI, then the area, then the module.
+    on an area nests its own page under that area's section, so the tree reads VocUI, then the area, then the module. A module with several option groups hangs one sub-page per group beneath its own page (Auto Consumables sets the shape: explainer plus one page per macro), so the tree keeps reading down, never sideways.
 25. **Adding a module is a procedure, not an improvisation.** The
     steps live in AGENTS.md and are followed exactly, in order, every
     time: folder, descriptor, toc lines, settings page, tests, status
