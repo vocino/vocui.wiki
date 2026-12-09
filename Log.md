@@ -429,6 +429,55 @@ rejuvenation filters had never filtered. Principles #14, #15, and
 descriptor and mechanics, both module pages, and the repo's AGENTS.md
 and README move with the work.
 
+## [2026-12-08] fix | ledger re-verified at 71309, canaccessvalue row added
+
+Build currency: the mirror head moved to Forever 1.60.1 (71309) while the
+ledger stood at (70840). The inter-build diff touches only generated
+API docs, tutorials, professions templates, unit frames, transmog,
+mail, LFG, glue, collections, barbershop, world map, quest navigation,
+and settings; the one ledger-cited file (TradeSkillUIDocumentation.lua)
+gains only an additive function, and every row still resolves. The
+drawer cooldown guards needed `canaccessvalue`, which the ledger had
+never recorded: new row, documented in FrameScriptDocumentation.lua
+at the same build, and the name returns to `.luacheckrc` with it.
+Principles #19 (verify on the forever branch), #20 (nothing red ships).
+
+## [2026-12-08] fix | wowlua_ls clean: nine warnings gone, one real bug found
+
+The nine pre-existing warnings in Editor, Flyout, and Parse are gone
+and the analyzer reports no issues. Most were its own modeling gaps:
+the pcall at Editor 230 returns more than the two values the analyzer
+counts, so the cursor result is table-packed and annotated; the
+preview button's `drawerAction` field is set by the module and the
+analyzer cannot see it through Button, so a targeted disable in the
+Settings precedent. Two were real. Flyout passed three template
+strings as separate CreateFrame arguments: only the first applied,
+"SecureHandlerClickTemplate" landed in the numeric id slot, and the
+propagator templates were dropped entirely, so the backdrop's
+`_onclick` had no template behind it; all five now ride one
+comma-separated template string. Parse kept a GetSpellBookItemInfo
+fallback for a name that is not in the Forever flavor at all; the
+fallback is removed and its ledger row now reads GONE. SetAllPoints
+takes a frame or nothing, never a boolean; both `true` calls are now
+bare. Principles #19, #20.
+
+## [2026-12-08] fix | retail flavor cut from Consumables
+
+The module carried two flavors in a Forever-only package: 403 of 762
+data entries were retail, plus version detection, retail branches in
+Scan and Build, and five empty flavor stubs. All of it is gone. The
+lists are flat Forever arrays now with no version plumbing anywhere,
+and the dead retail surface went with it: soulburn, tinker, the
+withering filter, the delight step, cooldown talents, the monk
+elixir doubling, and the TRAIT_CONFIG_UPDATED registration the
+Forever client does not document. LEARNED_SPELL_IN_SKILL_LINE stays;
+it is documented in SpellBookDocumentation.lua at 71309. Build's zone
+maps now read from Data.maps instead of duplicating the IDs. Shipped
+lines 4,649 to 4,071; Data.lua 928 to 409. Tests 181, all five gates
+green. TSM and Baganator were considered for carrying the data and
+cannot: neither knows curated order or buff tags. Principles #7,
+#8, #20.
+
 ## [2026-12-09] feat | xp module revives the VocXP job
 
 The standalone VocXP addon lands as `modules/xp/`: rolling XP/hr
@@ -441,4 +490,3 @@ the whole interface on a new Leveling page, density/display/goal/
 announce/rep on the `/vui xp` line. The retired Modules-XP record is
 rewritten to match; the ledger gains the XP rows at 1.60.1 (71346).
 Principles #2, #9-#15, #19-#20 in the commit.
-

@@ -12,11 +12,11 @@ adds the name to `.luacheckrc`, and quote the verdict in the commit
 body.
 
 Seeded 2026-11-03 with the core scaffold's full API surface, verified
-against the `forever` branch at Forever 1.60.1 (70840); the toc
+against the `forever` branch at Forever 1.60.1 (71309); the toc
 interface for that build is 16001. `tools/check-build.sh` compares
 the build recorded here against the mirror's current head; when it
 reports a newer build, every row is re-verified ([API-Verification](API-Verification), "Build
-currency") before code work continues. Re-verified 2026-11-04 at (70790): the inter-build diff touches only BattleNet whisper handling, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70840): the inter-build diff touches only BattleNet whisper handling, the chat edit box, social toasts, glue character select, and subscription UI, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70862): the inter-build diff touches only Barbershop UI, gamepad utilities, and version.txt, unread by this package, and every row below still resolves there. Re-verified 2026-12-09 at (71346): the inter-build diff touches only generated-docs additions (TradeSkillUI HasNoReagentCost, BattleNet, PartyInfo, UnitPredicates, EditMode constants, MailInfo, navigation, transmog) and unrelated UI (settings voice-discord cleanup, world-map focus refactor, mail, professions, quest, transmog, tutorials, container frame), unread by this package, and every row below still resolves there.
+currency") before code work continues. Re-verified 2026-11-04 at (70790): the inter-build diff touches only BattleNet whisper handling, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70840): the inter-build diff touches only BattleNet whisper handling, the chat edit box, social toasts, glue character select, and subscription UI, unread by this package, and every row below still resolves there. Re-verified 2026-11-07 at (70862): the inter-build diff touches only Barbershop UI, gamepad utilities, and version.txt, unread by this package, and every row below still resolves there. Re-verified 2026-12-08 at (71309): the inter-build diff touches only generated API docs, tutorials, professions templates, unit frames, transmog, mail, LFG, glue, collections, barbershop, world map, quest navigation, and settings; the one ledger-cited file (TradeSkillUIDocumentation.lua) gains only an additive function, and every row below still resolves there. Re-verified 2026-12-09 at (71346): the inter-build diff touches only generated-docs additions (TradeSkillUI HasNoReagentCost, BattleNet, PartyInfo, UnitPredicates, EditMode constants, MailInfo, navigation, transmog) and unrelated UI (settings voice-discord cleanup, world-map focus refactor, mail, professions, quest, transmog, tutorials, container frame), unread by this package, and every row below still resolves there.
 
 | Name | forever |
 | --- | --- |
@@ -26,6 +26,7 @@ currency") before code work continues. Re-verified 2026-11-04 at (70790): the in
 | `Settings.OpenToCategory` | ok, Lua: Interface/AddOns/Blizzard_Settings_Shared/Blizzard_Settings.lua |
 | `CreateSettingsListSectionHeaderInitializer` | used, Lua: Interface/AddOns/Blizzard_Settings_Shared/Blizzard_SettingControls.lua (undocumented; Blizzard calls it) |
 | `CreateFrame` | bare (C-side global; Blizzard's Forever code calls it bare throughout) |
+| `canaccessvalue` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/FrameScriptDocumentation.lua |
 | `PlaySound` | ok, Lua: Interface/AddOns/Blizzard_SharedXML/Mainline/Sound.lua |
 | `SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON` | ok, = 856 |
 | `SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_OFF` | ok, = 857 |
@@ -60,7 +61,7 @@ instead of a signature.
 | `C_CVar.GetCVarBool` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/CVarDocumentation.lua |
 | `GetMacroBody`, `GetMacroInfo`, `GetMacroIndexByName`, `EditMacro`, `GetNumMacros`, `GetCurrentKeyBoardFocus` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UIMacrosDocumentation.lua |
 | `MAX_ACCOUNT_MACROS`, `MAX_CHARACTER_MACROS` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MacroConstantsDocumentation.lua |
-| `GetSpellBookItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookDocumentation.lua |
+| `GetSpellBookItemInfo` | GONE in Forever: a doc row exists in SpellBookDocumentation.lua but the name is not in the Forever flavor; the Parse fallback that used it is removed, C_SpellBook only |
 | `InCombatLockdown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/RestrictedActionsDocumentation.lua |
 | `IsControlKeyDown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/InputDocumentation.lua |
 | `GetCursorInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GameCursorDocumentation.lua |
@@ -147,4 +148,3 @@ test instead of a signature.
 | `GradualAnimatedStatusBarTemplate` | used, Lua: the animated status bar template (Interface/AddOns/Blizzard_FrameXMLBase/GradualAnimatedStatusBar.xml) |
 | `StatusBarDividerTemplate` | used, Lua: the divider frames in the status bar template (Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBarTemplate.xml) |
 | `TextStatusBarText` | used, Lua: the native status bar text face (Interface/AddOns/Blizzard_Fonts_Shared/Mainline/GameFontStyles.xml:69), with a small-face fallback where a client lacks it |
-| `canaccessvalue` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/FrameScriptDocumentation.lua; every read presence-gated, a missing API means no secrets |
