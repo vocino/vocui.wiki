@@ -429,3 +429,16 @@ rejuvenation filters had never filtered. Principles #14, #15, and
 descriptor and mechanics, both module pages, and the repo's AGENTS.md
 and README move with the work.
 
+## [2026-12-09] feat | xp module revives the VocXP job
+
+The standalone VocXP addon lands as `modules/xp/`: rolling XP/hr
+and time to level on a native-art bar (rested reach, banked quest
+XP, rested pip), active bonus lines, reputation at max level, rank
+points in battlegrounds, ding routing off by default, goal tracking,
+migrate-once from a VocXPDB profile. Forever-only: no retail aura,
+no flavor detection, no honor trio. No settings rows: the toggle is
+the whole interface on a new Leveling page, density/display/goal/
+announce/rep on the `/vui xp` line. The retired Modules-XP record is
+rewritten to match; the ledger gains the XP rows at 1.60.1 (71346).
+Principles #2, #9-#15, #19-#20 in the commit.
+

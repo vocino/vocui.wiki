@@ -109,3 +109,42 @@ erroring where the client lacks them.
 | `Enum.SpellBookSpellBank` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookConstantsDocumentation.lua (Player = 0) |
 | `C_AddOns.IsAddOnLoaded` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AddOnsDocumentation.lua |
 | `C_EventUtils.IsEventValid` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/EventUtilsDocumentation.lua |
+
+Names the xp module adds, verified against the Forever branch at
+1.60.1 (71346), in the same pass as the code that reads them. Every
+row is read presence-gated; rows without a doc entry carry a shape
+test instead of a signature.
+
+| Name | forever |
+| --- | --- |
+| `C_ChatInfo.SendChatMessage` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ChatInfoDocumentation.lua |
+| `IsInGuild` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
+| `IsInGroup` | used, Lua: Blizzard's own cooldown broadcaster picks a channel through it (Interface/AddOns/Blizzard_CooldownBroadcaster/Blizzard_CooldownBroadcaster.lua) |
+| `LE_PARTY_CATEGORY_HOME`, `LE_PARTY_CATEGORY_INSTANCE` | used, Lua: Blizzard's quest session checks the home party through them (Interface/AddOns/Blizzard_FrameXML/QuestSession.lua:285) |
+| `C_QuestLog.GetNumQuestLogEntries`, `.GetInfo`, `.ReadyForTurnIn`, `.GetSelectedQuest`, `.SetSelectedQuest` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/QuestLogDocumentation.lua |
+| `GetQuestLogRewardXP` | used, Lua: Blizzard's own quest info reads the selected reward through it (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/QuestInfo.lua:636) |
+| `C_UnitAuras.GetPlayerAuraBySpellID`, `.GetAuraDataBySpellName` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitAuraDocumentation.lua |
+| `C_Container.GetContainerNumSlots`, `.GetContainerItemLink` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua |
+| `C_Item.GetItemInfoInstant` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua |
+| `NUM_BAG_SLOTS` | used, Lua: Blizzard's frame constants define it (Interface/AddOns/Blizzard_FrameXMLBase/Constants.lua:168) |
+| `C_PvP.IsActiveBattlefield` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PvpInfoDocumentation.lua |
+| `C_CurrencyInfo.GetCurrencyInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/CurrencyInfoDocumentation.lua |
+| `C_Reputation.GetWatchedFactionData`, `.GetFactionDataByID`, `.GetNumFactions`, `.GetFactionDataByIndex`, `.IsMajorFaction`, `.IsFactionParagonForCurrentPlayer`, `.GetFactionParagonInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ReputationInfoDocumentation.lua |
+| `C_MajorFactions.GetMajorFactionData`, `.HasMaximumRenown`, `.GetMajorFactionProgressionInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MajorFactionsDocumentation.lua |
+| `C_GossipInfo.GetFriendshipReputation`, `.GetFriendshipReputationRanks` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/GossipInfoDocumentation.lua |
+| `MAX_REPUTATION_REACTION` | used, Lua: Blizzard's own reputation frame defines it (Interface/AddOns/Blizzard_UIPanels_Game/Camelot/ReputationFrame.lua:5) |
+| `GetMaxLevelForPlayerExpansion`, `GetMaxPlayerLevel` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ExpansionDocumentation.lua, Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
+| `UnitXP`, `UnitXPMax`, `UnitLevel`, `UnitGUID`, `UnitAffectingCombat` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua |
+| `IsXPUserDisabled`, `GetXPExhaustion` | used, Lua: Blizzard's own XP bar reads both (Interface/AddOns/Blizzard_StatusTrackingBar/Shared/ExpBar.lua:128,135) |
+| `ShouldRestedXpBarDisplayWhenOverflowing` | used, Lua: defined in the status bar constants and read by the native bar (Interface/AddOns/Blizzard_StatusTrackingBar/Camelot/StatusTrackingBarConstants.lua:17, Interface/AddOns/Blizzard_StatusTrackingBar/Shared/ExpBar.lua:151) |
+| `IsMouseButtonDown` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/InputDocumentation.lua |
+| `GetTime` | used, Lua: Blizzard's own chat frame reads it pervasively (Interface/AddOns/Blizzard_ChatFrameBase/Mainline/ChatFrameOverrides.lua) |
+| `UIFrameFadeIn`, `UIFrameFadeOut` | used, Lua: defined in Blizzard's frame utilities (Interface/AddOns/Blizzard_SharedXMLBase/FrameUtil.lua) |
+| `C_Timer.After`, `.NewTicker` | used, Lua: Blizzard's own function utilities schedule through After (Interface/AddOns/Blizzard_SharedXMLBase/FunctionUtil.lua) |
+| `EventRegistry`, `EditMode.Enter`, `EditMode.Exit` | used, Lua: the global registry is created in the callback registry (Interface/AddOns/Blizzard_SharedXMLBase/GlobalCallbackRegistry.lua:1); the triggers fire from the edit-mode manager (Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua) |
+| `StatusTrackingBarManager` | used, Lua: the native status bar cluster (Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBar.xml) |
+| `STATUS_BAR_CONTAINER_WIDTH`, `STATUS_BAR_NUM_SEGMENTS`, `STATUS_BAR_SIZE_ADJUSTMENT`, `EXHAUSTION_TICK_OFFSET_Y` | used, Lua: the Camelot status bar constants define them (Interface/AddOns/Blizzard_StatusTrackingBar/Camelot/StatusTrackingBarConstants.lua) |
+| `GradualAnimatedStatusBarTemplate` | used, Lua: the animated status bar template (Interface/AddOns/Blizzard_FrameXMLBase/GradualAnimatedStatusBar.xml) |
+| `StatusBarDividerTemplate` | used, Lua: the divider frames in the status bar template (Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBarTemplate.xml) |
+| `TextStatusBarText` | used, Lua: the native status bar text face (Interface/AddOns/Blizzard_Fonts_Shared/Mainline/GameFontStyles.xml:69), with a small-face fallback where a client lacks it |
+| `canaccessvalue` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/FrameScriptDocumentation.lua; every read presence-gated, a missing API means no secrets |
