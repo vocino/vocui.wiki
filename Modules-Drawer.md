@@ -1,17 +1,11 @@
 # Drawer module
 
 Flyout drawers from macro directives, under the VocUI module
-contract. A macro carrying `#vui:drawer` 
-—
- or the legacy
-`#plumber:drawer` from the addon this replaces 
-—
- pops a secure
+contract. A macro carrying `#vui:drawer` — or the legacy
+`#plumber:drawer` from the addon this replaces — pops a secure
 flyout of buttons, one per `#/command` line: spells (rank shown),
 items, mounts, battle pets, profession spells, and plain macros by
-name. The click wiring lives on the macro
-—
-s last line as
+name. The click wiring lives on the macro's last line as
 `/click VUID<n>`; the module rewrites it whenever the roster changes,
 never while in combat.
 
@@ -30,14 +24,10 @@ Plumber packs several macros into one addon. VocUI takes the drawer
 only: the mount summoner (`drive`), the housing teleport overrides,
 and MacroToolkit support stay behind. Drawer options live in VocUI
 settings, not in the editor; the editor keeps the preview strip and
-the drag-to-add receptor. Chrome is Blizzard
-—
-s own (action-bar
+the drag-to-add receptor. Chrome is Blizzard's own (action-bar
 atlases, tooltip backdrop, count and cooldown widgets); no Plumber art
 ships here. Handler names use the `VUID` prefix so both addons can
-run side by side without claiming each other
-—
-s clicks.
+run side by side without claiming each other's clicks.
 
 ## Contract notes
 

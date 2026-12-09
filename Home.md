@@ -26,8 +26,10 @@ wrong until the wiki says otherwise (Principles #25).
 - [Modules-Consumables](Modules-Consumables) — the consumables
   module: five best-item macros, one Auto Consumables toggle on the
   Action Bars page.
+- [Modules-XP](Modules-XP) — the experience module: rolling XP/hr
+  on a native bar, reputation at max level, one XP Bar toggle on the
+  Leveling page.
 - [Modules-Gear](Modules-Gear) — retired 2026-12-07, design record only.
-- [Modules-XP](Modules-XP) — retired 2026-12-07, design record only.
 - [Modules-Vendor](Modules-Vendor) — retired 2026-12-07, design record only.
 - [Modules-Bars](Modules-Bars) — retired 2026-12-07, design record only.
 - [Modules-Map](Modules-Map) — retired 2026-12-07, design record only.
@@ -42,8 +44,8 @@ wrong until the wiki says otherwise (Principles #25).
 - The repo itself (`D:\Code\vocui`): code is the truth for behavior.
 - Blizzard's UI source mirror, `forever` branch
   (`.reference/wow-ui-source` in the repo): the truth for API facts.
-- Installed addons under the Forever client (`Syndicator 289`,
-  `Auctionator 341`, `Plumber 1.9.7`): the truth for guest and replaced-feature API shapes.
+- Installed addons under the Forever client (`Syndicator 295`,
+  `Baganator 872`, `Plumber 1.9.7`): the truth for guest and replaced-feature API shapes.
 - The live Forever client: the truth for in-game behavior.
 - The wow-addon-api-mcp `FOREVER.md` notes and the GitHub wiki pages
   they cite: leads to confirm, never sources.

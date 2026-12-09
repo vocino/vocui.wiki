@@ -20,8 +20,9 @@ bash tools/check-build.sh
 The script reads the latest Forever build from the head commit of
 the mirror's `forever` branch (those commits are stamped
 "<version> (<build>)"), derives the interface number, and compares
-it with `VocUI.toc` and with the build recorded at the top of
-[API-Ledger](API-Ledger). It answers CURRENT or STALE; it never guesses,
+it with `VocUI.toc` and with the latest build recorded in the
+[API-Ledger](API-Ledger) header (the header accumulates one dated
+re-verification note per build, so the maximum is the currency). It answers CURRENT or STALE; it never guesses,
 and when it cannot reach the mirror it says so and fails.
 
 On STALE, no feature code is written until the bump pass is done:

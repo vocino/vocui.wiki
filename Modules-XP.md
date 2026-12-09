@@ -69,4 +69,6 @@ covers them all).
 - Data colors the bar owns (`rest` blue, `quest` gold) live in the
   core palette table, referenced by name.
 - A standalone VocXP profile migrates once: position and habits copy
-  across on first init, then the old table is left alone.
+  across on first init, then the old table is left alone. If the
+  standalone addon is still installed, the rival warning names it:
+  both bars show until one is turned off.

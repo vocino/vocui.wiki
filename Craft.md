@@ -45,6 +45,8 @@ at a call site:
 | muted | `0.5, 0.5, 0.5` | secondary text, hints, timestamps |
 | red | `0.9, 0.3, 0.25` | warnings and restriction lines only |
 | green | `0.25, 0.9, 0.35` | valid state only |
+| rest | `0.3, 0.6, 1` | rested reach over the bar fill |
+| quest | `1, 0.7, 0.15` | banked quest XP over the bar fill |
 
 Red and green appear only for state. When red appears it means
 something, because it almost never appears. Panels are dark and
@@ -162,7 +164,7 @@ The toggle is the whole interface. There are no per-module option
 rows: behavior ships as opinionated defaults, and the pane holds
 only the switches that turn modules off. A section page with one
 module holds one toggle; Action Bars holds Drawers and Auto
-Consumables, and stops.
+Consumables, Leveling holds the XP Bar.
 
 Native UI wherever possible. Pages are built from the client
 Settings interface's own controls and layout, never hand-drawn

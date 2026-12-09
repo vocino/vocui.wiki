@@ -49,7 +49,5 @@ names; the module only rewrites their bodies, never while in combat.
 so the tree reads VocUI, then Action Bars, and stops.
 - The toggle applies live through the core settings service: on
 starts the scanner, off stops it.
-- Every Blizzard name the module reads has a ledger row; names with
-no mirror row (`GetSpellBaseCooldown`, `GetProfessionInfo`) are
-presence-gated, pcall-guarded, and degrade to plain resets instead
-of erroring.
+- Every Blizzard name the module reads has a verified ledger row;
+  unknown calls stay out of the module entirely.

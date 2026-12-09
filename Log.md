@@ -207,7 +207,7 @@ secret-unsafe aura time math (fixed with a `canaccessvalue`
 short-circuit guard and three headless checks), and the first two
 release runs stayed green but uploaded nothing because
 packager@v2 only reads the legacy `CF_API_KEY`/`GITHUB_OAUTH`
-token names � the workflow now passes both generations from the
+token names — the workflow now passes both generations from the
 same secrets. The tag moved twice before anything published, so
 no player ever saw a broken v0.1.0.
 ## [2026-11-04] ingest | build currency 70755 -> 70790
@@ -490,3 +490,22 @@ the whole interface on a new Leveling page, density/display/goal/
 announce/rep on the `/vui xp` line. The retired Modules-XP record is
 rewritten to match; the ledger gains the XP rows at 1.60.1 (71346).
 Principles #2, #9-#15, #19-#20 in the commit.
+
+## [2026-12-09] fix | docs trued to the code
+
+A doc-to-code audit across README, AGENTS.md, and every wiki page,
+fixing only what the code disproves. The ledger drops the
+GetSpellBaseCooldown row (the go-back timer read went out with the
+options bake and nothing reads it now), with its lint allowlist
+entries. The toggle tooltip turns generic (it named macros for every
+module, including the XP bar). Coding and Principles drop the gear
+module as the worked example, the generic `/vui <module> on|off`
+grammar, the main-window parenthetical, the re-enable-command line,
+and the core services the core never grew; the settings mechanics
+note the package page, not the section page, points at the slash.
+Craft gains the rest/quest palette rows and the Leveling page.
+Home updates the module index and the installed guest versions
+(Syndicator 295, Baganator 872, no Auctionator). Toolchain lists all
+eleven checks and drops the phantom release.sh dry run. Modules-Chat
+notes the ledger row is back via XP ding routing; Modules-Drawer
+loses its split em-dashes. README leads with all three modules.

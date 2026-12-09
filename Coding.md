@@ -25,8 +25,9 @@ doubt, write the dumber version.
   emulation, no metatable magic, no generic event bus, no vendored
   libraries. A second small function beats an abstraction, but the
   second module with the same need extracts a core service instead
-  ([Principles](Principles) #11): the combat read, guest presence, bag
-  walk, and page builder each exist once, in core/.
+  ([Principles](Principles) #11): the page builder already lives in
+  core once, and the next shared read joins it there instead of being
+  copied.
 - Testable seams. Behavior lives behind `ns.*` functions (and module
   functions) that stubbed WoW APIs can drive from `tests/`; the
   Blizzard entry points are thin wrappers around them.
@@ -80,15 +81,18 @@ One slash pair serves the whole package; modules add subcommands,
 never their own slash commands.
 
 ```
-/vui              open the settings tree (or the package's main window, when one exists)
+/vui              open the settings tree
 /vui config       open Settings > AddOns > VocUI
 /vui help         list every subcommand
-/vui <module> on|off    toggle a module
-/vui <sub> ...    module subcommands, lower-case, case-insensitive input
+/vui <module> ... module subcommands, lower-case, case-insensitive input
 ```
 
 Anything unrecognized prints help; it never performs an action, so a
-typo can never toggle, sell, or equip. `config` and `help` always
+typo can never toggle, sell, or equip. Toggling from the slash line
+is a module convention, not a core one: the core routes /vui <module> ...
+to the module, and modules that flip on words (the xp module's on
+and off) parse them themselves. A module without that convention
+prints its usage instead. `config` and `help` always
 exist. Help is an `ns.HELP` table, one subcommand per line, the
 command padded so descriptions line up, `config` second to last and
 `help` last, naming the long form: "(/vocui works too)".
@@ -106,8 +110,7 @@ end
 ```
 
 One line per event. Announce-once per session for advice that would
-otherwise repeat. Lower-case first word after the prefix ("equipped
-... ", "gear module on"). No trailing period: a chat line is a log
+otherwise repeat. Lower-case first word after the prefix ("drawers rebuilt", "xp module on"). No trailing period: a chat line is a log
 entry, not a sentence. Every line is a fact or a next step, never a
 greeting.
 
@@ -134,7 +137,7 @@ end
 ```
 
 Toggles use `on`/`off`, windows and readouts `open`/`close`, and
-slash toggles count: `/vui gear off` sounds like the checkbox it is.
+slash toggles count: `/vui xp off` sounds like the checkbox it is.
 A module with a sound of its own adds a key to the same table. The
 four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
 
@@ -177,7 +180,7 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   of the toggle is the whole interface.
   Play-time adjustments live on the slash line.
 - Free-text options (names, keys) live on the slash line, and the
-  section page says so.
+  package page says so (the VocUI note points at /vui help).
 - No search or sort UI: a section holds a handful of toggles.
 
 ## Addon compartment
@@ -188,8 +191,8 @@ player finds it even without the slash command. The click opens the
 settings tree (or the main window, when one exists). Hover follows
 the tooltip contract in [Craft](Craft): gold title, one white line saying
 what the package does, one muted line teaching the slash command.
-Disabling a module from its page prints the re-enable command in
-chat, so the way back is one line away.
+Toggling a module applies at once through its RowChanged handler;
+confirmation is the module's own chat line, if it keeps one.
 
 ## Tests and lint
 

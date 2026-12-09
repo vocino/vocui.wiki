@@ -139,8 +139,8 @@ keeps the player's profile and the package status, and points here.
     a module that forgot its section.
 25. **Adding a module is a procedure, not an improvisation.** The
     steps live in AGENTS.md and are followed exactly, in order, every
-    time: folder, descriptor, toc lines, settings page, tests, status
-    line. When a module needs a shape the procedure does not cover,
+    time: folder, descriptor, toc lines, section toggle, tests, README
+    rows. When a module needs a shape the procedure does not cover,
     the procedure grows in the same commit, so the second module of
     that kind is never improvised either.
 
@@ -177,13 +177,12 @@ it grows:
   new module surveys core/ before writing logic, so shared systems
   stay shared instead of rebuilt.
 
-The worked example to hold in mind: the gear system from VocGear,
-auto-equipping upgrades, now lives here as the gear module,
-same job, rebuilt under this contract so it sits in
-the tree beside everything else. Only its Forever behavior came
-across: item level decides (Pawn has no Forever build), and its
-Retail-only parts (the Pawn scales and margin, the Great Vault
-helper) stayed behind in VocGear.
+The worked example to hold in mind: the drawer system from Plumber's
+Drawer Macro, popping flyouts from macro directives, now lives here
+as the drawer module, same job, rebuilt under this contract so it
+sits in the tree beside everything else. Only the drawer came
+across: the mount summoner, the housing teleport overrides, and
+MacroToolkit support stayed behind.
 
 ## Deliberate breaks from the Voc family
 
@@ -223,9 +222,7 @@ for one player's package, not a replacement.
 ```
 VocUI/
   VocUI.toc           Forever client metadata (Interface 16001)
-  core/               loader, settings store and page builder, shared reads
-                      (combat, guest presence, bag walk), guest services
-                      (Syndicator inventory, Auctionator prices), palette,
+  core/               loader, settings store and page builder, palette,
                       sounds, chat, slash
   modules/            one folder per module, descriptor first
   tests/              headless tests for core and modules

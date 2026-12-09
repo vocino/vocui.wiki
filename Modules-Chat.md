@@ -5,7 +5,10 @@ Graduated 2026-11-09: this module now stands alone as VocSpeak
 same dialect tables, and its own settings page, slash (`/vs`), and
 saved variables (`VocSpeakDB`). The pages below describe the design
 the graduate carries over; the live code is in the VocSpeak repo, and
-the `C_ChatInfo.SendChatMessage` ledger row moved with it.
+the `C_ChatInfo.SendChatMessage` ledger row moved with it. (The name
+is back in this repo's ledger since, for a different job: the xp
+module routes ding copies through it, verified on the Forever
+branch in the xp section.)
 
 The Forever half of the Dwarvenizer/Trollizer job, rebuilt under the
 module contract: outgoing chat passes through a wrapper on the

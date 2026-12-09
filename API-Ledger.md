@@ -96,7 +96,6 @@ erroring where the client lacks them.
 | --- | --- |
 | `CreateMacro` | used, Lua: Blizzard's own macro UI creates through it (Interface/AddOns/Blizzard_MacroUI/Blizzard_MacroIconSelector.lua:109) |
 | `C_Item.GetItemSpell` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ItemDocumentation.lua |
-| `GetSpellBaseCooldown` | unknown: no doc row and no Lua call site in this mirror snapshot. The go-back timer reads it presence-gated inside pcall and keeps a plain reset=combat without it |
 | `C_Map.GetBestMapForUnit` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MapDocumentation.lua |
 | `C_SkillInfo.GetNumSkillLines`, `.GetSkillLineInfoByID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SkillInfoDocumentation.lua |
 | `GetNumSkillLines`, `GetSkillLineInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SkillInfoDocumentation.lua; the First Aid fallback reads both presence-gated (Blizzard's own skills frame calls both: Interface/AddOns/Blizzard_UIPanels_Game/Camelot/SkillsFrame.lua) |

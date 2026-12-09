@@ -17,7 +17,7 @@ ships red, and no commit lands with any of the five failing.
    two-space indents, CRLF, matching the checked-in tree).
 5. `bash checks/run-all.sh .` — mechanical checks (help table, colors,
    sounds, deprecated globals, reload, trailing periods, compartment,
-   wowluarc config).
+   wowluarc config, label case, custom fonts, stale doc pointers).
 
 ## Around the gates
 
@@ -81,11 +81,13 @@ currency check current, then `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git
 push origin vX.Y.Z`. A red gate fails the release job before anything
 ships (Principles #20).
 
-Local dry run before the first real tag: copy `release.sh` into
-`.release/` (ignored), run `bash .release/release.sh -d` from the
-repo root — `-d` skips uploading — and inspect `.release/` for the
-zip, the substituted toc, and the file list. `checks/` and `tools/`
-are in [.pkgmeta](https://github.com/vocino/vocui/blob/main/.pkgmeta)'s
+Local dry run before the first real tag: run the five gates on
+`main` plus the build check — that is everything the release job
+runs before the packager step, so a green tree here means a green
+release run. There is no local packager script; the zip is only
+built in CI. `.release/` (ignored) is scratch space if one is ever
+added. `checks/` and `tools/` are in
+[.pkgmeta](https://github.com/vocino/vocui/blob/main/.pkgmeta)'s
 ignore list, so dev tooling never ships to players.
 
 Line endings are load-bearing: `.gitattributes` pins `*.lua` to CRLF
