@@ -509,3 +509,95 @@ Home updates the module index and the installed guest versions
 eleven checks and drops the phantom release.sh dry run. Modules-Chat
 notes the ledger row is back via XP ding routing; Modules-Drawer
 loses its split em-dashes. README leads with all three modules.
+
+## [2026-12-09] page | Modules-Ammo
+
+New Hunter-only ammo module under the contract: a MERCHANT_SHOW
+watch buys the highest-priority curated projectile the open vendor
+sells for gold (weapon subtype first, owned stock second), up to
+the free quiver or ammo pouch slots, keeping the last gold. General
+bags never count. One purchase per visit,
+one chat line per purchase; the toggle lives on the new Gear page,
+`/vui ammo fill|on|off` on the slash line. The ledger gains the
+merchant rows at 1.60.1 (71346); the spending exception is recorded
+on the module page. Principles #1, #2, #6, #9-#15, #19-#20 in the
+commit.
+
+## [2026-12-10] fix | Fill Ammo button on the vendor window
+
+The automatic refill stayed silent on a vendor it should have
+bought from, with no user action to retry it. The module gains a
+Blizzard-templated Fill Ammo button top-right on MerchantFrame
+(new modules/ammo/Button.lua, Hunter-gated like the module, shown
+with the toggle, retried on MERCHANT_SHOW for on-demand UI
+loads). The press runs the manual refill, so it always answers in
+chat with the bought total or the reason. Headless coverage pins
+the build, label, anchor, toggle, tooltip, click-to-buy, and the
+late-UI retry; the suite holds at 470. The ledger gains
+MerchantFrame and UIPanelButtonTemplate at 1.60.1 (71346).
+
+## [2026-12-10] fix | Ammo survey names the failing gate
+
+A vendor confirmed selling projectiles still surveyed empty, so
+`/vui ammo survey` (new, drawer-style) lists every merchant index
+with its item id, wanted family, and raw usability fields; unlisted
+ids still show, so a stale install names itself. No new Blizzard
+names, no ledger change; the suite holds at 479.
+
+## [2026-12-10] fix | Forever projectile ids in the ammo lists
+
+Trak'gen's stock (Eternadex npc 3313, cross-checked against the
+Forever projectile tables, several rows citing client 71346)
+showed two wrong bullets: 3034 is the deprecated BKP Impact Shot
+and 15977 is not Thorium Shells on Forever. The lists now carry
+11284 Accurate Slugs and 15997 Thorium Shells in their priority
+slots; arrows were already current. No new Blizzard names, no
+ledger change; the suite holds at 482.
+
+## [2026-12-10] fix | Survey names which merchant API is missing
+
+A window-open survey still reported no merchant API at all, which
+the live 71346 merchant source contradicts (it calls all three
+bare). The survey message now names each missing global, so the
+next report separates a client gap from a closed window; the suite
+holds at 483.
+
+## [2026-12-10] fix | Degraded-client readout for the ammo scan
+
+The window-open survey named GetMerchantItemInfo missing while
+its siblings exist, which the live 71346 merchant source
+contradicts. The scan now degrades instead of going dark: ids list
+without their info, the refill and the survey name the missing
+global, and a new helper centralizes the check. The suite holds at
+490. Field-confirmed on Trak'gen (37 lines): NumItems and ItemID
+read, families map including 11284/11285, info unreadable
+throughout, so the single missing global alone blocks pricing and
+the refusal to buy blind stands.
+
+## [2026-12-10] fix | Ammo scan reads the namespaced merchant info
+
+The old VocVendor's working Fill Ammo showed the way: Forever's
+Mainline merchant frame reads rows through
+C_MerchantFrame.GetItemInfo (documented MerchantItemInfo table)
+and never the bare form, which the client does not expose -- the
+ledger rows had cited the Vanilla variant. The scan now reads the
+table first with the bare form as fallback; the ledger gains the
+namespaced row and marks the bare one GONE on Forever. The local
+UI mirror was also a build behind (70840); it now checks out
+71346. The suite holds at 495. Follow-up deepens the paradox:
+the vendor window renders and buys manually with zero BugGrabber
+errors, yet the global stays missing in the addon environment;
+spellings verified byte-identical, mirror still 71346. Awaiting
+the client's build number and /dump probes of the merchant
+globals to separate sandboxing from a version skew.
+
+## [2026-12-10] fix | Ammo tops up partial stacks in exact units
+
+The first working buy exposed the next layer: the chat claimed
+1200 while the client got 6, because BuyMerchantItem takes items,
+not stacks, and the free-slot model ignored partial stacks. The
+scan now measures free capacity (empties take a full stack,
+same-id partials top up), sizes the order in units against the
+purse and the shelf, and buys stack by stack with a partial tail,
+reporting the ordered units. Verified container reads carry the
+new ledger row; the suite holds at 502.

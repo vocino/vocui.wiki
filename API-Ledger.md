@@ -147,3 +147,23 @@ test instead of a signature.
 | `GradualAnimatedStatusBarTemplate` | used, Lua: the animated status bar template (Interface/AddOns/Blizzard_FrameXMLBase/GradualAnimatedStatusBar.xml) |
 | `StatusBarDividerTemplate` | used, Lua: the divider frames in the status bar template (Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBarTemplate.xml) |
 | `TextStatusBarText` | used, Lua: the native status bar text face (Interface/AddOns/Blizzard_Fonts_Shared/Mainline/GameFontStyles.xml:69), with a small-face fallback where a client lacks it |
+
+Names the ammo module adds, verified against the Forever branch at
+1.60.1 (71346), in the same pass as the code that reads them. Every
+row is read presence-gated; rows without a doc entry carry a shape
+test instead of a signature.
+
+| Name | forever |
+| --- | --- |
+| `MERCHANT_SHOW` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MerchantFrameDocumentation.lua (C_MerchantFrame events, LiteralName MERCHANT_SHOW) |
+| `GetMoney` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua |
+| `C_Container.GetContainerNumFreeSlots` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua (returns numFreeSlots and bagFamily for a bag index) |
+| `C_Container.ContainerIDToInventoryID` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua; used: Blizzard's own container and bank code maps bag indexes to inventory slots through it (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ContainerFrame.lua:109,1931,2081, Interface/AddOns/Blizzard_UIPanels_Game/Vanilla/BankFrame.lua:139). Quiver identity comes from the documented enums (ItemConstantsDocumentation.lua: ItemClass Quiver is 11, ItemQuiverSubclass Quiver is 2, Ammopouch is 3), read off the worn bag item through the already-verified GetItemInfo classID and subclassID returns |
+| `C_Container.GetContainerItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/ContainerDocumentation.lua (ContainerItemInfo: hyperlink, stackCount); used: Blizzard's own container frame reads every slot through it (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ContainerFrame.lua:426,582,1196). The ammo top-up reads the hyperlink and stackCount off each quiver or pouch slot |
+| `C_MerchantFrame.GetItemInfo` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/MerchantFrameDocumentation.lua (MerchantItemInfo: price, stackCount, numAvailable, isPurchasable, isUsable, hasExtendedCost, currencyID); used: the Mainline merchant update reads the row through it and never the bare form (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/MerchantFrame.lua:290,715). The scan reads this table first and the bare form only where a client lacks the namespace |
+| `GetMerchantNumItems` | used, Lua: Blizzard's own merchant update reads the count bare (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/MerchantFrame.lua:253,278) |
+| `GetMerchantItemInfo` | GONE in Forever: the Mainline merchant update never calls it (it reads C_MerchantFrame.GetItemInfo above), and a live client exposes no such global to addons (confirmed in game: the scan's bare read finds nothing while the namespaced read lists the stock). Kept as a guarded fallback for clients without the namespace, never relied on alone |
+| `GetMerchantItemID` | used, Lua: the same update reads the id bare (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/MerchantFrame.lua:359) |
+| `BuyMerchantItem` | used, Lua: clicks, splits, and confirmed purchases all buy bare (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/MerchantFrame.lua:648,665,704,797,844,852); the quantity argument is a stack count (the split frame caps at GetMerchantItemMaxStack and passes its stack total) |
+| `MerchantFrame` | used, Lua: Interface/AddOns/Blizzard_UIPanels_Game/Vanilla/MerchantFrame.xml:88 (the 336x444 ButtonFrameTemplate vendor window; the Fill Ammo button parents to it) |
+| `UIPanelButtonTemplate` | used, Lua: Interface/AddOns/Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml:315 (virtual, with the UIPanelButtonMixin; the Fill Ammo button inherits it) |
