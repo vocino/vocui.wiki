@@ -82,6 +82,7 @@ never their own slash commands.
 
 ```
 /vui              open the settings tree
+/vui guests       list what VocUI sees beside itself
 /vui config       open Settings > AddOns > VocUI
 /vui help         list every subcommand
 /vui <module> ... module subcommands, lower-case, case-insensitive input
@@ -92,7 +93,8 @@ typo can never toggle, sell, or equip. Toggling from the slash line
 is a module convention, not a core one: the core routes /vui <module> ...
 to the module, and modules that flip on words (the xp module's on
 and off) parse them themselves. A module without that convention
-prints its usage instead. `config` and `help` always
+prints its usage instead. `guests` (the integrations report),
+`config`, and `help` always
 exist. Help is an `ns.HELP` table, one subcommand per line, the
 command padded so descriptions line up, `config` second to last and
 `help` last, naming the long form: "(/vocui works too)".
@@ -180,7 +182,7 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   of the toggle is the whole interface.
   Play-time adjustments live on the slash line.
 - Free-text options (names, keys) live on the slash line, and the
-  package page says so (the VocUI note points at /vui help).
+  compartment hover teaches it (`/vui help` lists the rest).
 - No search or sort UI: a section holds a handful of toggles.
 
 ## Addon compartment

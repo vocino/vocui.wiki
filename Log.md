@@ -336,7 +336,7 @@ gains the frame sentence, Craft gains the blank-page note, and the
 headless suite pins the five names, the empty lines, the lookup, and
 the silent skip (81 checks).
 
-## [2026-12-08] feat | drawer replaces Plumber's Drawer Macro
+## [2026-12-08] page | drawer replaces Plumber's Drawer Macro
 
 The suite grows its first module back: drawers. A macro carrying
 #vui:drawer (or the legacy #plumber:drawer) pops a secure flyout, one
@@ -352,66 +352,6 @@ shape tests. Principles #8 (the module earns its place by replacing
 a dependency) and #9 (small core, now with section pages). The suite
 holds at 127. Follow-up: in-game pass with Plumber disabled, side by
 side against the original.
-
-## [2026-12-09] fix | settings tree nests modules under sections
-
-The tree reads VocUI, then the area, then the module: sectioned modules get their own page nested under their area's section instead of sharing it, and childless sections keep the empty line while claimed ones drop it. The drawer moves to VocUI > Action Bars > Drawer, and a regression test pins both descriptor shapes to the nested page. Principles #24, Craft, and the drawer page say nested; the headless suite holds at 130.
-
-## [2026-12-09] page | settings craft: spacing, two type levels, quiet controls
-
-Grouping is spacing and type, never boxes: the engine owns uniform rows, one 15px indent step, and its own fonts, so Craft works with it instead of against it. Two type levels in content, addon name and category in chrome only. Labels stay short sentence case with help in the tooltip naming the gate; dependent rows stay visible, dimmed, with the reason. Two mechanical checks hold it (no-all-caps-labels, no-custom-fonts) and the drawer's gated tooltips name their gate. 130 checks green.
-
-## [2026-12-09] ingest | consumables module replaces AutoPotion
-
-Auto Consumables maintains five General Macros (AutoPotion,
-AutoManaPotion, AutoFood, AutoDrink, AutoBandage) on the best
-available item or spell, rebuilt from the research report, not the
-original code. Its page nests under Combat with six sub-pages
-(explainer plus one per macro), each with a Show button that lists
-the pick in chat; option flips apply live through RowChanged. Two
-rewrite bugs died in headless tests: the toc sniff read the wrong
-GetBuildInfo return, and battleground and zone potion inserts
-wrapped their entries twice so they never passed usability. Ledger
-gains sixteen rows at 1.60.1 (71309) with GetSpellBaseCooldown the
-lone unknown; Principles #24 and AGENTS now note the sub-page shape.
-The suite holds at 205 with MegaMacro, full-slot, and combat-defer
-paths pinned. Follow-up: in-game pass on Retail and Forever covering
-login, bag change, talent change, combat lockdown, battleground, and
-zone-locked items.
-
-## [2026-12-09] fix | option pages lose the paragraphs, tooltips teach
-
-The explainer paragraphs read too large on the page, so they are
-gone: no page carries paragraph text anymore, and every checkbox
-and button row teaches through its tooltip. A headless check pins
-full tooltip coverage on the consumables rows. Principles #24
-stays one level and stop.
-
-## [2026-12-09] fix | options go flat: one page per module under VocUI
-
-The standalone window is reverted — it felt wrong in game — and the
-nesting goes with it. Each module gets one page straight under
-VocUI, named for the module; consumables lays its groups out with
-headers on the one flat page. No areas, no sub-pages, no custom
-window: Settings pages are native controls again. The section
-machinery (SECTIONS, SectionPage, AddSubPage) is deleted from the
-core and the suite; Principles #24 and Craft say one level and
-stop. The suite holds at 193 with the flat tree pinned. Follow-up:
-in-game pass on Retail and Forever, both module pages open.
-
-## [2026-12-09] fix | consumables nests under Action Bars, not Combat
-
-The macros are keybinds, so the module's page moves to the Action
-Bars section: VocUI, then Action Bars, then Auto Consumables, then
-the macro. Descriptor, tests, README, and the module page say
-Action Bars now.
-
-## [2026-12-09] fix | consumables module drops the Auto prefix
-
-The module's display title shortens from Auto Consumables to
-Consumables: descriptor, tests, README, and the module pages say
-Consumables now. The macro names (AutoPotion, AutoManaPotion,
-AutoFood, AutoDrink, AutoBandage) are unchanged.
 
 ## [2026-12-08] fix | opinionated options: sections with master toggles
 
@@ -478,7 +418,7 @@ green. TSM and Baganator were considered for carrying the data and
 cannot: neither knows curated order or buff tags. Principles #7,
 #8, #20.
 
-## [2026-12-09] feat | xp module revives the VocXP job
+## [2026-12-08] page | xp module revives the VocXP job
 
 The standalone VocXP addon lands as `modules/xp/`: rolling XP/hr
 and time to level on a native-art bar (rested reach, banked quest
@@ -490,6 +430,66 @@ the whole interface on a new Leveling page, density/display/goal/
 announce/rep on the `/vui xp` line. The retired Modules-XP record is
 rewritten to match; the ledger gains the XP rows at 1.60.1 (71346).
 Principles #2, #9-#15, #19-#20 in the commit.
+
+## [2026-12-09] fix | settings tree nests modules under sections
+
+The tree reads VocUI, then the area, then the module: sectioned modules get their own page nested under their area's section instead of sharing it, and childless sections keep the empty line while claimed ones drop it. The drawer moves to VocUI > Action Bars > Drawer, and a regression test pins both descriptor shapes to the nested page. Principles #24, Craft, and the drawer page say nested; the headless suite holds at 130.
+
+## [2026-12-09] page | settings craft: spacing, two type levels, quiet controls
+
+Grouping is spacing and type, never boxes: the engine owns uniform rows, one 15px indent step, and its own fonts, so Craft works with it instead of against it. Two type levels in content, addon name and category in chrome only. Labels stay short sentence case with help in the tooltip naming the gate; dependent rows stay visible, dimmed, with the reason. Two mechanical checks hold it (no-all-caps-labels, no-custom-fonts) and the drawer's gated tooltips name their gate. 130 checks green.
+
+## [2026-12-09] ingest | consumables module replaces AutoPotion
+
+Auto Consumables maintains five General Macros (AutoPotion,
+AutoManaPotion, AutoFood, AutoDrink, AutoBandage) on the best
+available item or spell, rebuilt from the research report, not the
+original code. Its page nests under Combat with six sub-pages
+(explainer plus one per macro), each with a Show button that lists
+the pick in chat; option flips apply live through RowChanged. Two
+rewrite bugs died in headless tests: the toc sniff read the wrong
+GetBuildInfo return, and battleground and zone potion inserts
+wrapped their entries twice so they never passed usability. Ledger
+gains sixteen rows at 1.60.1 (71309) with GetSpellBaseCooldown the
+lone unknown; Principles #24 and AGENTS now note the sub-page shape.
+The suite holds at 205 with MegaMacro, full-slot, and combat-defer
+paths pinned. Follow-up: in-game pass on Retail and Forever covering
+login, bag change, talent change, combat lockdown, battleground, and
+zone-locked items.
+
+## [2026-12-09] fix | option pages lose the paragraphs, tooltips teach
+
+The explainer paragraphs read too large on the page, so they are
+gone: no page carries paragraph text anymore, and every checkbox
+and button row teaches through its tooltip. A headless check pins
+full tooltip coverage on the consumables rows. Principles #24
+stays one level and stop.
+
+## [2026-12-09] fix | options go flat: one page per module under VocUI
+
+The standalone window is reverted — it felt wrong in game — and the
+nesting goes with it. Each module gets one page straight under
+VocUI, named for the module; consumables lays its groups out with
+headers on the one flat page. No areas, no sub-pages, no custom
+window: Settings pages are native controls again. The section
+machinery (SECTIONS, SectionPage, AddSubPage) is deleted from the
+core and the suite; Principles #24 and Craft say one level and
+stop. The suite holds at 193 with the flat tree pinned. Follow-up:
+in-game pass on Retail and Forever, both module pages open.
+
+## [2026-12-09] fix | consumables nests under Action Bars, not Combat
+
+The macros are keybinds, so the module's page moves to the Action
+Bars section: VocUI, then Action Bars, then Auto Consumables, then
+the macro. Descriptor, tests, README, and the module page say
+Action Bars now.
+
+## [2026-12-09] fix | consumables module drops the Auto prefix
+
+The module's display title shortens from Auto Consumables to
+Consumables: descriptor, tests, README, and the module pages say
+Consumables now. The macro names (AutoPotion, AutoManaPotion,
+AutoFood, AutoDrink, AutoBandage) are unchanged.
 
 ## [2026-12-09] fix | docs trued to the code
 
@@ -601,3 +601,113 @@ same-id partials top up), sizes the order in units against the
 purse and the shelf, and buys stack by stack with a partial tail,
 reporting the ordered units. Verified container reads carry the
 new ledger row; the suite holds at 502.
+
+## [2026-12-10] fix | Options text follows the native settings system
+
+The options styles read off because the Craft spec contradicted
+itself and the client: four type levels with a gold title per panel
+in one paragraph, two white levels in another, while the native
+settings tree on the forever branch has no gold and no yellow
+anywhere. Verified against Blizzard_SettingControls: section
+headers are white and large (GameFontHighlightLarge, 45 tall),
+option rows white (GameFontNormal, 280 by 26), child rows white and
+small with a 15-pixel indent, disabled rows gray plus desaturated,
+red only for the disabled-addon label, and the single SetTextColor
+in the whole implementation is the NORMAL/GRAY switch. Tooltips on
+settings rows render white on white through Settings.InitTooltip;
+the gold-title contract covers only tooltips the addon builds
+itself. Craft now states the verified system with its template
+names and metrics, core/Settings.lua is confirmed to set no font
+and no color (it never did), and a new check holds that boundary.
+No code behavior changes; the suite and all gates hold.
+
+## [2026-12-10] fix | Root page stops stacking bare headers; status moves to /vui guests
+
+The VocUI root screenshot showed the failure plainly: six
+large-white headers stacked with no rows between them, because the
+root notes (dependencies, integrations, guest states, slash hint)
+all rendered through the section-header control, the only text the
+vertical layout offers. Native never stacks bare headers: a header
+always precedes its rows, and status lists do not live on pages at
+all. The root carries no notes anymore; guest status moved to a new
+`/vui guests` core subcommand (chat owns status lists, next to the
+drawer and ammo surveys), the trivia stayed in the README and wiki,
+and the compartment hover keeps teaching the slash line. The same
+pass caught a broken module leaving its job header behind with no
+toggle; the header now renders only once the module state reads.
+Craft states the rule (pages hold headers and controls only),
+Coding carries the extended slash grammar, and the suite holds at
+501 with new pins on the guests report and the single-header page.
+
+## [2026-12-10] fix | Root page becomes a status page on the native row template
+
+Blank was honest but read as broken, so the root is a designed page
+again: one Integrations header, one quiet status row per guest, and
+the slash hint closing as a row. The rows reuse Blizzard's own
+`SettingsListElementTemplate` with name-only data through
+`Settings.CreateElementInitializer` (the same factory Blizzard's
+header builder uses), so the engine still owns the font, the size,
+the hover, and the tooltip with no custom XML and no custom art;
+each row hovers with what its state means. Without the factory the
+block stays off and `/vui guests` owns the list alone. The ledger
+gains the factory row, Craft reframes the rule (headers, controls,
+and read-only status rows; nothing stacks bare), and the suite
+holds at 509 with pins on the header, the template, the tooltips,
+and the hint row.
+
+## [2026-12-10] fix | Status rows get a sized template so they paint
+
+The Integrations header rendered with no rows beneath it because
+the status rows reused Blizzard's bare `SettingsListElementTemplate`,
+which carries no `<Size>` in `Blizzard_SettingControls.xml`: the
+ScrollBox gives those frames a zero extent, so they never paint.
+`core/StatusRow.xml` adds `VocUIStatusRowTemplate`, inheriting the
+native template unchanged with the control-row size only (280 by
+26), and `settings.AddStatus` builds through it; the engine still
+owns the font, the color, the hover, and the tooltip with no custom
+art. Craft and the ledger row now name the sized template and the
+zero-extent cause instead of the bare template. The suite holds at
+509 with the template pin renamed.
+
+## [2026-12-10] fix | Status rows name the parent mixin so text paints
+
+The sized template fixed the extent but not the text: the root
+rows hovered with no words because a template does not inherit its
+parent's top mixin, only the child frames' — the tooltip child kept
+its mixin, so hover worked while nothing ever set the text.
+`VocUIStatusRowTemplate` now names `SettingsListElementMixin`
+explicitly, and a new `checks/status-row-template.sh` pins the
+inherit, the mixin, the 280-by-26 size, and the single
+`CreateElementInitializer` call site. The suite holds at 509.
+
+## [2026-12-10] fix | Status rows wire OnLoad so Init can set text
+
+Naming the mixin was not enough: the base template carries no
+top-level Scripts block, so the mixin's OnLoad never ran,
+cbrHandles stayed nil, and Init failed — hover worked, text never
+set. The template now wires `<OnLoad method="OnLoad"/>` like every
+instantiable template in `Blizzard_SettingControls.xml`, and the
+check pins it. The suite holds at 509.
+
+## [2026-12-10] fix | Forever API research pass trues ledger, guard, and index
+
+A five-track research pass (build, code refs, wiki audit, mirror
+sources, gates) found the build CURRENT at 1.60.1 (71346),
+`tools/check-build.sh` green, with no recent API change touching
+this package's patterns. Fixes in the same pass: the ledger's
+71346 re-verification note described a diff that matches no build
+step, so it now names the real one (6 files, +37/-5, EditMode
+Twenty plus version stamps); drawer Scan registers
+CONSTANT_EVENTS through the same `validEvent` guard consumables
+Scan uses, and the ledger gains the `ACTIVE_TALENT_GROUP_CHANGED`
+row (documented in SpecializationInfoDocumentation.lua); the Log
+is chronological again with the `feat` vocabulary fixed and the xp
+date trued to 2026-12-08; Home indexes Ammo and Journalator and
+cites the right Principles section; Craft names the Gear page and
+calls the toc icon a placeholder; Principles and AGENTS.md name
+the full core and module set; README lists all three section
+pages; the Random Favorite Mount cursor heuristic is documented
+where it lives. Open follow-ups, not built here: toc-contents and
+lint-sync checks, pinned CI tools, a CI build-currency gate, a
+stronger profession shape assert, and live-client confirmation of
+the talent-group event.

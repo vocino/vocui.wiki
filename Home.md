@@ -4,7 +4,7 @@ The running record for the VocUI addon: charter, craft, mechanics,
 API discipline, and module decisions. This wiki is maintained by the
 agent working the repo, following the repo `AGENTS.md` wiki section;
 the human curates. When this wiki and the code disagree, the code is
-wrong until the wiki says otherwise (Principles #25).
+wrong until the wiki says otherwise (Principles, How this document evolves).
 
 ## Index
 
@@ -26,6 +26,8 @@ wrong until the wiki says otherwise (Principles #25).
 - [Modules-Consumables](Modules-Consumables) — the consumables
   module: five best-item macros, one Auto Consumables toggle on the
   Action Bars page.
+- [Modules-Ammo](Modules-Ammo) — the ammo module: hands-free refills
+  on a Hunter, one Auto Ammo toggle on the Gear page.
 - [Modules-XP](Modules-XP) — the experience module: rolling XP/hr
   on a native bar, reputation at max level, one XP Bar toggle on the
   Leveling page.
@@ -45,7 +47,7 @@ wrong until the wiki says otherwise (Principles #25).
 - Blizzard's UI source mirror, `forever` branch
   (`.reference/wow-ui-source` in the repo): the truth for API facts.
 - Installed addons under the Forever client (`Syndicator 295`,
-  `Baganator 872`, `Plumber 1.9.7`): the truth for guest and replaced-feature API shapes.
+  `Baganator 872`, `Journalator`, `Plumber 1.9.7`): the truth for guest and replaced-feature API shapes.
 - The live Forever client: the truth for in-game behavior.
 - The wow-addon-api-mcp `FOREVER.md` notes and the GitHub wiki pages
   they cite: leads to confirm, never sources.

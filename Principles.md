@@ -223,7 +223,7 @@ for one player's package, not a replacement.
 VocUI/
   VocUI.toc           Forever client metadata (Interface 16001)
   core/               loader, settings store and page builder, palette,
-                      sounds, chat, slash
+                      sounds, chat, slash, guests, inventory, status row
   modules/            one folder per module, descriptor first
   tests/              headless tests for core and modules
   README.md           the constitution (charter kept in this wiki)

@@ -40,7 +40,7 @@ at a call site:
 
 | Token | Value | Role |
 | --- | --- | --- |
-| gold | `1, 0.82, 0` (`ffd100`) | titles, emphasis, the one accent per screen |
+| gold | `1, 0.82, 0` (`ffd100`) | titles on windows the addon builds, emphasis, the one accent per screen; never in the settings tree |
 | text | `1, 1, 1` | body text |
 | muted | `0.5, 0.5, 0.5` | secondary text, hints, timestamps |
 | red | `0.9, 0.3, 0.25` | warnings and restriction lines only |
@@ -54,10 +54,17 @@ textured, never flat fills. If a screen has two gold elements
 competing, one of them is wrong. Data colors a module owns (item
 quality, verdicts) live in the same palette table.
 
-**Four type levels, no more.** Gold title (one per panel, names the
-thing), white section header (names a group), white body (the working
-text), gray hint (secondary info). Never skip a level. Size and
-weight do the structural work; color does the emphasis.
+**Type levels depend on the surface.** On windows the addon builds
+itself: gold title (one per panel, names the thing), white body (the
+working text), gray hint (secondary info). In the settings tree
+there are no gold titles at all: section headers are white and large
+(`GameFontHighlightLarge`), option rows are white (`GameFontNormal`),
+child rows are white and small (`GameFontNormalSmall`), and disabled
+rows are gray (`GRAY_FONT_COLOR`) and desaturated. Option text is
+never yellow and never gold: nothing in Gameplay, Accessibility, or
+System paints it warm. Never skip a level. Size and weight do the
+structural work; color does the emphasis, and in options the client
+owns every size and every color.
 
 **Information order, on every screen.** The answer first, supporting
 context second, actions third, configuration last. Summary first,
@@ -65,15 +72,17 @@ detail on hover or click. A screen that shows everything at once has
 no hierarchy. In the settings tree this is why module pages lead with
 what the module does, not with its options.
 
-**Panel construction.** One padding rhythm; related controls sit
-closer than unrelated ones. Section headers are labeled plaques, not
-bare text floating in space. Disabled controls desaturate; they
-never just dim.
+**Panel construction.** One padding rhythm, and it is the engine's:
+rows 280 by 26, section headers 45 tall, one 15-pixel indent step,
+row text at indent plus 37 with the right edge at center minus 85.
+Related controls sit closer than unrelated ones. Section headers are
+bare large text, never boxes and never plaques. Disabled controls
+desaturate; they never just dim.
 
 **One icon.** The package has one medallion identity: a circular gold
 emblem on a dark field, one glyph, readable at 32 pixels. Until the
-medallion ships, the toc points at the stock game icon that matches
-the job, so the addon list and the compartment read as intended.
+medallion ships, the toc points at a stock game icon as a
+placeholder, so the addon list and the compartment read as intended.
 
 ## The feel
 
@@ -94,13 +103,16 @@ is. Buttons on stock templates play nothing until the addon hooks
 their click; hook them. Nothing calls `PlaySound` directly; the core
 sound helper is the only route.
 
-**Hover is a contract.** Every toggle and control shows a
-GameTooltip: gold title, one white line saying what it does, and a
-red restriction line when it cannot work right now ("does not work
-in instances"). Tooltips never fire mid-drag; the hover handler
-checks `IsMouseButtonDown()` first. Anything longer than two lines
-lives in an inline detail region beside the control, never in the
-tooltip.
+**Hover is a contract.** Every toggle and control the addon builds
+itself shows a GameTooltip: gold title, one white line saying what
+it does, and a red restriction line when it cannot work right now
+("does not work in instances"). Settings rows are the exception:
+they pass plain strings to the native controls and the client
+renders the tooltip itself (white title, white body, through
+`Settings.InitTooltip`). Tooltips never fire mid-drag; the hover
+handler checks `IsMouseButtonDown()` first. Anything longer than two
+lines lives in an inline detail region beside the control, never in
+the tooltip.
 
 **Motion is subtle.** Panels fade or scale in; nothing pops.
 
@@ -164,7 +176,7 @@ The toggle is the whole interface. There are no per-module option
 rows: behavior ships as opinionated defaults, and the pane holds
 only the switches that turn modules off. A section page with one
 module holds one toggle; Action Bars holds Drawers and Auto
-Consumables, Leveling holds the XP Bar.
+Consumables, Gear holds Auto Ammo, Leveling holds the XP Bar.
 
 Native UI wherever possible. Pages are built from the client
 Settings interface's own controls and layout, never hand-drawn
@@ -184,13 +196,29 @@ shown broken. Changing a setting applies live, with no reload.
 Grouping is spacing and type, never boxes. Sizes and rhythm are
 the engine's, not ours: uniform rows, one indent step, the client's
 own fonts. The standard works with them, never against them.
-Nothing draws a box around a group, ever.
+Nothing draws a box around a group, ever. Pages hold headers,
+controls, and read-only status rows: a header always precedes its
+rows, status rows reuse VocUI's sized row template
+(`core/StatusRow.xml`, inheriting Blizzard's own
+`SettingsListElementTemplate` unchanged with the control-row size
+only) with no control attached, and nothing stacks bare. The bare
+template carries no size, so its frames get a zero extent and never
+paint. The full status list also lives
+on the slash line (`/vui guests`), which is the surface that owns
+lists.
 
 Two type levels in the content area, never more. Job lines are the
-loud voice; toggle labels are the quiet one. The addon name and
+loud voice, rendered through the native section-header control
+(white and large); toggle labels are the quiet one, rendered through
+the native row control (white). The addon name and
 the category live in the chrome (window title, nav tree), never
 repeated in content, so the eye parses at most two levels at once.
-No custom fonts anywhere: no font files, no hand-set sizes.
+No custom fonts anywhere: no font files, no hand-set sizes, no warm
+text anywhere (rows are never yellow, never gold), and the settings
+service sets no font and no color of its own -- a check holds the
+boundary. If a play-time adjustment ever earns child rows, they
+arrive small and indented through the parent initializer, the
+client's own pattern.
 
 The left edge stays scannable. Every toggle label starts on the same
 edge. Deeper nesting is a shape the layout cannot draw: it becomes
@@ -201,7 +229,7 @@ row. No all-caps labels, ever.
 
 Help sits second. The tooltip says what turning off means in a line
 or two, never repeating the label, and it never shouts: no bold, no
-caps.
+caps. The row passes plain strings; the client colors the tooltip.
 
 Controls stay quiet. Toggles already pull the eye; text never
 competes with them.
