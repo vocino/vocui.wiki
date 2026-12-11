@@ -17,7 +17,8 @@ ships red, and no commit lands with any of the five failing.
    two-space indents, CRLF, matching the checked-in tree).
 5. `bash checks/run-all.sh .` — mechanical checks (help table, colors,
    sounds, deprecated globals, reload, trailing periods, compartment,
-   wowluarc config, label case, custom fonts, stale doc pointers).
+   wowluarc config, label case, custom fonts, stale doc pointers,
+   toc contents, lint allowlist sync).
 
 ## Around the gates
 
@@ -30,14 +31,13 @@ ships red, and no commit lands with any of the five failing.
 - `.github/workflows/test.yml` runs the same gates in CI on every
   push and pull request: headless tests under Lua 5.1, luacheck,
   StyLua (installed via cargo), wowlua_ls, and the checks script.
-- Known gaps (2026-12-10 research, not yet built): no check that the
-  toc lists every core/modules Lua/XML file (a forgotten toc line is
-  dead code with green CI); no check that `.luacheckrc` and
-  `.wowluarc.json` allow the same names; CI floats its StyLua and
+- Known gaps (2026-12-10 research, partly built 2026-12-11):
+  `checks/toc-contents.sh` and `checks/lint-sync.sh` now hold the
+  toc-contents and lint-sync rungs (both proven against fixtures that
+  fail). Still open, in this order: CI floats its StyLua and
   lua-check installs while only wowlua_ls is pinned; nothing runs
   `check-build.sh` in CI and the ledger lives in the ignored wiki
-  clone, so CI cannot catch a stale build. Build these before the
-  next gate expansion, in that order.
+  clone, so CI cannot catch a stale build.
 
 ## Releases
 

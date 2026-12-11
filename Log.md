@@ -731,3 +731,29 @@ including the Big Bear Steak scenario: five meat, no spices,
 live-client confirmation of the row hook and tooltip, and the
 standing toolchain gaps (toc-contents and lint-sync checks, pinned
 CI tools, a CI build-currency gate).
+
+## [2026-12-11] fix | Gate truth: red CI, lint parity, two new checks
+
+CI on main failed on the crafting commit: wowlua-ls flagged
+`SetCraftableCount` on `ProfessionsRecipeListRecipeMixin`, which
+Blizzard's own recipe list defines
+(Blizzard_ProfessionsRecipeList.lua:356) but the analyzer's forever
+data lacks. `modules/crafting/Scan.lua` carries the
+`---@diagnostic` note the drawer editor already uses, with the
+source line cited; the call stays type-checked and pcall-guarded.
+
+Local runs also scanned the `.reference/` mirror (54k luacheck
+warnings, 94 wowlua errors, all Blizzard's own files), so both
+configs now ignore it and a local gate means the same as CI's. The
+allowlists agree again: the `EventRegistry` dupes are gone from both
+files and `VocXPDB` moved to read-only on the luacheck side, matching
+the code, which only ever reads it.
+
+Two known-gap checks land, first in the Toolchain order:
+`checks/toc-contents.sh` (the toc lists every loadable file once,
+core first, folders alphabetical, descriptor first) and
+`checks/lint-sync.sh` (both allowlists hold the same names, no
+dupes). Both are proven against purpose-built fixtures that fail.
+The suite holds at 572; checks run 15. Open follow-ups, unchanged:
+pinned CI tools, a CI build-currency gate, a stronger profession
+shape assert, live-client confirmation of the recipe row hook.
