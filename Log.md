@@ -711,3 +711,23 @@ where it lives. Open follow-ups, not built here: toc-contents and
 lint-sync checks, pinned CI tools, a CI build-currency gate, a
 stronger profession shape assert, and live-client confirmation of
 the talent-group event.
+
+## [2026-12-11] page | Modules-Crafting
+
+Lands the crafting module under the contract: vendor-fillable
+recipe counts on the professions list ([+N] rows, shopping lists on
+hover), vendor memory learned from gold-price merchant rows and
+persisted under VocUIDB.modules.crafting, one Vendor Craft Counts
+toggle on a new Crafting page. The merchant row read promotes to
+the core inventory service (shared with the ammo buy engine, which
+migrates to it with its suite green); reagent ids resolve live from
+each recipe schematic, never curated. Ledger gains the
+recipe-list rows (schematic and craftable count documented, list
+mixin and refresh event used, hooksecurefunc unknown but guarded,
+which also covers the drawer editor's older unrowed use). Home
+indexes the page. Suite holds at 572 (63 crafting checks,
+including the Big Bear Steak scenario: five meat, no spices,
+[+5] with five spices to buy). Open follow-ups, not built here:
+live-client confirmation of the row hook and tooltip, and the
+standing toolchain gaps (toc-contents and lint-sync checks, pinned
+CI tools, a CI build-currency gate).

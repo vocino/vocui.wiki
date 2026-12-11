@@ -169,3 +169,17 @@ test instead of a signature.
 | `BuyMerchantItem` | used, Lua: clicks, splits, and confirmed purchases all buy bare (Interface/AddOns/Blizzard_UIPanels_Game/Mainline/MerchantFrame.lua:648,665,704,797,844,852); the quantity argument is a stack count (the split frame caps at GetMerchantItemMaxStack and passes its stack total) |
 | `MerchantFrame` | used, Lua: Interface/AddOns/Blizzard_UIPanels_Game/Vanilla/MerchantFrame.xml:88 (the 336x444 ButtonFrameTemplate vendor window; the Fill Ammo button parents to it) |
 | `UIPanelButtonTemplate` | used, Lua: Interface/AddOns/Blizzard_SharedXML/Mainline/SharedUIPanelTemplates.xml:315 (virtual, with the UIPanelButtonMixin; the Fill Ammo button inherits it) |
+
+Names the crafting module adds, verified against the Forever branch at
+1.60.1 (71346), in the same pass as the code that reads them. Every
+row is read presence-gated; rows without a doc entry carry a shape
+test instead of a signature. Merchant and bag names below are
+already rowed (ammo, drawer); only the recipe-list names are new.
+
+| Name | forever |
+| --- | --- |
+| `C_TradeSkillUI.GetRecipeSchematic`, `.GetCraftableCount` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/TradeSkillUIDocumentation.lua |
+| `ProfessionsRecipeListRecipeMixin.SetCraftableCount`, `.OnEnter` | used, Lua: Blizzard's own recipe list paints each row's craftable count and hover through them (Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_ProfessionsRecipeList.lua:356,379) |
+| `ProfessionsRecipeListMixin.Event.RefreshCraftableCount` | used, Lua: the same list repaints visible counts through it (Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_ProfessionsRecipeList.lua:91) |
+| `ADDON_LOADED` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AddOnsDocumentation.lua (AddOnLoaded event, LiteralName ADDON_LOADED) |
+| `hooksecurefunc` | unknown: no doc row and no Blizzard call site in this mirror snapshot. Called only presence-gated inside pcall (drawer macro editor, crafting recipe list), degrading to no hooks where the client lacks it |

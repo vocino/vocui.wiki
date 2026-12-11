@@ -31,6 +31,9 @@ wrong until the wiki says otherwise (Principles, How this document evolves).
 - [Modules-XP](Modules-XP) — the experience module: rolling XP/hr
   on a native bar, reputation at max level, one XP Bar toggle on the
   Leveling page.
+- [Modules-Crafting](Modules-Crafting) — the crafting module:
+  vendor-fillable recipe counts, one Vendor Craft Counts toggle on
+  the Crafting page.
 - [Modules-Gear](Modules-Gear) — retired 2026-12-07, design record only.
 - [Modules-Vendor](Modules-Vendor) — retired 2026-12-07, design record only.
 - [Modules-Bars](Modules-Bars) — retired 2026-12-07, design record only.
