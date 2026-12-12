@@ -842,3 +842,7 @@ secret. Toolchain targets and changelog sections updated to match.
 ## [2026-12-12] page | XP pinned panel
 
 Clicking the XP bar pins its hover readout into its own panel above the bar, with an x to close; clicking again also closes, mouse-leave does not, and the 1-second refresh repaints it live. Session-only, closes on hide, dormant, or module off. Modules-XP records the shape. Suite at 698.
+
+## [2026-12-12] fix | XP pinned panel movable, native tooltip chrome
+
+The pinned XP panel now drags free of the bar (refresh never re-anchors a moved panel, place is session-only) and wears native tooltip chrome: TooltipBackdropTemplate NineSlice, TOOLTIP strata, GameTooltipHeaderText title and GameTooltipText lines, verified on the forever mirror with a ledger row. Suite at 701.

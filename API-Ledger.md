@@ -86,6 +86,7 @@ instead of a signature.
 | `UI-HUD-ActionBar-IconFrame`, `-Down`, `-Mouseover` atlases | used, Lua: Blizzard's own action buttons wear them (Interface/AddOns/Blizzard_ActionBar/Mainline/ActionButtonTemplate.xml) |
 | `NumberFontNormal`, `NumberFontNormalSmall` | used, Lua: Blizzard's own action buttons label counts with them (Interface/AddOns/Blizzard_ActionBar/Mainline/ActionButtonTemplate.xml) |
 | `TooltipBackdropTemplate` | used, Lua: Blizzard's own frames wear it (Interface/AddOns/Blizzard_BuffFrame/BuffFrame.xml, Interface/AddOns/Blizzard_UIPanels_Game/Camelot/FloatingChatFrame.xml) |
+| `GameTooltipHeaderText`, `GameTooltipText` (font objects) | used, Lua: the native tooltip's own text fonts (Interface/AddOns/Blizzard_SharedXML/SharedTooltipTemplates.xml: SharedTooltipTemplate sets line 1 to GameTooltipHeaderText and later lines to GameTooltipText, at frameStrata TOOLTIP on the same TooltipBackdropTemplate NineSlice; the pinned XP panel copies that chrome) |
 | `GetProfessionInfo` | unknown: no doc row and no Blizzard call site in this mirror snapshot. Called only presence-gated inside pcall, and a headless test pins the call shape; professions without it read unusable instead of erroring |
 | `MacroFrame.SelectMacro` | unknown: no call site in this mirror snapshot. Hooked only when the method exists; selection changes otherwise arrive through `UPDATE_MACROS` |
 
