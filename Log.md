@@ -806,3 +806,26 @@ land here; frame globals resolve through _G by name, so only
 UnitExists joins the allowlists. Suite at 657. Live-client
 confirmation remains: hover on real bars, Edit Mode interplay,
 and the minimap and cast bar hides in game.
+
+## [2026-12-12] fix | Conceal adopt pass
+
+Bar remap: bars 2-5 now follow the `MultiBar1-4_IsVisible()`
+order in `Blizzard_ActionBar/Shared/MultiActionBars.lua`
+(BottomLeft, BottomRight, Right, Left), which is Edit Mode's
+numbering, so `elBar2` through `elBar5` fade different physical
+bars than the first mapping did. A 0.25-second presence-gated
+`C_Timer` ticker now polls `IsMouseOver()` (plus the flyout for
+action bars) and the combat/target/flyout context, re-applying
+only on change, so missed hover leaves and Blizzard-side
+re-shows self-heal; the `HookScript` hooks stay as the fast
+path. The cast bar re-hides on `UNIT_SPELLCAST_START` and
+`UNIT_SPELLCAST_CHANNEL_START` filtered to `player` (ledger
+rows added; events are strings, no new globals, and `C_Timer`
+was already rowed). The opacity slider snaps instantly through
+an instant flag on the apply path. The minimap at 0% fades to
+0 over fade-out and hides only when the fade lands, with a
+mid-fade show cancelling the pending hide. The stance bar is
+now kind `actionbar`, so the flyout rule keeps it shown.
+Suite at 685. Live-client confirmation remains: polled hover
+on real bars, the cast re-hide in game, and the minimap
+fade-then-hide.
