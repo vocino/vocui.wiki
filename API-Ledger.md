@@ -179,7 +179,7 @@ already rowed (ammo, drawer); only the recipe-list names are new.
 | Name | forever |
 | --- | --- |
 | `C_TradeSkillUI.GetRecipeSchematic`, `.GetCraftableCount` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/TradeSkillUIDocumentation.lua |
-| `ProfessionsRecipeListRecipeMixin.SetCraftableCount`, `.OnEnter` | used, Lua: Blizzard's own recipe list paints each row's craftable count and hover through them (Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_ProfessionsRecipeList.lua:356,379) |
+| `ProfessionsRecipeListRecipeMixin.SetCraftableCount`, `.OnEnter` | used, Lua: Blizzard's own recipe list paints each row's craftable count and hover through them (Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_ProfessionsRecipeList.lua:356,379). Note: the analyzer's forever flavor lacks `SetCraftableCount`, so the call site carries a cited `---@diagnostic` note instead; removing the note reds CI, fixing nothing |
 | `ProfessionsRecipeListMixin.Event.RefreshCraftableCount` | used, Lua: the same list repaints visible counts through it (Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_ProfessionsRecipeList.lua:91) |
 | `ADDON_LOADED` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AddOnsDocumentation.lua (AddOnLoaded event, LiteralName ADDON_LOADED) |
 | `hooksecurefunc` | unknown: no doc row and no Blizzard call site in this mirror snapshot. Called only presence-gated inside pcall (drawer macro editor, crafting recipe list), degrading to no hooks where the client lacks it |

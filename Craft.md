@@ -132,11 +132,12 @@ rules for this package:
    key; modules react to the event. Nothing polls, nothing needs a
    reload.
 2. **Defaults are the onboarding.** There is no first-run wizard.
-   New modules default on, announced with one chat line and a "New"
-   tag on their settings page that expires after 7 days. The rare
-   module that must not auto-enable is named in one explicit
-   denylist in the core, never in scattered conditionals. Pick
-   defaults as if the settings page will never be opened.
+   Pick defaults as if the settings page will never be opened.
+   (Not yet built, 2026-12-11: the announce line, the "New" tag with
+   its 7-day expiry, and the core denylist for modules that must not
+   auto-enable. New modules currently ship silent. Build the
+   mechanism or strike this note; until then the code is the truth
+   here.)
 3. **Modules self-register and fail alone.** A module's descriptor
    carries its toggle, and toggling fully enables or disables it:
    its events register and unregister with it. Init runs inside a

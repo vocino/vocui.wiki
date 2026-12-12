@@ -757,3 +757,13 @@ dupes). Both are proven against purpose-built fixtures that fail.
 The suite holds at 572; checks run 15. Open follow-ups, unchanged:
 pinned CI tools, a CI build-currency gate, a stronger profession
 shape assert, live-client confirmation of the recipe row hook.
+
+## [2026-12-11] fix | Wiki truth: New-tag mechanism marked unbuilt, analyzer gap footnoted
+
+The audit surfaced two understandings the wiki stated wrong. Craft
+paradigm 2 described a "New" tag with 7-day expiry and a core
+denylist as current practice; no such code exists and new modules
+ship silent, so the paradigm now says so and names the fork: build
+the mechanism or strike the note. The `SetCraftableCount` ledger row
+gains the analyzer-gap note, so a future tidy-up cannot remove the
+cited `---@diagnostic` and red CI. No code changes in this pass.
