@@ -175,7 +175,10 @@ parent, the same order, the same controls.
 
 The toggle is the whole interface. There are no per-module option
 rows: behavior ships as opinionated defaults, and the pane holds
-only the switches that turn modules off. A section page with one
+only the switches that turn modules off. The one earned exception
+is a module whose job is per-element choice (Conceal): its rows
+sit beneath its master toggle, built by the same core service,
+and its section page holds that module alone. A section page with one
 module holds one toggle; Action Bars holds Drawers and Auto
 Consumables, Gear holds Auto Ammo, Leveling holds the XP Bar.
 

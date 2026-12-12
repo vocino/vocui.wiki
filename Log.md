@@ -781,3 +781,28 @@ fallthrough, the level gate, the macro text, and the refresh wiring;
 the suite holds at 581. Live-client confirmation is the remaining
 proof: the macro should point at the strongest scroll in bags.
 
+
+## [2026-12-12] feat | Conceal module
+
+Conceal fades default UI out of combat with no target and brings it
+back on combat, target, or hover, per element: combat frames, swing
+timers, Cooldown Manager viewers, action bars 1-8 on Forever's
+MainActionBar and MultiBar names, and the extra row (pet and stance
+bars, micro menu, bags, experience bar, minimap, objective tracker,
+social button). It is the one earned exception to the one-toggle
+rule (Principles #25 step 3 extended in the same change): its
+descriptor declares rows the core toggle builder appends through
+BuildPage, so per-element checkboxes, hide-in-combat children,
+opacity and fade sliders, and action target mode stay one builder.
+The cast bar checkbox turns the player cast bar off outright; the
+minimap hides outright at 0% (combat or a target resurrect it; a
+hidden frame cannot be hovered). The decision
+core is pure Logic.decide plus stepAlpha; Scan resolves frames by
+name, presence-gated, fades on a self-removing OnUpdate driver,
+and restores alpha 1 plus anything it hid when toggled off. Edit
+Mode shows everything and is never moved. Ledger rows for
+UnitExists, the regen/target/flyout events, and every frame name
+land here; frame globals resolve through _G by name, so only
+UnitExists joins the allowlists. Suite at 657. Live-client
+confirmation remains: hover on real bars, Edit Mode interplay,
+and the minimap and cast bar hides in game.

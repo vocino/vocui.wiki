@@ -183,3 +183,27 @@ already rowed (ammo, drawer); only the recipe-list names are new.
 | `ProfessionsRecipeListMixin.Event.RefreshCraftableCount` | used, Lua: the same list repaints visible counts through it (Interface/AddOns/Blizzard_ProfessionsTemplates/Blizzard_ProfessionsRecipeList.lua:91) |
 | `ADDON_LOADED` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AddOnsDocumentation.lua (AddOnLoaded event, LiteralName ADDON_LOADED) |
 | `hooksecurefunc` | unknown: no doc row and no Blizzard call site in this mirror snapshot. Called only presence-gated inside pcall (drawer macro editor, crafting recipe list), degrading to no hooks where the client lacks it |
+
+Names the conceal module adds, verified against the Forever branch at
+1.60.1 (71346), in the same pass as the code that reads them. Every
+row is read presence-gated; the frame globals are resolved by name
+through `_G` and never read bare, so they carry no allowlist entry
+and an absent frame is skipped, never an error.
+
+| Name | forever |
+| --- | --- |
+| `UnitExists` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua (UnitExists; the conceal scan names `target` through it) |
+| `PLAYER_REGEN_DISABLED`, `PLAYER_REGEN_ENABLED`, `PLAYER_TARGET_CHANGED`, `UNIT_TARGET`, `PLAYER_ENTERING_WORLD` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/UnitDocumentation.lua (the regen and target events; UNIT_TARGET filtered to `player`) |
+| `SPELL_FLYOUT_UPDATE` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/SpellBookDocumentation.lua (re-checks `SpellFlyout:IsShown()` at evaluation time; no flyout open event exists) |
+| `PlayerFrame`, `PetFrame`, `TargetFrame` | used, Lua: Interface/AddOns/Blizzard_UnitFrame/Mainline/PlayerFrame.xml, Mainline/PetFrame.xml, Mainline/TargetFrame.xml (PetFrame parents to PlayerFrame, so fading both compounds) |
+| `BuffFrame`, `DebuffFrame` | used, Lua: Interface/AddOns/Blizzard_BuffFrame/BuffFrame.xml (no BuffList or DebuffList global exists in Forever) |
+| `SwingTimerMainHandFrame`, `SwingTimerOffhandFrame`, `SwingTimerRangedFrame` | used, Lua: Interface/AddOns/Blizzard_SwingTimer/Blizzard_SwingTimer.xml (offhand and ranged are weapon-dependent, so presence-gated per element) |
+| `PlayerCastingBarFrame` | used, Lua: Interface/AddOns/Blizzard_UIPanels_Game/Mainline/CastingBarFrame.xml (its checkbox hides it outright, ignoring the fade rules) |
+| `EssentialCooldownViewer`, `UtilityCooldownViewer`, `BuffIconCooldownViewer` | used, Lua: Interface/AddOns/Blizzard_CooldownViewer/CooldownViewer.xml |
+| `MainActionBar`, `MultiBarRight`, `MultiBarLeft`, `MultiBarBottomRight`, `MultiBarBottomLeft`, `MultiBar5`, `MultiBar6`, `MultiBar7` | used, Lua: Interface/AddOns/Blizzard_ActionBar/Mainline/MainActionBar.xml and Shared/MultiActionBars.xml (Forever has no ActionBar1-8 or MainMenuBar globals; bars 1-8 map onto these in action-page order) |
+| `PetActionBar`, `StanceBar` | used, Lua: Interface/AddOns/Blizzard_ActionBar/Mainline/PetActionBar.xml, Mainline/StanceBar.xml (no PetActionBarFrame global exists in Forever) |
+| `SpellFlyout` | used, Lua: Interface/AddOns/Blizzard_ActionBar/Shared/SpellFlyout.xml (hidden frame; Blizzard polls `SpellFlyout:IsShown()`) |
+| `MicroMenu`, `BagsBar` | used, Lua: Interface/AddOns/Blizzard_MicroMenu/Camelot/MainMenuBarMicroMenu.xml, Interface/AddOns/Blizzard_MainMenuBarBagButtons/Camelot/MainMenuBarBagButtons.xml |
+| `MinimapCluster` | used, Lua: Interface/AddOns/Blizzard_Minimap/Mainline/Minimap.xml (at 0% faded opacity Conceal hides it outright instead of trusting alpha) |
+| `ObjectiveTrackerFrame`, `QuickJoinToastButton` | used, Lua: Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTracker.xml; QuickJoinToastButton is called in Interface/AddOns/Blizzard_ActionBar/Mainline/ActionButtonUtilOverrides.lua (no FriendsMicroButton or QuestWatchFrame global exists in Forever) |
+| `StatusTrackingBarManager.MainStatusTrackingBarContainer` | used, Lua: Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBar.xml (the container the xp module already rows through the manager) |

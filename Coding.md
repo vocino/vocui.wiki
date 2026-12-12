@@ -180,7 +180,11 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   so an unavailable module stays hidden, never shown broken.
 - One toggle per module, nothing beneath it: the state
   of the toggle is the whole interface.
-  Play-time adjustments live on the slash line.
+  Play-time adjustments live on the slash line. The one earned
+  exception is a module whose job is per-element choice
+  (Conceal): its descriptor declares `rows()` and the core
+  toggle builder appends them after the enabled checkbox,
+  through the same BuildPage service, gated on the toggle.
 - Free-text options (names, keys) live on the slash line, and the
   compartment hover teaches it (`/vui help` lists the rest).
 - No search or sort UI: a section holds a handful of toggles.

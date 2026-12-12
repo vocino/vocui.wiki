@@ -34,6 +34,9 @@ wrong until the wiki says otherwise (Principles, How this document evolves).
 - [Modules-Crafting](Modules-Crafting) — the crafting module:
   vendor-fillable recipe counts, one Vendor Craft Counts toggle on
   the Crafting page.
+- [Modules-Conceal](Modules-Conceal) — the conceal module:
+  default UI fades out of combat with no target, per-element
+  rows under the master toggle on the Conceal page.
 - [Modules-Gear](Modules-Gear) — retired 2026-12-07, design record only.
 - [Modules-Vendor](Modules-Vendor) — retired 2026-12-07, design record only.
 - [Modules-Bars](Modules-Bars) — retired 2026-12-07, design record only.
