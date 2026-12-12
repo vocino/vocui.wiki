@@ -767,3 +767,17 @@ ship silent, so the paradigm now says so and names the fork: build
 the mechanism or strike the note. The `SetCraftableCount` ledger row
 gains the analyzer-gap note, so a future tidy-up cannot remove the
 cited `---@diagnostic` and red CI. No code changes in this pass.
+
+## [2026-12-12] feat | consumables AutoScroll macro
+
+The sixth Auto macro takes protection scrolls: one best, Stamina
+first, then Protection, Strength, Agility, Intellect, Spirit,
+strongest usable rank in bags, on a `/use [@player]` line like food
+and drink. The six families come from Forever client reads
+(SenseOS game-file data, ForeverDB sightings) and ride the existing
+bag, level, and combat machinery: no new events, no new Blizzard
+names, no options. Nine headless checks pin the order, the rank
+fallthrough, the level gate, the macro text, and the refresh wiring;
+the suite holds at 581. Live-client confirmation is the remaining
+proof: the macro should point at the strongest scroll in bags.
+

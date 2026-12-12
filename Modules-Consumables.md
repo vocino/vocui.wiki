@@ -1,9 +1,10 @@
 # Consumables module
 
-Five General Macros that always use the best available item or spell
+Six General Macros that always use the best available item or spell
 in the player's bags, under the VocUI module contract. The player
-presses the key; the module rewrites the macro text. The five macros:
-AutoPotion, AutoManaPotion, AutoFood, AutoDrink, AutoBandage.
+presses the key; the module rewrites the macro text. The six macros:
+AutoPotion, AutoManaPotion, AutoFood, AutoDrink, AutoBandage,
+AutoScroll.
 
 The core loop scans on login, reload, leaving combat, level,
 equipment, zone, and skill changes, and after bag changes settle.
@@ -19,7 +20,9 @@ Ashenvale, and Feralas. Mana takes the strongest mana potion,
 rejuvenation-tagged always counted. Food takes Well Fed first,
 then conjured, then plain, strongest first; buff drinks never
 count. Bandage takes the best usable bandage, with battleground
-and Darkspear inserts ahead. Empty
+and Darkspear inserts ahead. Scrolls take one best, Stamina first,
+then Protection, Strength, Agility, Intellect, Spirit, strongest rank
+in bags. Empty
 means a bare showtooltip, never an error; full macro slots and a
 MegaMacro without the Global print one chat line each.
 
