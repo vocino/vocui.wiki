@@ -838,3 +838,7 @@ CurseForge-only by decision; no Wago mirror. Discord changelog post
 replaced the gold embed with the VocVendor/VocXP pattern: plain
 content, New/Fixed from commit subjects, thread ID on the webhook
 secret. Toolchain targets and changelog sections updated to match.
+
+## [2026-12-12] page | XP pinned panel
+
+Clicking the XP bar pins its hover readout into its own panel above the bar, with an x to close; clicking again also closes, mouse-leave does not, and the 1-second refresh repaints it live. Session-only, closes on hide, dormant, or module off. Modules-XP records the shape. Suite at 698.

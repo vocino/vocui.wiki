@@ -55,6 +55,17 @@ covers them all).
   Spirit of Sharing). In instances the aura scan goes blind, so the
   scan line replaces the list.
 
+## Pinned panel
+
+Clicking the bar (a click, not a drag) pins the hover readout into
+its own panel above the bar, with an `x` in the top-right to close
+it. Clicking the bar again also closes it, moving the mouse away
+does not, and the 1-second refresh repaints it so XP per hour stays
+live. It is session-only: nothing is saved, and hiding the bar,
+going dormant, or turning the module off closes it. The hover
+tooltip is unchanged and stays suppressed while the panel is open,
+so the two never stack.
+
 ## Contract notes
 
 - State only under `VocUIDB.modules.xp`. Trackers, baselines, and the
