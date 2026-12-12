@@ -53,36 +53,36 @@ release notes are the player-facing commit subjects since the previous
 tag, formatted by `tools/changelog.sh`: `feat:` commits under New,
 `fix:` commits under Fixed, anything else never listed, so subjects
 are written for the player. Only `v[0-9]*` tags trigger the workflow;
-anything else is ignored. Cutting a tag that ships to CurseForge or
-Wago names the tag explicitly first: publishing there cannot be
+anything else is ignored. Cutting a tag that ships to CurseForge names
+the tag explicitly first: publishing there cannot be
 recalled.
 
 Changelog posts: after the packager publishes the release, the
-workflow replaces its notes with the formatter output and posts the
-same text as one Discord embed (gold `ffd100`, title `VocUI vX.Y.Z`
-linking the release, username VocUI). Each bullet is the commit
-subject minus its prefix, first letter capitalized, no trailing
-period, module-led in bold when the commit names one; over-long
-posts truncate to whole bullets with a `+N more in the full
-release` line, and a release with no player-facing commits posts
-nothing. The webhook URL lives in the repo secret
-`DISCORD_CHANGELOG_WEBHOOK` (Discord channel settings,
-Integrations, Webhooks, copy URL; repo Settings, Secrets and
-variables, Actions, New repository secret): empty secret skips with
-a warning, a failed post warns, and neither ever fails the release.
-No bot, no service, no schedule, no posting anywhere else.
+workflow replaces its notes with the formatter output. The Discord
+post matches VocVendor and VocXP exactly: plain content under the
+username VocUI, a bold `VocUI vX.Y.Z` title, New and Fixed sections
+built from `feat:`/`fix:` commit subjects since the previous tag
+(prefix stripped, first letter capitalized, no trailing period,
+scope bolded when present, twelve bullets max with a `+N more in
+the full release` line), and the CurseForge link at the foot. A
+release with no player-facing commits posts nothing. The webhook
+URL lives in the repo secret `DISCORD_CHANGELOG_WEBHOOK`, with the
+forum thread carried as `?thread_id=...` on the URL so the post
+lands in VocUI's thread, same as the siblings. Empty secret skips,
+a failed post never fails the release (continue-on-error). No bot,
+no service, no schedule, no posting anywhere else.
 
-Targets today: GitHub releases only. The workflow passes both the
-current and the legacy token names (`CF_API_TOKEN` plus `CF_API_KEY`,
+Targets today: GitHub releases and CurseForge. VocUI is
+CurseForge-only by decision (2026-12-12); there is no Wago mirror
+and none is wanted. The workflow passes both the current and the
+legacy token names (`CF_API_TOKEN` plus `CF_API_KEY`,
 `GH_API_TOKEN` plus `GITHUB_OAUTH`) because the pinned v2 action
 still reads the legacy ones — verified in its own `release.sh`
-after a green-but-empty first release run. The packager skips
-CurseForge while that secret is empty, so the first tags ship
-GitHub-only and stay green. The
-CurseForge one-time setup, when wanted: create the project on
-CurseForge, store its API token as the repo secret `CF_API_TOKEN`, and
-add its numeric id as `## X-Curse-Project-ID:` in the toc. No other
-file changes; the next tag uploads to both.
+after a green-but-empty first release run. The CurseForge one-time
+setup is done (2026-12-12): project 1870357 at
+curseforge.com/wow/addons/vocui, `CF_API_TOKEN` secret set,
+`## X-Curse-Project-ID: 1870357` in the toc. The next tag uploads
+to both.
 
 Cutting a release, in order: all five gates green on `main`, the build
 currency check current, then `git tag -a vX.Y.Z -m "vX.Y.Z"` and `git

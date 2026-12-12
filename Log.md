@@ -806,3 +806,12 @@ land here; frame globals resolve through _G by name, so only
 UnitExists joins the allowlists. Suite at 657. Live-client
 confirmation remains: hover on real bars, Edit Mode interplay,
 and the minimap and cast bar hides in game.
+
+## [2026-12-12] page | CurseForge live, Discord post matches siblings
+
+CurseForge project 1870357 created (slug vocui), listing in the
+built-for-myself frame, avatar is the forged V. VocUI is
+CurseForge-only by decision; no Wago mirror. Discord changelog post
+replaced the gold embed with the VocVendor/VocXP pattern: plain
+content, New/Fixed from commit subjects, thread ID on the webhook
+secret. Toolchain targets and changelog sections updated to match.
