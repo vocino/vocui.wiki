@@ -986,3 +986,28 @@ below the line it prices in muted tooltip colour, with no sound,
 chat, or settings row. No new Blizzard names, so no ledger row;
 the in-game probes still owed (KTF context hiding, Auctionator v1
 on Forever) are recorded on the page. Suite at 754.
+
+## [2026-12-13] page | Spelunker: Master Spelunker checks in the group finder
+
+New page [Modules-Spelunker](Modules-Spelunker) and the module
+behind it: completed Master Spelunker dungeons carry the Legacy
+Challenges check (`worldquest-tracker-checkmark`, the atlas its
+own cards use) beside their name in the Looking For Group list,
+through a read-only hook on `LFGDungeonListButton_SetDungeon`.
+Completion is read live from achievement 62033 on
+`CRITERIA_UPDATE` and `ACHIEVEMENT_EARNED` and repainted through
+`LFDQueueFrame_Update`, so a fresh finish marks on the next open
+with no reload. New ledger rows for the criteria getters, both
+events, the row setter, and the atlas, in the same pass.
+
+Taste calls, from Craft: the mark reuses the Legacy check atlas
+instead of inventing a glyph, so the two windows read as one
+system; and Stratholme's single LFG row earns its check only
+when both Live and Dead criteria are done, because the
+`(Main Gate)` / `(Service Gate)` spellings exist in neither
+Forever table. The name bridge (10 exact, 7 bridged, every other
+row deliberately unmapped with its reason) is pinned by the
+suite. Still owed in-client: `/dump GetAchievementInfo(62033)`,
+since the id and criteria strings are client database data and
+a duplicate 64018 carries identical criteria in DB2. Suite
+grows by the spelunker block.

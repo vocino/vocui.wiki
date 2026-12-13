@@ -209,3 +209,21 @@ and an absent frame is skipped, never an error.
 | `MinimapCluster` | used, Lua: Interface/AddOns/Blizzard_Minimap/Mainline/Minimap.xml (at 0% faded opacity Conceal fades it to 0, then hides it instead of trusting alpha; the polled hover reads frame `IsMouseOver()`, a frame method with no allowlist entry) |
 | `ObjectiveTrackerFrame`, `QuickJoinToastButton` | used, Lua: Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTracker.xml; QuickJoinToastButton is called in Interface/AddOns/Blizzard_ActionBar/Mainline/ActionButtonUtilOverrides.lua (no FriendsMicroButton or QuestWatchFrame global exists in Forever) |
 | `StatusTrackingBarManager.MainStatusTrackingBarContainer` | used, Lua: Interface/AddOns/Blizzard_StatusTrackingBar/Mainline/StatusTrackingBar.xml (the container the xp module already rows through the manager) |
+
+Names the spelunker module adds, verified against the Forever branch at
+1.60.1 (71346), in the same pass as the code that reads them. Every
+row is read presence-gated; rows without a doc entry carry a shape
+test instead of a signature. The achievement id and criteria strings
+are client database data: 62033 is what the Legacy Challenges window
+links, confirmed only in the live client, never from the mirror.
+
+| Name | forever |
+| --- | --- |
+| `GetAchievementNumCriteria` | bare (C-side global; called bare by Forever Legacy code: Interface/AddOns/Blizzard_LegacySystem/Blizzard_LegacyChallengeButton.lua:162) |
+| `GetAchievementCriteriaInfo` | bare (C-side global; called bare by Forever Legacy code: Interface/AddOns/Blizzard_LegacySystem/Blizzard_LegacyChallengeButton.lua:172 — returns criteriaString, criteriaType, criteriaCompleted, quantity, reqQuantity, charName, criteriaFlags) |
+| `CRITERIA_UPDATE` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AchievementInfoDocumentation.lua (no payload); Forever Legacy window registers it (Interface/AddOns/Blizzard_LegacySystem/Blizzard_LegacyChallenges.lua:5) |
+| `ACHIEVEMENT_EARNED` | ok, documented: Interface/AddOns/Blizzard_APIDocumentationGenerated/AchievementInfoDocumentation.lua (payload achievementID, alreadyEarned); Forever Legacy window registers it (Interface/AddOns/Blizzard_LegacySystem/Blizzard_LegacyChallenges.lua:4) |
+| `LFGDungeonListButton_SetDungeon` | used, Lua: Interface/AddOns/Blizzard_GroupFinder/Shared/LFGFrame.lua:1483 (the setter both LFD lists paint through; not protected, and the hook never calls the queue or selection path) |
+| `GetLFGDungeonInfo` | used, Lua: called bare by the same setter (Interface/AddOns/Blizzard_GroupFinder/Shared/LFGFrame.lua:1484); first return is the dungeon display name |
+| `LFDQueueFrame_Update` | used, Lua: Interface/AddOns/Blizzard_GroupFinder/Mainline/LFDFrame.lua:690 (rebuilds the list and repaints visible rows; read through `_G`, presence-gated) |
+| `worldquest-tracker-checkmark` (atlas) | used, XML: the Legacy Challenges check itself (Interface/AddOns/Blizzard_LegacySystem/Blizzard_LegacySystemTemplates.xml:123,264) |

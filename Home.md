@@ -35,6 +35,10 @@ wrong until the wiki says otherwise (Principles, How this document evolves).
 - [Modules-Crafting](Modules-Crafting) — the crafting module:
   vendor-fillable recipe counts, one Vendor Craft Counts toggle on
   the Crafting page.
+- [Modules-Spelunker](Modules-Spelunker) — the spelunker module:
+  completed Master Spelunker dungeons checked in the Looking For
+  Group list, one Spelunker dungeon marks toggle on the
+  Group Finder page.
 - [Modules-Conceal](Modules-Conceal) — the conceal module:
   default UI fades out of combat with no target, per-element
   rows under the master toggle on the Conceal page.
