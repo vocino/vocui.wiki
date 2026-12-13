@@ -1011,3 +1011,30 @@ suite. Still owed in-client: `/dump GetAchievementInfo(62033)`,
 since the id and criteria strings are client database data and
 a duplicate 64018 carries identical criteria in DB2. Suite
 grows by the spelunker block.
+
+## [2026-12-13] fix | Spelunker hooked the wrong window and keyed DB2 names
+
+Live report with screenshots: no marks in the Looking For
+Group window after /reload. Two faults, both mine. The hook
+sat on the dungeon queue list (`LFGDungeonListButton_SetDungeon`),
+but the window the player opens is the Vanilla-style listing
+view (`LFGListingFrame.ActivityView`), which that setter never
+paints. And the name keys came from DB2 extracts, which call
+the wings `Stratholme` and `Dire Maul - North`; the live
+client shows activity shortNames — `Stratholme (Main Gate)`,
+`Stratholme (Service Gate)`, `Dire Maul (North)` — exactly as
+the original request stated. The running client is the
+database (API-Verification), and the DB2 shortcut broke that
+rule.
+
+Fix: hooks on `LFGListingActivityView_InitActivityButton`
+(paint) and `LFGListingActivityView_InitActivityGroupButton`
+(hide-only, shared pooled template), the queue hook kept for
+the other list, repaint through
+`LFGListingActivityView_UpdateActivities`, and both spellings
+keyed wherever the two lists differ. In the listing window
+each Stratholme wing credits its own criteria; the queue
+list's single row still waits for both. Ledger rows for the
+three Vanilla listing names added; [Modules-Spelunker](Modules-Spelunker)
+corrected. Still owed in-client: confirming marks paint on the
+live list, and the 62033 probe.

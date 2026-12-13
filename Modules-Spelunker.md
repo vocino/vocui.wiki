@@ -24,31 +24,42 @@ Blizzard's own Forever Legacy code calls; the achievement name
 and its criteria strings are client database data, so nothing
 about them is trusted from a table. The read runs at init, on
 `CRITERIA_UPDATE` and `ACHIEVEMENT_EARNED`, and before every
-slash report, and the list repaints through Blizzard's own
+slash report, and the lists repaint through Blizzard's own
+`LFGListingActivityView_UpdateActivities` and
 `LFDQueueFrame_Update`. Finishing a dungeon therefore marks it
 on the next open with no reload. There is no polling and no
 OnUpdate driver.
 
-The row hook is `LFGDungeonListButton_SetDungeon`
-(`Blizzard_GroupFinder/Shared/LFGFrame.lua:1483`), the setter
-both LFD lists paint through. It is not protected, the hook
-never calls the queue or selection path, and header rows
-(negative dungeon ids) are skipped.
+The player's Looking For Group window is the Vanilla-style
+listing view (`LFGListingFrame.ActivityView`), not the dungeon
+queue list the first build hooked, so no mark could ever paint
+there. The hooks now sit on both painters:
+`LFGListingActivityView_InitActivityButton` for listing rows
+(and its group-button sibling, hide-only, because both row
+kinds share one pooled template) and
+`LFGDungeonListButton_SetDungeon`
+(`Blizzard_GroupFinder/Shared/LFGFrame.lua:1483`) for the queue
+list. Neither is protected, the hooks never call the selection
+or listing path, and header rows keep no mark. The first build's
+wrong-window diagnosis is recorded in the Log (2026-12-13 fix).
 
 ## The name bridge
 
-LFG names and criteria names agree on only 10 of 17 criteria.
+List names and criteria names agree on only 10 of 17 criteria.
 `Data.lua` spells out every difference, and the suite pins each
 one: `Zul'Farak` for `Zul'Farrak`, `Sunken Temple` for
-`The Temple of Atal'Hakkar`, and the three `Dire Maul - X`
-hyphen forms for their colon criteria.
+`The Temple of Atal'Hakkar`, and the Dire Maul hyphen and
+bracket forms for their colon criteria.
 
-One taste call, decided from the data: Forever has a single
-`Stratholme` LFG row for both `Stratholme: Live` and
-`Stratholme: Dead`, and the `(Main Gate)` / `(Service Gate)`
-spellings exist in neither Forever table, so the row earns its
-check only when both wings are done. Anything weaker would mark
-unfinished work as finished.
+Stratholme is two rows in the listing window, each crediting
+its own wing: `(Main Gate)` for `Stratholme: Live`,
+`(Service Gate)` for `Stratholme: Dead` — the live client
+spellings, confirmed on screen. The queue list's single
+`Stratholme` row still waits for both wings, because anything
+weaker would mark unfinished work as finished. The first
+build keyed the listing rows from DB2 tables instead of the
+live client and got both the window and these spellings
+wrong; the running client is the database, and it wins.
 
 Every other LFG dungeon is deliberately unmapped in `Data.lua`
 with its reason (lower brackets, raids, and rows with no Master
