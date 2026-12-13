@@ -964,3 +964,25 @@ fallback, acronym label). Suite at 729, checks at 17, `luacheck`
 and `stylua` green locally; `wowlua_ls` is not installed on this
 machine, so that gate awaits CI. Craft and Coding record the `off`
 field and the `parent` row key in the same pass.
+
+## [2026-12-13] page | Integrations: full guest audit and the top two shipped
+
+New page [Integrations](Integrations): every addon in the Forever
+client's AddOns folder (27 folders, VocUI and stock excluded,
+`%SystemDrive%` noted as a stray), audited on public surface only
+by seven batch subagents, ranked by value over effort under the
+guest rules. Top five called out with a paragraph each; duplicates
+named as guest candidates.
+
+Shipped in the same pass, both extending existing modules with no
+new toggle and no new state: Conceal's objective row now prefers
+!KalielsTracker's `KTF` frame (opacity only, never its show/hide
+APIs, Blizzard frame fallback), fixing a silent no-op; and
+Auctionator's documented v1 prices now line Crafting's buy hover
+and Drawer's item tooltips through one shared `PriceLine` in
+`core/Inventory.lua`. `KNOWN` gains both guests with their readers.
+Taste calls from Craft: the price is secondary context, so it sits
+below the line it prices in muted tooltip colour, with no sound,
+chat, or settings row. No new Blizzard names, so no ledger row;
+the in-game probes still owed (KTF context hiding, Auctionator v1
+on Forever) are recorded on the page. Suite at 754.

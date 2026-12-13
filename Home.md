@@ -18,6 +18,7 @@ wrong until the wiki says otherwise (Principles, How this document evolves).
   truth, the bump pass, the verification loop. Run before any API use.
 - [API-Ledger](API-Ledger) — the verdict record: every Blizzard name
   relied on, with its Forever-branch verdict.
+- [Integrations](Integrations) — the guest audit: every addon beside VocUI, its public surface, and the ranked reads VocUI takes or refuses.
 - [Debugging](Debugging) — the BugGrabber/BugSack loop for Lua errors.
 - [Toolchain](Toolchain) — the gates: tests, luacheck, wowlua_ls,
   StyLua, checks, CI, build currency.
