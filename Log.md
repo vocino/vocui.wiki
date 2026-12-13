@@ -850,3 +850,117 @@ The pinned XP panel now drags free of the bar (refresh never re-anchors a moved 
 ## [2026-12-12] fix | XP pinned panel snapped back mid-drag
 
 The 1-second refresh re-anchored the pinned panel even while it was being dragged, so a drag lasting past a tick (an edge-bound drag) snapped back to the old anchor. Refresh now leaves the panel alone mid-drag and repaints on drag stop. Suite at 702.
+
+## [2026-12-13] fix | Ammo buys level-appropriate tiers only
+
+The buy engine now gates on the hunter's level (UnitLevel, already ledgered). Data.REQ_LEVEL records the shared 1/10/25/40/52 ladder for both projectile families from Forever client data (build 71346), and Data.NON_VENDOR marks the thorium tiers as crafted or exchanged so they never set the floor a vendor must meet. Scan.choose skips tiers above the level and drops a family whose best stocked tier is below the best regular-vendor tier the level can use, so a rough-only vendor buys nothing for a hunter who can use jagged arrows, while jagged and accurate slugs still buy at level 52+. A manual fill names the gate. Suite at 722.
+
+## [2026-12-13] fix | options audit against Craft, before the builder rebuild
+
+Build currency CURRENT at 1.60.1 (71346) before the pass. Audited
+`core/Settings.lua` (the page builder every module page inherits),
+all six descriptors, `core/StatusRow.xml`, and the slash toggles
+against [Craft](Craft). References studied, guests not
+dependencies: Blizzard's own `Blizzard_SettingControls.lua` on the
+forever mirror (the native pattern source; `Settings.InitTooltip`
+at line 61, checkbox wiring at 629, the NORMAL/GRAY disabled switch
+at 310), and the Plumber paradigms already distilled in Craft. No
+Plumber or EllesmereUI code or art consulted or copied, and no
+custom panel framework: the native tree stays.
+
+Conforming, kept as-is: the builder sets no font and no color (the
+`no-settings-fonts` check holds it, and the settings tree correctly
+uses no gold); two type levels only (job headers through the native
+section-header control, rows through native controls); one master
+toggle per module with behavior baked in, Conceal the one earned
+per-element exception through the same builder; unavailable modules
+add no toggle; live apply with no reload; engine-owned spacing
+(280 by 26 rows, 45-tall headers, 15-pixel indent) with
+`VocUIStatusRowTemplate` pinning the row size; settings-row hover
+rendered by the client through `Settings.InitTooltip`, and the one
+custom control in reach of the pages (Fill Ammo) checks
+`IsMouseButtonDown()` before its tooltip; page toggles sound
+through the native checkbutton itself, so the builder must not
+play in its value-changed callback (that callback also fires on
+programmatic sets and would double the click).
+
+Breaks found, all fixed at the builder level in the next entry:
+
+- Tooltips (master toggles): one generic line for every module,
+  "Turn <label> off; everything stays, the module just stops". It
+  repeats the label and teaches nothing module-specific. Craft:
+  the tooltip says what turning off means and never repeats the
+  label. Fix: an optional descriptor `off` line teaches the
+  consequence per module; the builder falls back to a label-free
+  generic only when a descriptor forgets it.
+- Hierarchy (Conceal children): every row parents to the master
+  toggle, so a "Hide X in combat" child stays enabled when its own
+  element checkbox is off and never indents under it. Craft: child
+  rows arrive small and indented through the parent initializer.
+  Fix: rows may declare `parent` (a sibling row key); the builder
+  chains the parent initializer to that row, master otherwise.
+- Tooltips (headers): `BuildPage` header rows dropped
+  `row.tooltip`, so a header could never teach. Fix: pass it to
+  `AddNote`, which already accepts one.
+- Robustness: `BuildPage` called `Settings.RegisterAddOnSetting`
+  unguarded; with the Settings API absent the builder errored
+  instead of building nothing. Craft and the file's own contract:
+  a missing API is never the package breaking. Fix: guard and skip.
+- Type (fallback label): `toggleLabel` lowercased the whole title
+  ("Enable xp bar"). Fix: lowercase only a sentence-case first
+  letter; acronym-led titles keep their capitals.
+- Sounds (slash): `/vui ammo on|off` flipped the module silently.
+  XP's slash toggle already plays the checkbox pair; ammo now does
+  too. Craft: slash toggles sound like the checkbox they are.
+- Noted, not changed: the root page leads with Integrations
+  (supporting context) and closes with the slash hint as a status
+  row. The root's job is status, Craft allows headers, controls,
+  and status rows there, and context-then-action matches the
+  information order; no answer line exists to lead with, so the
+  page stays. Dropdown choices without a tooltip still default to
+  an empty string; no section page uses a dropdown today, so the
+  vocabulary keeps the default and the headless tests pin it.
+
+
+## [2026-12-13] fix | options builder rebuilt to the craft bar
+
+The audit's breaks, fixed in `core/Settings.lua` so every module
+page inherits them. Taste calls, each decided from Craft with the
+reasoning logged here per the goal:
+
+- Master tooltips teach. Descriptors gain an `off` line (what
+  turning off means, in the module's words); the builder reads it
+  and never repeats the label. Craft is explicit that the tooltip
+  teaches and never repeats the label; a builder-composed sentence
+  from `job` was rejected because the six job lines mix noun and
+  verb grammar, so composed text reads broken on half the pages.
+  One field per descriptor is the fewer-moving-parts option that
+  still teaches. The builder fallback stays label-free for a
+  descriptor that forgets.
+- Children chain to their own control. Rows may name `parent` (a
+  sibling key); `BuildPage` chains the parent initializer there and
+  falls back to the master toggle. Verified on the forever mirror
+  (`Blizzard_SettingControls.lua`: a parent in layout renders the
+  child `GameFontNormalSmall` with the 15-pixel indent), so
+  Conceal's hide-in-combat rows now sit small under their element
+  instead of full-size under the master. No new Blizzard names: the
+  builder still uses only the already-ledgered
+  `SettingsElementHierarchyMixin.SetParentInitializer`.
+- Header rows keep their tooltip (`AddNote` already accepted one;
+  `BuildPage` dropped it), `BuildPage` guards
+  `Settings.RegisterAddOnSetting` like every other factory (a
+  missing API builds nothing), and the fallback toggle label
+  lowercases sentence case only, so "XP Bar" stays capitalised.
+- `/vui ammo on|off` plays the checkbox pair through `ns.play`,
+  matching XP's slash toggle. The builder deliberately does not
+  play in its value-changed callback: the native checkbutton sounds
+  itself, and the callback also fires on programmatic sets.
+
+Mechanical proof: two new checks (`settings-teach.sh`,
+`slash-toggle-sounds.sh`, proven against a purpose-built fixture
+that fails), seven new headless checks (parent chaining, header
+tooltip, missing-API silence, teaching tooltip, label-free
+fallback, acronym label). Suite at 729, checks at 17, `luacheck`
+and `stylua` green locally; `wowlua_ls` is not installed on this
+machine, so that gate awaits CI. Craft and Coding record the `off`
+field and the `parent` row key in the same pass.

@@ -60,6 +60,10 @@ module's first file defines:
   section page ("Auto Consumables").
 - `job`: one sentence saying what the module does; it becomes the
   job line above the toggle.
+- `off`: one line saying what turning the module off means; it
+  becomes the master toggle's tooltip. Every descriptor with a
+  `toggle` carries one (`checks/settings-teach.sh` holds it); the
+  builder's label-free fallback covers only a forgotten line.
 - `default`: whether the module starts on or off for a fresh install.
 - `IsAvailable()`: the validity predicate. False means the module is
   never initialized and never listed ([Principles](Principles) #12).
@@ -184,7 +188,13 @@ four SOUNDKIT values are verified in [API-Ledger](API-Ledger).
   exception is a module whose job is per-element choice
   (Conceal): its descriptor declares `rows()` and the core
   toggle builder appends them after the enabled checkbox,
-  through the same BuildPage service, gated on the toggle.
+  through the same BuildPage service, gated on the toggle. A row
+  may name a sibling `parent` key (Conceal's hide-in-combat rows
+  name their element's key): the builder chains that row's parent
+  initializer to the named row, so the child renders small and
+  indented under its own control; unnamed rows chain to the
+  master toggle. Header rows may carry a `tooltip`, passed to the
+  section-header initializer.
 - Free-text options (names, keys) live on the slash line, and the
   compartment hover teaches it (`/vui help` lists the rest).
 - No search or sort UI: a section holds a handful of toggles.

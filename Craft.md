@@ -234,6 +234,14 @@ row. No all-caps labels, ever.
 Help sits second. The tooltip says what turning off means in a line
 or two, never repeating the label, and it never shouts: no bold, no
 caps. The row passes plain strings; the client colors the tooltip.
+Each module writes that line once, as the descriptor's `off` field;
+the builder reads it for the master toggle and falls back to a
+label-free generic only when a descriptor forgets (`checks/settings-teach.sh`
+holds the field). Child rows name their parent row (`parent` in the
+row data): the builder chains the parent initializer to it, so the
+child arrives small and indented under its own control (Conceal's
+hide-in-combat rows under their element), never hanging off the
+master toggle at full size.
 
 Controls stay quiet. Toggles already pull the eye; text never
 competes with them.
