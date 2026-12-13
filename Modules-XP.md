@@ -67,7 +67,9 @@ live. The panel wears native tooltip chrome: the
 lines, the fonts and backdrop Blizzard's own tooltips render with
 (API-Ledger). Dragging the panel moves it free of the bar, and the
 refresh never re-anchors a moved panel; its place is session-only,
-like the pin itself. Nothing is saved, and hiding the bar, going
+like the pin itself. While a drag is in progress the refresh leaves
+the panel entirely alone: the engine owns its anchor mid-drag, and
+re-anchoring there snapped edge-bound drags back to the old anchor. Nothing is saved, and hiding the bar, going
 dormant, or turning the module off closes it. The hover tooltip is
 unchanged and stays suppressed while the panel is open, so the two
 never stack.

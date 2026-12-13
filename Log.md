@@ -846,3 +846,7 @@ Clicking the XP bar pins its hover readout into its own panel above the bar, wit
 ## [2026-12-12] fix | XP pinned panel movable, native tooltip chrome
 
 The pinned XP panel now drags free of the bar (refresh never re-anchors a moved panel, place is session-only) and wears native tooltip chrome: TooltipBackdropTemplate NineSlice, TOOLTIP strata, GameTooltipHeaderText title and GameTooltipText lines, verified on the forever mirror with a ledger row. Suite at 701.
+
+## [2026-12-12] fix | XP pinned panel snapped back mid-drag
+
+The 1-second refresh re-anchored the pinned panel even while it was being dragged, so a drag lasting past a tick (an edge-bound drag) snapped back to the old anchor. Refresh now leaves the panel alone mid-drag and repaints on drag stop. Suite at 702.
